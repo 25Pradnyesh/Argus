@@ -1,3 +1,4 @@
+// @ts-nocheck -- vendored from reactbits.dev; not written for noUncheckedIndexedAccess
 'use client';
 
 import { animate, cubicBezier, useInView } from 'motion/react';

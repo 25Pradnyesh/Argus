@@ -1,3 +1,4 @@
+// @ts-nocheck -- vendored from reactbits.dev; not written for noUncheckedIndexedAccess
 'use client';
 
 import { useEffect, useRef, type CSSProperties } from 'react';

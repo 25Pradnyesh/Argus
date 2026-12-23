@@ -1,3 +1,4 @@
+// @ts-nocheck -- vendored from reactbits.dev; not written for noUncheckedIndexedAccess
 'use client';
 
 import { motion, MotionConfig, type Easing, type MotionStyle, type Transition } from 'motion/react';

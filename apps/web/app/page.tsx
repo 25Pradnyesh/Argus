@@ -60,7 +60,7 @@ export default async function LandingPage() {
               <span className="size-1.5 rounded-full bg-success" />
               <DecryptedText text="Live on Monad testnet" animateOn="view" sequential speed={35} />
             </p>
-            <h1 className="mt-6 font-serif text-4xl leading-[1.15] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 font-serif text-3xl leading-[1.2] sm:text-4xl lg:text-5xl">
               <BlurText text="An AI investment committee you can audit." trigger="load" delay={90} />
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">

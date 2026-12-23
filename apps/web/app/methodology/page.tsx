@@ -50,7 +50,7 @@ export default function MethodologyPage() {
         </nav>
       </aside>
 
-      <article className="max-w-3xl">
+      <article className="min-w-0 max-w-3xl">
         <header className="mb-10">
           <p className="font-mono text-[10px] uppercase tracking-widest text-brass">Methodology</p>
           <h1 className="mt-1 font-serif text-4xl font-bold tracking-tight">How Argus reaches — and proves — a decision</h1>

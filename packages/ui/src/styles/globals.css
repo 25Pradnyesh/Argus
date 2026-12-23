@@ -176,3 +176,25 @@ h2.font-serif {
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+
+/* Landing backdrop (components/dune-backdrop.tsx) */
+.dune-sun {
+  background: radial-gradient(circle, var(--brass) 0%, color-mix(in oklab, var(--brass) 45%, transparent) 38%, transparent 70%);
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dune-sun { animation: dune-haze 9s ease-in-out infinite alternate; }
+  .dune-ridge { animation: dune-drift 24s ease-in-out infinite alternate; }
+  .dune-ridge-2 { animation-duration: 18s; animation-direction: alternate-reverse; }
+  .dune-ridge-3 { animation-duration: 30s; }
+}
+
+@keyframes dune-haze {
+  to { opacity: 0.75; transform: translateY(14px) scale(1.06); }
+}
+
+@keyframes dune-drift {
+  from { transform: translateX(-40px); }
+  to { transform: translateX(40px); }
+}

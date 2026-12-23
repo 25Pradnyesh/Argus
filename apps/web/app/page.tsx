@@ -1,4 +1,9 @@
 import Link from "next/link";
+import BlurText from "@/components/react-bits/BlurText";
+import CountUp from "@/components/react-bits/CountUp";
+import DecryptedText from "@/components/react-bits/DecryptedText";
+import SpotlightCard from "@/components/react-bits/SpotlightCard";
+import { DuneBackdrop } from "@/components/dune-backdrop";
 import { ArrowRight, Database, Fingerprint, Scale, ShieldCheck } from "lucide-react";
 import { AGENT_ROSTER } from "@/lib/agents";
 import { getPublicStats, listSealedDecisions } from "@/lib/decisions";
@@ -47,14 +52,16 @@ export default async function LandingPage() {
   return (
     <div>
       {/* Hero */}
-      <section className="border-b border-border">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.15fr_0.85fr]">
+      <section className="relative isolate border-b border-border">
+        <DuneBackdrop />
+        <div className="relative mx-auto grid min-h-[calc(100svh-3.5rem)] max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
             <p className="inline-flex items-center gap-2 rounded-sm border border-border bg-surface px-3 py-1 font-mono text-[11px] text-muted-foreground">
-              <span className="size-1.5 rounded-full bg-success" /> Live on Monad testnet
+              <span className="size-1.5 rounded-full bg-success" />
+              <DecryptedText text="Live on Monad testnet" animateOn="view" sequential speed={35} />
             </p>
-            <h1 className="mt-6 font-serif text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-              An AI investment committee you can audit.
+            <h1 className="mt-6 font-serif text-4xl leading-[1.15] sm:text-5xl lg:text-6xl">
+              <BlurText text="An AI investment committee you can audit." trigger="load" delay={90} />
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               Five independent analysts debate every asset. Their votes, reasoning and the exact data they saw are hashed and
@@ -71,7 +78,7 @@ export default async function LandingPage() {
             <p className="mt-4 text-xs text-muted-foreground">Free starter credits · No card required · Not financial advice</p>
           </div>
 
-          <div className="rounded-md border border-border bg-surface p-6 shadow-sm">
+          <div className="rounded-md border border-border bg-surface/80 p-6 backdrop-blur-sm">
             {featured ? (
               <Link href={`/d/${featured.id}`} className="block space-y-5">
                 <div className="flex items-center justify-between">
@@ -113,15 +120,17 @@ export default async function LandingPage() {
         <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 sm:px-6 md:grid-cols-4">
           {[
             stats && stats.sealedDecisions > 0
-              ? ["Decisions sealed", stats.sealedDecisions.toLocaleString()]
+              ? ["Decisions sealed", stats.sealedDecisions]
               : ["Decisions sealed", "Open ledger"],
-            stats && stats.assetsCovered > 0 ? ["Assets covered", String(stats.assetsCovered)] : ["Assets supported", "100+"],
-            ["Independent analysts", String(AGENT_ROSTER.length)],
+            stats && stats.assetsCovered > 0 ? ["Assets covered", stats.assetsCovered] : ["Assets supported", "100+"],
+            ["Independent analysts", AGENT_ROSTER.length],
             ["Inputs hashed", "100%"],
           ].map(([label, value]) => (
             <div key={label}>
               <dt className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{label}</dt>
-              <dd className="mt-1 font-serif text-2xl font-bold">{value}</dd>
+              <dd className="mt-1 font-serif text-3xl font-light tracking-widest">
+                {typeof value === "number" ? <CountUp to={value} separator="," /> : value}
+              </dd>
             </div>
           ))}
         </dl>
@@ -159,14 +168,20 @@ export default async function LandingPage() {
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {AGENT_ROSTER.map((a) => (
-              <div key={a.id} className="flex flex-col rounded-md border border-border bg-surface p-5">
+              <SpotlightCard
+                key={a.id}
+                className="flex flex-col rounded-none p-5"
+                spotlightColor="var(--brass)"
+                intensity={0.35}
+                style={{ "--spotlight-card-surface": "var(--surface)", "--spotlight-card-border": "var(--border)", "--spotlight-card-shadow": "none" } as React.CSSProperties}
+              >
                 <span className="flex size-8 items-center justify-center rounded-sm border border-border bg-surface-2 font-mono text-[10px] font-bold text-brass">
                   {a.short}
                 </span>
                 <h3 className="mt-4 font-serif text-base font-bold">{a.name}</h3>
                 <p className="mt-1 text-xs text-muted-foreground">{a.framework}</p>
                 <p className="mt-4 border-t border-border pt-3 text-[11px] italic text-muted-foreground">“{a.bias}”</p>
-              </div>
+              </SpotlightCard>
             ))}
           </div>
         </div>

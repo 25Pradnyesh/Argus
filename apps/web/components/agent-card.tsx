@@ -1,5 +1,9 @@
+"use client";
+
 import { AlertTriangle, MinusCircle } from "lucide-react";
 import { Skeleton } from "@workspace/ui/components/skeleton";
+import DecryptedText from "@/components/react-bits/DecryptedText";
+import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import { agentById } from "@/lib/agents";
 import { VoteBadge, voteBgClass } from "./vote-badge";
 
@@ -21,10 +25,12 @@ export function AgentCard({ data }: { data: AgentCardData }) {
   const name = agent?.name ?? data.agentId;
 
   return (
-    <article
-      className={`flex flex-col rounded-md border bg-surface p-4 transition-colors ${
-        data.status === "ok" ? "border-border hover:border-brass/40" : "border-border/70"
-      } ${data.status === "abstained" || data.status === "failed" ? "opacity-90" : ""}`}
+    <SpotlightCard
+      role="article"
+      className={`flex flex-col rounded-none p-4 ${data.status === "abstained" || data.status === "failed" ? "opacity-90" : ""}`}
+      spotlightColor="var(--brass)"
+      intensity={0.3}
+      style={{ "--spotlight-card-surface": "var(--surface)", "--spotlight-card-border": "var(--border)", "--spotlight-card-shadow": "none" } as React.CSSProperties}
       aria-busy={data.status === "pending"}
     >
       <header className="flex items-start justify-between gap-2">
@@ -45,7 +51,9 @@ export function AgentCard({ data }: { data: AgentCardData }) {
           <Skeleton className="h-2.5 w-3/4" />
           <Skeleton className="h-2.5 w-1/2" />
           <Skeleton className="h-2.5 w-5/6" />
-          <p className="pt-1 font-mono text-[10px] text-muted-foreground">Analyzing…</p>
+          <p className="pt-1 font-mono text-[10px] text-muted-foreground">
+            <DecryptedText text="Analyzing…" animateOn="view" sequential loop speed={60} />
+          </p>
         </div>
       )}
 
@@ -97,6 +105,6 @@ export function AgentCard({ data }: { data: AgentCardData }) {
           </p>
         </div>
       )}
-    </article>
+    </SpotlightCard>
   );
 }

@@ -67,7 +67,7 @@ function SignupPageForm() {
   };
 
   return (
-    <div className="flex flex-col bg-background text-foreground">
+    <div className="flex flex-col text-foreground">
 
       <div className="flex flex-1 flex-col items-center justify-center px-4 py-16 sm:px-6">
         <div className="w-full max-w-md rounded-sm border border-border bg-surface p-6 sm:p-8">

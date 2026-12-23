@@ -67,12 +67,12 @@ function SignupPageForm() {
   };
 
   return (
-    <div className="flex flex-col bg-background text-white">
+    <div className="flex flex-col bg-background text-foreground">
 
       <div className="flex flex-1 flex-col items-center justify-center px-4 py-16 sm:px-6">
         <div className="w-full max-w-md rounded-sm border border-border bg-surface p-6 sm:p-8">
           <div className="text-left">
-            <h1 className="text-3xl font-serif font-normal tracking-tight text-white">Create Account</h1>
+            <h1 className="text-3xl font-serif font-normal tracking-tight text-foreground">Create Account</h1>
             <p className="mt-2 text-xs text-muted-foreground font-mono">
               Syndicate Credential Registration
             </p>
@@ -107,7 +107,7 @@ function SignupPageForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@institution.com"
-                className="w-full rounded-sm border border-border bg-background px-3.5 py-2.5 text-xs text-white placeholder:text-muted-foreground/80 focus:border-brass focus:outline-none transition-all font-mono"
+                className="w-full rounded-sm border border-border bg-background px-3.5 py-2.5 text-xs text-foreground placeholder:text-muted-foreground/80 focus:border-brass focus:outline-none transition-all font-mono"
               />
             </div>
 
@@ -128,13 +128,13 @@ function SignupPageForm() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="At least 8 chars, 1 letter & 1 digit"
-                  className="w-full rounded-sm border border-border bg-background pl-3.5 pr-12 py-2.5 text-xs text-white placeholder:text-muted-foreground/80 focus:border-brass focus:outline-none transition-all font-mono"
+                  className="w-full rounded-sm border border-border bg-background pl-3.5 pr-12 py-2.5 text-xs text-foreground placeholder:text-muted-foreground/80 focus:border-brass focus:outline-none transition-all font-mono"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-white transition-colors text-xs font-mono p-1"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors text-xs font-mono p-1"
                 >
                   {showPassword ? "Hide" : "Show"}
                 </button>

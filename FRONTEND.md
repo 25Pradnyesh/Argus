@@ -11,7 +11,7 @@
 - Framer Motion for the syndicate deliberation sequence (agents "thinking" in real time was a strong part of the hackathon demo — keep it, it's the moment that sells the product).
 - `viem` (or whatever `ONCHAIN.md` §1 settles on) only inside the wallet-connect flow — nowhere else in this app.
 
-**Visual Identity:** Cold Institutional Power — An old-money private bank / family office aesthetic (understated, corporate, weighty, deliberate).
+**Visual Identity:** Dune (desert night / parchment sand, spice-orange accent, square corners, thin wide-capital Jost titles, React Bits motion). Tokens in `packages/ui/src/styles/globals.css` are the source of truth; the palette and typography notes below describe the previous design.
 
 - **Palette:**
   - Base background: `#0A0B0D` (Cold charcoal-graphite near-black).

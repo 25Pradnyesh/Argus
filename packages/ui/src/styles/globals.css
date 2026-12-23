@@ -69,40 +69,40 @@
  * never from hex literals in components.
  */
 :root {
-    --background: #F7F6F2;
-    --foreground: #15171C;
-    --surface: #FFFFFF;
-    --surface-2: #F0EEE8;
-    --card: #FFFFFF;
-    --card-foreground: #15171C;
-    --popover: #FFFFFF;
-    --popover-foreground: #15171C;
-    --primary: #15171C;
-    --primary-foreground: #F7F6F2;
-    --secondary: #ECEAE3;
-    --secondary-foreground: #15171C;
-    --muted: #ECEAE3;
-    --muted-foreground: #5B6170;
-    --accent: #E6E2D7;
-    --accent-foreground: #15171C;
-    --destructive: #B91C1C;
-    --border: #DDD9CE;
-    --input: #DDD9CE;
-    --ring: rgba(138, 106, 58, 0.45);
-    --brass: #8A6A3A;
-    --brass-foreground: #FFFFFF;
-    --buy: #15803D;
-    --sell: #B91C1C;
-    --hold: #B45309;
-    --success: #15803D;
-    --warning: #B45309;
-    --info: #1D4ED8;
+    --background: #EFE4CF;
+    --foreground: #2A1D10;
+    --surface: #F7EFDF;
+    --surface-2: #E6D7BA;
+    --card: #F7EFDF;
+    --card-foreground: #2A1D10;
+    --popover: #F7EFDF;
+    --popover-foreground: #2A1D10;
+    --primary: #2A1D10;
+    --primary-foreground: #F7EFDF;
+    --secondary: #E6D7BA;
+    --secondary-foreground: #2A1D10;
+    --muted: #E6D7BA;
+    --muted-foreground: #665033;
+    --accent: #DDCAA6;
+    --accent-foreground: #2A1D10;
+    --destructive: #9E2F1C;
+    --border: #CDB88F;
+    --input: #CDB88F;
+    --ring: rgba(143, 74, 12, 0.5);
+    --brass: #87460B;
+    --brass-foreground: #F7EFDF;
+    --buy: #3D641D;
+    --sell: #9E2F1C;
+    --hold: #7A5000;
+    --success: #3D641D;
+    --warning: #7A5000;
+    --info: #1F5F8B;
     --chart-1: var(--buy);
     --chart-2: var(--sell);
     --chart-3: var(--hold);
     --chart-4: var(--brass);
-    --chart-5: #6B7280;
-    --radius: 0.25rem;
+    --chart-5: #7A6A52;
+    --radius: 0rem;
     --sidebar: var(--background);
     --sidebar-foreground: var(--foreground);
     --sidebar-primary: var(--primary);
@@ -114,35 +114,35 @@
 }
 
 .dark {
-    --background: #0A0B0D;
-    --foreground: #F3F4F6;
-    --surface: #12141A;
-    --surface-2: #181A24;
-    --card: #12141A;
-    --card-foreground: #F3F4F6;
-    --popover: #12141A;
-    --popover-foreground: #F3F4F6;
-    --primary: #F3F4F6;
-    --primary-foreground: #0A0B0D;
-    --secondary: #181A24;
-    --secondary-foreground: #F3F4F6;
-    --muted: #14161F;
-    --muted-foreground: #9CA3AF;
-    --accent: #1C1F2B;
-    --accent-foreground: #F3F4F6;
-    --destructive: #EF4444;
-    --border: #1E222A;
-    --input: #1E222A;
-    --ring: rgba(176, 141, 87, 0.45);
-    --brass: #B08D57;
-    --brass-foreground: #0A0B0D;
-    --buy: #22C55E;
-    --sell: #EF4444;
-    --hold: #F59E0B;
-    --success: #22C55E;
-    --warning: #F59E0B;
-    --info: #60A5FA;
-    --chart-5: #9CA3AF;
+    --background: #0F0B07;
+    --foreground: #EFE2C8;
+    --surface: #19120B;
+    --surface-2: #241A10;
+    --card: #19120B;
+    --card-foreground: #EFE2C8;
+    --popover: #19120B;
+    --popover-foreground: #EFE2C8;
+    --primary: #EFE2C8;
+    --primary-foreground: #0F0B07;
+    --secondary: #241A10;
+    --secondary-foreground: #EFE2C8;
+    --muted: #1F160E;
+    --muted-foreground: #B5A286;
+    --accent: #2E2114;
+    --accent-foreground: #EFE2C8;
+    --destructive: #F0654F;
+    --border: #3B2C1B;
+    --input: #3B2C1B;
+    --ring: rgba(232, 146, 58, 0.55);
+    --brass: #E8923A;
+    --brass-foreground: #0F0B07;
+    --buy: #8DBF6E;
+    --sell: #F0654F;
+    --hold: #EBC04F;
+    --success: #8DBF6E;
+    --warning: #EBC04F;
+    --info: #6FB6E8;
+    --chart-5: #B5A286;
 }
 
 @layer base {
@@ -167,4 +167,12 @@
   .tabular {
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* Dune titles: thin, wide-spaced capitals. Unlayered so it beats the weight/tracking utilities. */
+h1.font-serif,
+h2.font-serif {
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }

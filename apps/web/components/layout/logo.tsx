@@ -1,14 +1,28 @@
 import Link from "next/link";
 
+// Argus of the hundred eyes: one iris, watched over by the five analysts.
+const DOTS = [
+  { cx: 16, cy: 6.5, className: "fill-dot-yellow" },
+  { cx: 25, cy: 13.1, className: "fill-dot-blue" },
+  { cx: 21.6, cy: 23.7, className: "fill-dot-green" },
+  { cx: 10.4, cy: 23.7, className: "fill-dot-purple" },
+  { cx: 7, cy: 13.1, className: "fill-dot-red" },
+];
+
 export function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2 transition-opacity hover:opacity-90" aria-label="Argus home">
-      <svg viewBox="0 0 32 32" className="size-6" aria-hidden>
-        <rect width="32" height="32" rx="4" className="fill-surface stroke-brass/50" strokeWidth="1.5" />
-        <path d="M6 16c3-5 6.5-7.5 10-7.5S23 11 26 16c-3 5-6.5 7.5-10 7.5S9 21 6 16Z" className="fill-none stroke-brass" strokeWidth="1.8" />
-        <circle cx="16" cy="16" r="3.2" className="fill-brass" />
+    <Link href="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-80" aria-label="Argus home">
+      <svg viewBox="0 0 32 32" className="size-9" aria-hidden>
+        <rect width="32" height="32" rx="9" fill="#141414" />
+        <circle cx="16" cy="16" r="4.4" fill="none" stroke="#fff" strokeWidth="2.4" />
+        {DOTS.map((d) => (
+          <circle key={d.className} cx={d.cx} cy={d.cy} r="2.3" className={d.className} />
+        ))}
       </svg>
-      <span className="font-serif text-sm font-semibold uppercase tracking-[0.2em]">Argus</span>
+      <span className="leading-tight">
+        <span className="block text-sm font-bold uppercase tracking-[0.34em]">Argus</span>
+        <span className="block text-[9px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">AI committee</span>
+      </span>
     </Link>
   );
 }

@@ -14,7 +14,7 @@ export function PageHeader({
   return (
     <div className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        {eyebrow && <p className="font-mono text-[10px] uppercase tracking-widest text-brass">{eyebrow}</p>}
+        {eyebrow && <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground"><span className="size-2 rounded-full bg-dot-orange" />{eyebrow}</p>}
         <h1 className="mt-1 font-serif text-2xl sm:text-3xl">
           <BlurText key={title} text={title} trigger="load" delay={60} />
         </h1>

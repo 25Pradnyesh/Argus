@@ -48,7 +48,13 @@
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
     --font-sans: var(--font-sans);
-    --font-serif: var(--font-serif);
+    --font-serif: var(--font-sans); /* headings share the body face */
+    --color-dot-yellow: #F0B429;
+    --color-dot-blue: #2563EB;
+    --color-dot-green: #16A34A;
+    --color-dot-purple: #7C3AED;
+    --color-dot-red: #DC2626;
+    --color-dot-orange: #EA580C;
     --font-mono: var(--font-mono);
     /* Argus brand + semantic tokens */
     --color-brass: var(--brass);
@@ -69,40 +75,40 @@
  * never from hex literals in components.
  */
 :root {
-    --background: #EFE4CF;
-    --foreground: #2A1D10;
-    --surface: #F7EFDF;
-    --surface-2: #E6D7BA;
-    --card: #F7EFDF;
-    --card-foreground: #2A1D10;
-    --popover: #F7EFDF;
-    --popover-foreground: #2A1D10;
-    --primary: #2A1D10;
-    --primary-foreground: #F7EFDF;
-    --secondary: #E6D7BA;
-    --secondary-foreground: #2A1D10;
-    --muted: #E6D7BA;
-    --muted-foreground: #665033;
-    --accent: #DDCAA6;
-    --accent-foreground: #2A1D10;
-    --destructive: #9E2F1C;
-    --border: #CDB88F;
-    --input: #CDB88F;
-    --ring: rgba(143, 74, 12, 0.5);
-    --brass: #87460B;
-    --brass-foreground: #F7EFDF;
-    --buy: #3D641D;
-    --sell: #9E2F1C;
-    --hold: #7A5000;
-    --success: #3D641D;
-    --warning: #7A5000;
-    --info: #1F5F8B;
+    --background: #F6F5F2;
+    --foreground: #141414;
+    --surface: #FFFFFF;
+    --surface-2: #F0EFEB;
+    --card: #FFFFFF;
+    --card-foreground: #141414;
+    --popover: #FFFFFF;
+    --popover-foreground: #141414;
+    --primary: #141414;
+    --primary-foreground: #F6F5F2;
+    --secondary: #F0EFEB;
+    --secondary-foreground: #141414;
+    --muted: #F0EFEB;
+    --muted-foreground: #63625C;
+    --accent: #F0EFEB;
+    --accent-foreground: #141414;
+    --destructive: #C81E1E;
+    --border: #E7E5E0;
+    --input: #E7E5E0;
+    --ring: rgba(20, 20, 20, 0.35);
+    --brass: #5F5E58;
+    --brass-foreground: #F6F5F2;
+    --buy: #147A3B;
+    --sell: #C81E1E;
+    --hold: #8F5A06;
+    --success: #147A3B;
+    --warning: #8F5A06;
+    --info: #2563EB;
     --chart-1: var(--buy);
     --chart-2: var(--sell);
     --chart-3: var(--hold);
     --chart-4: var(--brass);
-    --chart-5: #7A6A52;
-    --radius: 0rem;
+    --chart-5: #8A887F;
+    --radius: 1rem;
     --sidebar: var(--background);
     --sidebar-foreground: var(--foreground);
     --sidebar-primary: var(--primary);
@@ -114,35 +120,35 @@
 }
 
 .dark {
-    --background: #0F0B07;
-    --foreground: #EFE2C8;
-    --surface: #19120B;
-    --surface-2: #241A10;
-    --card: #19120B;
-    --card-foreground: #EFE2C8;
-    --popover: #19120B;
-    --popover-foreground: #EFE2C8;
-    --primary: #EFE2C8;
-    --primary-foreground: #0F0B07;
-    --secondary: #241A10;
-    --secondary-foreground: #EFE2C8;
-    --muted: #1F160E;
-    --muted-foreground: #B5A286;
-    --accent: #2E2114;
-    --accent-foreground: #EFE2C8;
-    --destructive: #F0654F;
-    --border: #3B2C1B;
-    --input: #3B2C1B;
-    --ring: rgba(232, 146, 58, 0.55);
-    --brass: #E8923A;
-    --brass-foreground: #0F0B07;
-    --buy: #8DBF6E;
-    --sell: #F0654F;
-    --hold: #EBC04F;
-    --success: #8DBF6E;
-    --warning: #EBC04F;
-    --info: #6FB6E8;
-    --chart-5: #B5A286;
+    --background: #111110;
+    --foreground: #F4F3EF;
+    --surface: #1B1B19;
+    --surface-2: #252522;
+    --card: #1B1B19;
+    --card-foreground: #F4F3EF;
+    --popover: #1B1B19;
+    --popover-foreground: #F4F3EF;
+    --primary: #F4F3EF;
+    --primary-foreground: #111110;
+    --secondary: #252522;
+    --secondary-foreground: #F4F3EF;
+    --muted: #252522;
+    --muted-foreground: #A8A69E;
+    --accent: #252522;
+    --accent-foreground: #F4F3EF;
+    --destructive: #F87171;
+    --border: #2F2F2B;
+    --input: #2F2F2B;
+    --ring: rgba(244, 243, 239, 0.4);
+    --brass: #B9B7AE;
+    --brass-foreground: #111110;
+    --buy: #4ADE80;
+    --sell: #F87171;
+    --hold: #FBBF24;
+    --success: #4ADE80;
+    --warning: #FBBF24;
+    --info: #60A5FA;
+    --chart-5: #A8A69E;
 }
 
 @layer base {
@@ -169,32 +175,28 @@
   }
 }
 
-/* Dune titles: thin, wide-spaced capitals. Unlayered so it beats the weight/tracking utilities. */
 h1.font-serif,
 h2.font-serif {
-  font-weight: 300;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 650;
+  letter-spacing: -0.025em;
 }
 
-/* Landing backdrop (components/dune-backdrop.tsx) */
-.dune-sun {
-  background: radial-gradient(circle, var(--brass) 0%, color-mix(in oklab, var(--brass) 45%, transparent) 38%, transparent 70%);
-  opacity: 0.5;
+/* Dot-grid paper and soft card lift. */
+body {
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
+.border.bg-surface {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.03), 0 14px 34px -26px rgb(0 0 0 / 0.3);
+}
+
+/* Analysts in the isometric room (components/iso-room.tsx) */
 @media (prefers-reduced-motion: no-preference) {
-  .dune-sun { animation: dune-haze 9s ease-in-out infinite alternate; }
-  .dune-ridge { animation: dune-drift 24s ease-in-out infinite alternate; }
-  .dune-ridge-2 { animation-duration: 18s; animation-direction: alternate-reverse; }
-  .dune-ridge-3 { animation-duration: 30s; }
+  .iso-blob { animation: iso-bob 3.2s ease-in-out infinite alternate; }
+  .iso-busy .iso-blob { animation-duration: 0.6s; }
 }
 
-@keyframes dune-haze {
-  to { opacity: 0.75; transform: translateY(14px) scale(1.06); }
-}
-
-@keyframes dune-drift {
-  from { transform: translateX(-40px); }
-  to { transform: translateX(40px); }
+@keyframes iso-bob {
+  to { transform: translateY(-6px); }
 }

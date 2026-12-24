@@ -27,9 +27,9 @@ export function AgentCard({ data }: { data: AgentCardData }) {
   return (
     <SpotlightCard
       role="article"
-      className={`flex flex-col rounded-none p-4 ${data.status === "abstained" || data.status === "failed" ? "opacity-90" : ""}`}
-      spotlightColor="var(--brass)"
-      intensity={0.3}
+      className={`flex flex-col rounded-2xl p-4 ${data.status === "abstained" || data.status === "failed" ? "opacity-90" : ""}`}
+      spotlightColor="var(--foreground)"
+      intensity={0.08}
       style={{ "--spotlight-card-surface": "var(--surface)", "--spotlight-card-border": "var(--border)", "--spotlight-card-shadow": "none" } as React.CSSProperties}
       aria-busy={data.status === "pending"}
     >

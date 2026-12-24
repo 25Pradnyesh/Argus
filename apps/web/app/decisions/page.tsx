@@ -3,6 +3,7 @@ import Link from "next/link";
 import { listSealedDecisions } from "@/lib/decisions";
 import { PageContainer, PageHeader } from "@/components/page-header";
 import { DecisionRow } from "@/components/decision-row";
+import { DecisionCard } from "@/components/decision-card";
 import { Pagination } from "@/components/pagination";
 
 export const metadata: Metadata = {
@@ -10,14 +11,22 @@ export const metadata: Metadata = {
   description: "Every Argus committee decision that has been sealed on-chain, with votes, reasoning and source data.",
 };
 
-type Props = { searchParams: Promise<{ page?: string; asset?: string }> };
+type Props = { searchParams: Promise<{ page?: string; asset?: string; view?: string }> };
+
+const COLUMNS = [
+  ["BUY", "bg-buy"],
+  ["HOLD", "bg-hold"],
+  ["SELL", "bg-sell"],
+  ["NONE", "bg-muted-foreground"],
+] as const;
 
 export default async function DecisionsPage({ searchParams }: Props) {
   const sp = await searchParams;
   const page = Math.max(1, Number(sp.page) || 1);
   const asset = sp.asset?.toUpperCase().replace(/[^A-Z0-9]/g, "") || undefined;
   const data = await listSealedDecisions({ page, asset, pageSize: 25 });
-  const hrefFor = (p: number) => `/decisions?page=${p}${asset ? `&asset=${asset}` : ""}`;
+  const view = sp.view === "table" ? "table" : "wall";
+  const hrefFor = (p: number, v: string = view) => `/decisions?page=${p}&view=${v}${asset ? `&asset=${asset}` : ""}`;
 
   return (
     <PageContainer className="space-y-6">
@@ -26,7 +35,18 @@ export default async function DecisionsPage({ searchParams }: Props) {
         title="Sealed decisions"
         description="Every decision here has its data, prompt and reasoning hashes recorded on Monad. Open any one to verify it yourself."
         actions={
-          <form className="flex gap-2" action="/decisions">
+          <form className="flex flex-wrap items-center gap-2" action="/decisions">
+            <input type="hidden" name="view" value={view} />
+            {(["wall", "table"] as const).map((v) => (
+              <Link
+                key={v}
+                href={hrefFor(page, v)}
+                aria-current={view === v ? "page" : undefined}
+                className={`rounded-full px-3 py-2 text-xs font-medium capitalize ${view === v ? "bg-foreground text-background" : "border border-border bg-surface"}`}
+              >
+                {v}
+              </Link>
+            ))}
             <input
               name="asset"
               defaultValue={asset}
@@ -58,11 +78,36 @@ export default async function DecisionsPage({ searchParams }: Props) {
             {data.total.toLocaleString()} sealed decision{data.total === 1 ? "" : "s"}
             {asset ? ` for ${asset}` : ""}
           </p>
-          <ul className="divide-y divide-border overflow-hidden rounded-md border border-border bg-surface">
-            {data.items.map((d) => (
-              <DecisionRow key={d.id} d={d} />
-            ))}
-          </ul>
+          {view === "table" ? (
+            <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
+              {data.items.map((d) => (
+                <DecisionRow key={d.id} d={d} />
+              ))}
+            </ul>
+          ) : (
+            <div className="grid items-start gap-4 md:grid-cols-3">
+              {COLUMNS.map(([vote, dot]) => {
+                const items = data.items.filter((d) => d.recommendation === vote);
+                // "No consensus" only takes a column when there is something in it.
+                if (vote === "NONE" && items.length === 0) return null;
+                return (
+                  <section key={vote} className="rounded-2xl bg-surface-2 p-3">
+                    <h2 className="flex items-center justify-between px-1 pb-3 text-xs font-semibold tracking-widest">
+                      <span className="flex items-center gap-2">
+                        <span className={`size-2 rounded-full ${dot}`} /> {vote === "NONE" ? "NO CONSENSUS" : vote}
+                      </span>
+                      <span className="font-mono text-muted-foreground">{items.length}</span>
+                    </h2>
+                    <ul className="space-y-3">
+                      {items.map((d) => (
+                        <DecisionCard key={d.id} d={d} />
+                      ))}
+                    </ul>
+                  </section>
+                );
+              })}
+            </div>
+          )}
           <Pagination page={data.page} totalPages={data.totalPages} hrefFor={hrefFor} />
         </>
       )}

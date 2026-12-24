@@ -1,6 +1,4 @@
 import Link from "next/link";
-import BlurText from "@/components/react-bits/BlurText";
-import CountUp from "@/components/react-bits/CountUp";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import { OfficeScene, VaultScene } from "@/components/scenes";
 import { ArrowRight } from "lucide-react";
@@ -54,8 +52,8 @@ export default async function LandingPage() {
         <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 text-xs text-muted-foreground">
           <span className="size-2 rounded-full bg-success" /> Live on Monad testnet
         </p>
-        <h1 className="mt-6 max-w-3xl font-serif text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
-          <BlurText text="An AI investment committee you can audit." trigger="load" delay={60} blur={5} distance={14} />
+        <h1 className="rise-in mt-6 max-w-3xl font-serif text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
+          An AI investment committee you can audit.
         </h1>
         <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
           Five independent analysts debate every asset. Their votes, reasoning and the exact data they saw are hashed and
@@ -75,7 +73,7 @@ export default async function LandingPage() {
           <OfficeScene />
           {featured && (
             <Link href={`/d/${featured.id}`} className="mt-2 block w-full rounded-xl border border-border bg-surface p-4 sm:absolute sm:bottom-6 sm:left-6 sm:w-64">
-              <p className="flex justify-between gap-2 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+              <p className="flex justify-between gap-2 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
                 Latest sealed decision <span>{timeAgo(featured.sealedAt ?? featured.createdAt)}</span>
               </p>
               <p className="mt-2 flex items-center gap-2">
@@ -96,7 +94,7 @@ export default async function LandingPage() {
         {[
           stats && stats.sealedDecisions > 0
             ? (["Decisions sealed", stats.sealedDecisions, "bg-dot-orange"] as const)
-            : (["Decisions sealed", "Open ledger", "bg-dot-orange"] as const),
+            : (["Decision record", "Open ledger", "bg-dot-orange"] as const),
           stats && stats.assetsCovered > 0
             ? (["Assets covered", stats.assetsCovered, "bg-dot-blue"] as const)
             : (["Assets supported", "100+", "bg-dot-blue"] as const),
@@ -104,11 +102,11 @@ export default async function LandingPage() {
           ["Inputs hashed", "100%", "bg-dot-green"] as const,
         ].map(([label, value, dot]) => (
           <div key={label} className="rounded-xl border border-border bg-surface p-5">
-            <dt className="flex justify-between gap-2 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+            <dt className="flex justify-between gap-2 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
               {label} <span className={`size-2 rounded-full ${dot}`} />
             </dt>
             <dd className="mt-2 font-mono text-3xl font-bold">
-              {typeof value === "number" ? <CountUp to={value} separator="," /> : value}
+              {value.toLocaleString("en-US")}
             </dd>
           </div>
         ))}
@@ -157,7 +155,7 @@ export default async function LandingPage() {
               </span>
               <h3 className="mt-4 text-base font-semibold">{a.name}</h3>
               <p className="mt-1 text-xs text-muted-foreground">{a.framework}</p>
-              <p className="mt-4 border-t border-border pt-3 text-[11px] italic text-muted-foreground">“{a.bias}”</p>
+              <p className="mt-4 border-t border-border pt-3 text-xs italic text-muted-foreground">“{a.bias}”</p>
             </SpotlightCard>
           ))}
         </div>

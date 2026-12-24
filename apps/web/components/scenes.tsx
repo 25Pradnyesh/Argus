@@ -5,8 +5,8 @@ import vault from "@/public/scenes/vault.webp";
 import roundtable from "@/public/scenes/roundtable.webp";
 
 // The 3D renders from the shared Gemini design. Their paper is off-white, so the
-// frame stays light in both themes and `multiply` melts the render into it.
-const FRAME = "relative overflow-hidden rounded-3xl bg-[#F6F5F2] text-[#141414]";
+// frame stays light in both themes and matches the render's background.
+const FRAME = "relative overflow-hidden rounded-3xl bg-[#F4F3EF] text-[#141414]";
 
 // Label positions are percentages of the 16:9 render, taken from the Gemini design.
 const HOTSPOTS = [
@@ -23,7 +23,7 @@ const HOTSPOTS = [
 export function OfficeScene() {
   return (
     <div className={FRAME}>
-      <Image src={hero} alt="The Argus committee at work in their office" priority placeholder="blur" sizes="(min-width: 1280px) 1232px, 100vw" className="h-auto w-full mix-blend-multiply" />
+      <Image src={hero} alt="The Argus committee at work in their office" priority placeholder="blur" sizes="(min-width: 1280px) 1232px, 100vw" className="h-auto w-full" />
       <nav aria-label="Office stations" className="hidden lg:block">
         {HOTSPOTS.map((h) => (
           <Link
@@ -40,6 +40,15 @@ export function OfficeScene() {
           </Link>
         ))}
       </nav>
+      {/* Too small for floating labels: the same stations as a list under the picture. */}
+      <nav aria-label="Office stations" className="flex flex-wrap gap-2 p-3 lg:hidden">
+        {HOTSPOTS.map((h) => (
+          <Link key={h.title} href={h.href} className="flex min-h-11 items-center gap-2 rounded-full bg-white px-3.5 text-xs font-semibold">
+            <span className={`size-2 rounded-full ${h.dot}`} />
+            {h.title}
+          </Link>
+        ))}
+      </nav>
     </div>
   );
 }
@@ -48,7 +57,7 @@ export function OfficeScene() {
 export function TableScene({ busy = false }: { busy?: boolean }) {
   return (
     <div className={FRAME}>
-      <Image src={roundtable} alt="Five analysts around the committee table" placeholder="blur" sizes="(min-width: 768px) 768px, 100vw" className="h-auto w-full mix-blend-multiply" />
+      <Image src={roundtable} alt="Five analysts around the committee table" placeholder="blur" sizes="(min-width: 768px) 768px, 100vw" className="h-auto w-full" />
       <p role="status" className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium">
         <span className={`size-2 rounded-full ${busy ? "bg-dot-blue motion-safe:animate-pulse" : "bg-dot-green"}`} />
         {busy ? "Deliberating independently…" : "Committee ready"}
@@ -61,7 +70,7 @@ export function TableScene({ busy = false }: { busy?: boolean }) {
 export function VaultScene() {
   return (
     <div className={FRAME}>
-      <Image src={vault} alt="The vault and security gate that seal each decision" placeholder="blur" sizes="(min-width: 1024px) 560px, 100vw" className="h-auto w-full mix-blend-multiply" />
+      <Image src={vault} alt="The vault and security gate that seal each decision" placeholder="blur" sizes="(min-width: 1024px) 560px, 100vw" className="h-auto w-full" />
     </div>
   );
 }

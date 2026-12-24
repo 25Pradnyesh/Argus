@@ -13,11 +13,11 @@ export default function OpengraphImage() {
           <svg width="56" height="56" viewBox="0 0 32 32">
             <rect width="32" height="32" rx="9" fill="#141414" />
             <path d="M2.5 16Q16 2.5 29.5 16Q16 29.5 2.5 16Z" fill="none" stroke="#fff" strokeWidth="2" strokeLinejoin="round" />
-            <circle cx="16" cy="16" r="4.6" fill="none" stroke="#F0B429" strokeWidth="3" pathLength="100" strokeDasharray="18.5 81.5" strokeDashoffset="25"/>
-            <circle cx="16" cy="16" r="4.6" fill="none" stroke="#2563EB" strokeWidth="3" pathLength="100" strokeDasharray="18.5 81.5" strokeDashoffset="5"/>
-            <circle cx="16" cy="16" r="4.6" fill="none" stroke="#16A34A" strokeWidth="3" pathLength="100" strokeDasharray="18.5 81.5" strokeDashoffset="-15"/>
-            <circle cx="16" cy="16" r="4.6" fill="none" stroke="#7C3AED" strokeWidth="3" pathLength="100" strokeDasharray="18.5 81.5" strokeDashoffset="-35"/>
-            <circle cx="16" cy="16" r="4.6" fill="none" stroke="#DC2626" strokeWidth="3" pathLength="100" strokeDasharray="18.5 81.5" strokeDashoffset="-55"/>
+            <path d="M16 11.4A4.6 4.6 0 0 1 20.2 14.13" fill="none" stroke="#F0B429" strokeWidth="3" />
+            <path d="M20.37 14.58A4.6 4.6 0 0 1 19.08 19.42" fill="none" stroke="#2563EB" strokeWidth="3" />
+            <path d="M18.7 19.72A4.6 4.6 0 0 1 13.7 19.98" fill="none" stroke="#16A34A" strokeWidth="3" />
+            <path d="M13.3 19.72A4.6 4.6 0 0 1 11.5 15.04" fill="none" stroke="#7C3AED" strokeWidth="3" />
+            <path d="M11.63 14.58A4.6 4.6 0 0 1 15.52 11.43" fill="none" stroke="#DC2626" strokeWidth="3" />
             <circle cx="16" cy="16" r="1.6" fill="#fff" />
           </svg>
           ARGUS

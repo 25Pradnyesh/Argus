@@ -18,6 +18,7 @@ import { VoteBadge, voteTextClass } from "@/components/vote-badge";
 import { HashText } from "@/components/hash-text";
 import { SealPanel } from "@/components/seal-panel";
 import { CopyLinkButton } from "@/components/copy-link-button";
+import { TableScene } from "@/components/scenes";
 import { VerifyPanel } from "./verify-panel";
 
 type Props = { params: Promise<{ id: string }> };
@@ -101,6 +102,9 @@ export default async function DecisionPage({ params }: Props) {
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-8">
           <section>
+            <div className="mb-6">
+              <TableScene />
+            </div>
             <h2 className="mb-3 font-mono text-[10px] uppercase tracking-widest text-brass">Analyst votes & reasoning</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               {d.agentVotes.map((v) => (

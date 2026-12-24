@@ -8,7 +8,8 @@ export default function DisclaimerPage() {
       <h1>Risk disclaimer</h1>
       <p className="text-xs text-muted-foreground">Last updated 13 November 2026</p>
       <p>
-        <strong>Argus does not provide financial, investment, legal or tax advice.</strong> Recommendations shown on this site
+        <strong>Argus does not provide financial, investment, legal or tax advice.</strong>{" "}
+        Recommendations shown on this site
         (&ldquo;BUY&rdquo;, &ldquo;SELL&rdquo;, &ldquo;HOLD&rdquo;) are outputs of automated large-language-model analysts. They
         are research artifacts produced for transparency and education, not instructions to trade.
       </p>

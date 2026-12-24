@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { TableScene } from "@/components/scenes";
 import Link from "next/link";
 import { getLeaderboard } from "@/lib/leaderboard";
 import { OUTCOME_HORIZON_DAYS } from "@/lib/outcomes";
@@ -35,6 +36,9 @@ export default async function LeaderboardPage() {
         title="Agent leaderboard"
         description={`Every sealed decision is scored ${OUTCOME_HORIZON_DAYS} days later against the realized price move. Rankings use the reputation index (1 − time-decayed Brier score), which punishes confident mistakes.`}
       />
+      <div className="mx-auto w-full max-w-2xl">
+        <TableScene />
+      </div>
 
       <dl className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {[

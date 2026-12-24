@@ -190,13 +190,3 @@ body {
 .border.bg-surface {
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.03), 0 14px 34px -26px rgb(0 0 0 / 0.3);
 }
-
-/* Analysts in the isometric room (components/iso-room.tsx) */
-@media (prefers-reduced-motion: no-preference) {
-  .iso-blob { animation: iso-bob 3.2s ease-in-out infinite alternate; }
-  .iso-busy .iso-blob { animation-duration: 0.6s; }
-}
-
-@keyframes iso-bob {
-  to { transform: translateY(-6px); }
-}

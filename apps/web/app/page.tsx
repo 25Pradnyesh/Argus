@@ -2,7 +2,7 @@ import Link from "next/link";
 import BlurText from "@/components/react-bits/BlurText";
 import CountUp from "@/components/react-bits/CountUp";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
-import { OfficeScene } from "@/components/iso-room";
+import { OfficeScene, VaultScene } from "@/components/scenes";
 import { ArrowRight } from "lucide-react";
 import { AGENT_ROSTER } from "@/lib/agents";
 import { getPublicStats, listSealedDecisions } from "@/lib/decisions";
@@ -71,7 +71,7 @@ export default async function LandingPage() {
         </div>
         <p className="mt-4 text-xs text-muted-foreground">Free starter credits · No card required · Not financial advice</p>
 
-        <div className="relative mt-8 rounded-2xl bg-surface-2 p-2 sm:p-6">
+        <div className="relative mt-8">
           <OfficeScene />
           {featured && (
             <Link href={`/d/${featured.id}`} className="mt-2 block w-full rounded-xl border border-border bg-surface p-4 sm:absolute sm:bottom-6 sm:left-6 sm:w-64">
@@ -165,14 +165,15 @@ export default async function LandingPage() {
 
       {/* Trust */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <div className="rounded-2xl border border-border bg-surface p-6 md:p-10">
+        <div className="grid items-center gap-8 rounded-2xl border border-border bg-surface p-6 md:p-10 lg:grid-cols-2">
+          <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Don&apos;t trust — verify</p>
           <h2 className="mt-2 font-serif text-3xl">Every claim on this site can be checked without us</h2>
           <p className="mt-4 max-w-3xl text-muted-foreground">
             Each decision page has a “Verify independently” button that recomputes every hash in your browser and reads the
             on-chain event straight from a public Monad RPC. If anything was edited after sealing, it fails.
           </p>
-          <ul className="mt-8 grid gap-4 md:grid-cols-2">
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
             {[
               ["Data hash", "The exact market snapshot every analyst saw.", "bg-dot-yellow"],
               ["Prompt hash", "The exact versioned instructions each analyst followed.", "bg-dot-blue"],
@@ -190,6 +191,8 @@ export default async function LandingPage() {
           <Link href="/methodology#verify" className="mt-6 inline-flex items-center gap-1 text-sm font-medium">
             Read the methodology <ArrowRight className="size-4" />
           </Link>
+          </div>
+          <VaultScene />
         </div>
       </section>
 

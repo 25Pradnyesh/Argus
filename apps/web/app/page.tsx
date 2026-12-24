@@ -55,7 +55,7 @@ export default async function LandingPage() {
           <span className="size-2 rounded-full bg-success" /> Live on Monad testnet
         </p>
         <h1 className="mt-6 max-w-3xl font-serif text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
-          <BlurText text="An AI investment committee you can audit." trigger="load" delay={60} />
+          <BlurText text="An AI investment committee you can audit." trigger="load" delay={60} blur={5} distance={14} />
         </h1>
         <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
           Five independent analysts debate every asset. Their votes, reasoning and the exact data they saw are hashed and

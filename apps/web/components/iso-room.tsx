@@ -22,8 +22,8 @@ function Box({ at, size, color }: { at: P; size: P; color: string }) {
   const t = z + h;
   return (
     <g>
-      <polygon points={pts([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, t], [x, y + d, t]])} style={{ fill: shade(color, 10) }} />
-      <polygon points={pts([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, t], [x + w, y, t]])} style={{ fill: shade(color, 22) }} />
+      <polygon points={pts([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, t], [x, y + d, t]])} style={{ fill: shade(color, 6) }} />
+      <polygon points={pts([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, t], [x + w, y, t]])} style={{ fill: shade(color, 13) }} />
       <polygon points={pts([[x, y, t], [x + w, y, t], [x + w, y + d, t], [x, y + d, t]])} style={{ fill: color }} />
     </g>
   );
@@ -145,7 +145,7 @@ function Table() {
 }
 
 const HOTSPOTS: { href: string; title: string; sub: string; dot: string; at: P }[] = [
-  { href: "/syndicate", title: "Desk 01", sub: "Consensus workbench", dot: "bg-dot-blue", at: [5, 7.2, 0.4] },
+  { href: "/syndicate", title: "Desk 01", sub: "Consensus workbench", dot: "bg-dot-blue", at: [3.4, 7.8, 0.2] },
   { href: "/methodology#verify", title: "Security gate", sub: "Verify independently", dot: "bg-dot-red", at: [7.9, 7.2, 2.1] },
   { href: "/methodology", title: "Prompt library", sub: "Methodology", dot: "bg-dot-blue", at: [6.8, 0.6, 2.9] },
   { href: "/decisions", title: "Decisions wall", sub: "Sealed records", dot: "bg-dot-orange", at: [9.4, 0.3, 2.3] },

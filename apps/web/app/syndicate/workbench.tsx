@@ -1,5 +1,6 @@
 "use client";
 
+import { TableScene } from "@/components/iso-room";
 import { useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -159,7 +160,13 @@ export function Workbench({ costCents, balanceCents }: { costCents: number; bala
               <p className="font-serif text-sm font-semibold">
                 {snapshot ? "Analysts are deliberating…" : "Capturing market snapshot…"}
               </p>
-              {snapshot && (
+              <div className="rounded-2xl bg-surface-2 p-2">
+        <div className="mx-auto max-w-3xl">
+          <TableScene busy={state.status === "running"} />
+        </div>
+      </div>
+
+      {snapshot && (
                 <p className="text-[11px] text-muted-foreground">
                   Snapshot <HashText value={snapshot.hash} label="snapshot hash" />
                 </p>

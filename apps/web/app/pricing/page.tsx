@@ -20,9 +20,9 @@ export default function PricingPage() {
       />
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className="rounded-md border border-brass/50 bg-surface p-6">
+        <div className="rounded-2xl border border-border bg-surface p-7">
           <p className="font-mono text-[10px] uppercase tracking-widest text-brass">Committee run</p>
-          <p className="mt-3 font-serif text-4xl font-bold">
+          <p className="mt-3 font-mono text-4xl font-bold">
             {ANALYSIS_COST_CENTS > 0 ? formatCents(ANALYSIS_COST_CENTS) : "Free"}
             {ANALYSIS_COST_CENTS > 0 && <span className="text-base font-normal text-muted-foreground"> / run</span>}
           </p>
@@ -41,18 +41,18 @@ export default function PricingPage() {
           </ul>
         </div>
 
-        <div className="rounded-md border border-border bg-surface p-6">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Starter credits</p>
-          <p className="mt-3 font-serif text-4xl font-bold">{formatCents(SIGNUP_GRANT_CENTS)}</p>
-          <p className="mt-2 text-sm text-muted-foreground">
+        <div className="rounded-2xl bg-foreground p-7 text-background">
+          <p className="font-mono text-[10px] uppercase tracking-widest opacity-70">Starter credits</p>
+          <p className="mt-3 font-mono text-4xl font-bold">{formatCents(SIGNUP_GRANT_CENTS)}</p>
+          <p className="mt-2 text-sm opacity-70">
             Granted on sign-up{runs !== null ? ` — enough for ${runs} committee runs` : ""}. No card required.
           </p>
-          <Link href="/signup" className="mt-6 inline-flex h-10 items-center rounded-sm bg-foreground px-5 text-sm font-semibold text-background">
+          <Link href="/signup" className="mt-6 inline-flex h-10 items-center rounded-full bg-background px-5 text-sm font-semibold text-foreground">
             Create an account
           </Link>
         </div>
 
-        <div className="rounded-md border border-border bg-surface p-6">
+        <div className="rounded-2xl border border-border bg-surface p-7">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Always free</p>
           <ul className="mt-4 space-y-2 text-sm">
             {[

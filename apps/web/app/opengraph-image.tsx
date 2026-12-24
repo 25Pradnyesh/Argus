@@ -12,12 +12,13 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", alignItems: "center", gap: 16, color: "#141414", fontSize: 28, letterSpacing: 8 }}>
           <svg width="56" height="56" viewBox="0 0 32 32">
             <rect width="32" height="32" rx="9" fill="#141414" />
-            <circle cx="16" cy="16" r="4.4" fill="none" stroke="#fff" strokeWidth="2.4" />
-            <circle cx="16" cy="6.5" r="2.3" fill="#F0B429" />
-            <circle cx="25" cy="13.1" r="2.3" fill="#2563EB" />
-            <circle cx="21.6" cy="23.7" r="2.3" fill="#16A34A" />
-            <circle cx="10.4" cy="23.7" r="2.3" fill="#7C3AED" />
-            <circle cx="7" cy="13.1" r="2.3" fill="#DC2626" />
+            <path d="M2.5 16Q16 2.5 29.5 16Q16 29.5 2.5 16Z" fill="none" stroke="#fff" strokeWidth="2" strokeLinejoin="round" />
+            <circle cx="16" cy="16" r="4.6" fill="none" stroke="#F0B429" strokeWidth="3" pathLength="100" strokeDasharray="18.5 81.5" strokeDashoffset="25"/>
+            <circle cx="16" cy="16" r="4.6" fill="none" stroke="#2563EB" strokeWidth="3" pathLength="100" strokeDasharray="18.5 81.5" strokeDashoffset="5"/>
+            <circle cx="16" cy="16" r="4.6" fill="none" stroke="#16A34A" strokeWidth="3" pathLength="100" strokeDasharray="18.5 81.5" strokeDashoffset="-15"/>
+            <circle cx="16" cy="16" r="4.6" fill="none" stroke="#7C3AED" strokeWidth="3" pathLength="100" strokeDasharray="18.5 81.5" strokeDashoffset="-35"/>
+            <circle cx="16" cy="16" r="4.6" fill="none" stroke="#DC2626" strokeWidth="3" pathLength="100" strokeDasharray="18.5 81.5" strokeDashoffset="-55"/>
+            <circle cx="16" cy="16" r="1.6" fill="#fff" />
           </svg>
           ARGUS
         </div>

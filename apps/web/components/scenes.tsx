@@ -9,6 +9,8 @@ import roundtable from "@/public/scenes/roundtable.webp";
 const FRAME = "relative overflow-hidden rounded-3xl bg-[#F4F3EF] text-[#141414]";
 
 // Label positions are percentages of the 16:9 render, taken from the Gemini design.
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141414]";
+
 const HOTSPOTS = [
   { href: "/methodology", title: "Whiteboard", sub: "Snapshot & inputs", dot: "bg-dot-yellow", left: 9, top: 30 },
   { href: "/methodology#verify", title: "Vault", sub: "SHA-256 & seal", dot: "bg-dot-green", left: 31, top: 18 },
@@ -29,7 +31,7 @@ export function OfficeScene() {
           <Link
             key={h.title}
             href={h.href}
-            className="absolute flex items-center gap-2.5 whitespace-nowrap rounded-2xl border border-white bg-white/90 px-3.5 py-2 shadow-[0_8px_24px_-6px_rgb(20_20_20/0.12)] backdrop-blur-md transition-transform duration-200 hover:-translate-y-0.5 focus-visible:-translate-y-0.5"
+            className={`${FOCUS} absolute flex items-center gap-2.5 whitespace-nowrap rounded-2xl border border-white bg-white/90 px-3.5 py-2 shadow-[0_8px_24px_-6px_rgb(20_20_20/0.12)] backdrop-blur-md transition-transform duration-200 hover:-translate-y-0.5 focus-visible:-translate-y-0.5`}
             style={{ left: `${h.left}%`, top: `${h.top}%` }}
           >
             <span className={`size-2.5 rounded-full ${h.dot}`} />
@@ -43,7 +45,7 @@ export function OfficeScene() {
       {/* Too small for floating labels: the same stations as a list under the picture. */}
       <nav aria-label="Office stations" className="flex flex-wrap gap-2 p-3 lg:hidden">
         {HOTSPOTS.map((h) => (
-          <Link key={h.title} href={h.href} className="flex min-h-11 items-center gap-2 rounded-full bg-white px-3.5 text-xs font-semibold">
+          <Link key={h.title} href={h.href} className={`${FOCUS} flex min-h-11 items-center gap-2 rounded-full bg-white px-3.5 text-xs font-semibold`}>
             <span className={`size-2 rounded-full ${h.dot}`} />
             {h.title}
           </Link>

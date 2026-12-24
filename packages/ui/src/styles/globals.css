@@ -94,7 +94,7 @@
     --destructive: #C81E1E;
     --border: #E7E5E0;
     --input: #E7E5E0;
-    --ring: rgba(20, 20, 20, 0.35);
+    --ring: rgba(20, 20, 20, 0.55);
     --brass: #5F5E58;
     --brass-foreground: #F6F5F2;
     --buy: #147A3B;
@@ -139,7 +139,7 @@
     --destructive: #F87171;
     --border: #2F2F2B;
     --input: #2F2F2B;
-    --ring: rgba(244, 243, 239, 0.4);
+    --ring: rgba(244, 243, 239, 0.55);
     --brass: #B9B7AE;
     --brass-foreground: #111110;
     --buy: #4ADE80;
@@ -153,7 +153,7 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
   html {
     color-scheme: light;

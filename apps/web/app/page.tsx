@@ -35,14 +35,15 @@ const STEPS = [
 async function loadHome() {
   try {
     const [stats, recent] = await Promise.all([getPublicStats(), listSealedDecisions({ pageSize: 6 })]);
-    return { stats, recent: recent.items };
-  } catch {
-    return { stats: null, recent: [] };
+    return { stats, recent: recent.items, failed: false };
+  } catch (error) {
+    console.error("Landing page: live data unavailable", error);
+    return { stats: null, recent: [], failed: true };
   }
 }
 
 export default async function LandingPage() {
-  const { stats, recent } = await loadHome();
+  const { stats, recent, failed } = await loadHome();
   const featured = recent[0];
 
   return (
@@ -89,12 +90,18 @@ export default async function LandingPage() {
         </div>
       </section>
 
+      {failed && (
+        <p role="status" className="mx-auto mt-6 max-w-7xl px-4 text-sm text-warning sm:px-6">
+          Live feed unavailable: sealed decisions and counts could not be loaded. Refresh to try again.
+        </p>
+      )}
+
       {/* Stats */}
       <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-6 sm:px-6 md:grid-cols-4">
         {[
           stats && stats.sealedDecisions > 0
             ? (["Decisions sealed", stats.sealedDecisions, "bg-dot-orange"] as const)
-            : (["Decision record", "Open ledger", "bg-dot-orange"] as const),
+            : (["Decision record", failed ? "Unavailable" : "Open ledger", "bg-dot-orange"] as const),
           stats && stats.assetsCovered > 0
             ? (["Assets covered", stats.assetsCovered, "bg-dot-blue"] as const)
             : (["Assets supported", "100+", "bg-dot-blue"] as const),

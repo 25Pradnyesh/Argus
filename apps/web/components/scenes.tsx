@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import hero from "@/public/scenes/hero.webp";
 import vault from "@/public/scenes/vault.webp";
@@ -6,12 +6,60 @@ import roundtable from "@/public/scenes/roundtable.webp";
 
 // The 3D renders from the shared Gemini design. Their paper is off-white, so the
 // frame stays light in both themes and matches the render's background.
-const FRAME = "relative overflow-hidden rounded-3xl bg-[#F4F3EF] text-[#141414]";
+const FRAME =
+  "relative overflow-hidden rounded-3xl bg-[#F4F3EF] text-[#141414] has-[:checked]:[&_.agent-motion]:[animation-play-state:paused]";
 
-// Label positions are percentages of the 16:9 render, taken from the Gemini design.
+// The frame stays light in both themes, so its links cannot use the theme ring.
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141414]";
 
 const PIN = "flex size-5 shrink-0 items-center justify-center rounded-full bg-[#141414] text-[11px] font-bold text-white";
+
+// Where each character stands in its render: centre and radius, in percent.
+type Agent = { x: number; y: number; rx: number; ry: number };
+const at = (x: number, y: number, rx = 4.5, ry = 10): Agent => ({ x, y, rx, ry });
+const OFFICE = [at(25.3, 48.4), at(40, 42), at(42, 59), at(53, 38), at(68, 44, 3.5, 10), at(76, 53), at(60, 72)];
+const TABLE = [at(50, 41), at(39, 49), at(61, 48), at(42.5, 61), at(57.5, 62)];
+const VAULT = [at(29, 58, 6, 11), at(52.5, 64, 6, 11)];
+
+/**
+ * A still render with its characters at work: each one is a soft-edged copy of
+ * the picture that moves on its own, with a typing bubble above its head.
+ */
+function WorkingScene({ src, agents, alt, sizes, priority, busy }: {
+  src: StaticImageData; agents: Agent[]; alt: string; sizes: string; priority?: boolean; busy?: boolean;
+}) {
+  return (
+    <div className="relative" style={{ "--pace": busy ? "1.1s" : "2.6s" } as React.CSSProperties}>
+      <Image src={src} alt={alt} priority={priority} placeholder="blur" sizes={sizes} className="h-auto w-full" />
+      {agents.map((a, i) => {
+        const mask = `radial-gradient(ellipse ${a.rx}% ${a.ry}% at ${a.x}% ${a.y}%, #000 70%, transparent 100%)`;
+        const delay = `${-i * 0.45}s`;
+        return (
+          <div key={i} aria-hidden="true">
+            <Image
+              src={src}
+              alt=""
+              sizes={sizes}
+              className="agent-motion agent-work absolute inset-0 h-full w-full"
+              style={{ maskImage: mask, WebkitMaskImage: mask, transformOrigin: `${a.x}% ${a.y + a.ry}%`, animationDelay: delay }}
+            />
+            <span
+              className="agent-motion agent-bubble absolute flex -translate-x-1/2 gap-0.5 rounded-full bg-white px-1.5 py-1 shadow-sm"
+              style={{ left: `${a.x}%`, top: `${a.y - a.ry - 4}%`, animationDelay: `${i * 0.9}s` }}
+            >
+              {[0, 1, 2].map((d) => (
+                <span key={d} className="agent-motion agent-dot size-1 rounded-full bg-[#141414]" style={{ animationDelay: `${d * 0.15}s` }} />
+              ))}
+            </span>
+          </div>
+        );
+      })}
+      <label className="absolute bottom-2 right-2 flex min-h-6 cursor-pointer items-center gap-1.5 rounded-full bg-white/90 px-2.5 text-[11px] font-medium motion-reduce:hidden">
+        <input type="checkbox" className="accent-[#141414]" /> Pause motion
+      </label>
+    </div>
+  );
+}
 
 const HOTSPOTS = [
   { href: "/methodology", title: "Whiteboard", sub: "Snapshot & inputs", dot: "bg-dot-yellow", left: 9, top: 30 },
@@ -23,38 +71,21 @@ const HOTSPOTS = [
   { href: "/methodology#verify", title: "Security gate", sub: "Verify independently", dot: "bg-dot-red", left: 69, top: 65 },
 ];
 
-/** The committee's office, each station linking to the page it stands for. */
+/** The committee's office, with its stations numbered and linked below. */
 export function OfficeScene() {
   return (
     <div className={FRAME}>
       <div className="relative">
-        <Image src={hero} alt="The Argus committee at work in their office" priority placeholder="blur" sizes="(min-width: 1280px) 1232px, 100vw" className="h-auto w-full" />
+        <WorkingScene src={hero} agents={OFFICE} alt="The Argus committee at work in their office" priority sizes="(min-width: 1024px) 720px, 100vw" />
         {HOTSPOTS.map((h, i) => (
-          <span key={h.title} aria-hidden="true" className={`${PIN} absolute lg:hidden`} style={{ left: `${h.left + 5}%`, top: `${h.top + 5}%` }}>
+          <span key={h.title} aria-hidden="true" className={`${PIN} absolute`} style={{ left: `${h.left + 5}%`, top: `${h.top + 5}%` }}>
             {i + 1}
           </span>
         ))}
       </div>
-      <nav aria-label="Office stations" className="hidden lg:block">
-        {HOTSPOTS.map((h) => (
-          <Link
-            key={h.title}
-            href={h.href}
-            className={`${FOCUS} absolute flex items-center gap-2.5 whitespace-nowrap rounded-2xl border border-white bg-white/90 px-3.5 py-2 shadow-[0_8px_24px_-6px_rgb(20_20_20/0.12)] backdrop-blur-md transition-transform duration-200 hover:-translate-y-0.5 focus-visible:-translate-y-0.5`}
-            style={{ left: `${h.left}%`, top: `${h.top}%` }}
-          >
-            <span className={`size-2.5 rounded-full ${h.dot}`} />
-            <span className="leading-tight">
-              <span className="block text-xs font-semibold">{h.title}</span>
-              <span className="block text-[11px] text-[#63625C]">{h.sub}</span>
-            </span>
-          </Link>
-        ))}
-      </nav>
-      {/* Too small for floating labels: the same stations as a list under the picture. */}
-      <nav aria-label="Office stations" className="flex flex-wrap gap-2 p-3 lg:hidden">
+      <nav aria-label="Office stations" className="flex flex-wrap gap-2 p-3">
         {HOTSPOTS.map((h, i) => (
-          <Link key={h.title} href={h.href} className={`${FOCUS} flex min-h-11 items-center gap-2 rounded-full bg-white px-3.5 text-xs font-semibold`}>
+          <Link key={h.title} href={h.href} title={h.sub} className={`${FOCUS} flex min-h-11 items-center gap-2 rounded-full bg-white px-3.5 text-xs font-semibold hover:bg-white/60 lg:min-h-9`}>
             <span className={PIN}>{i + 1}</span>
             {h.title}
           </Link>
@@ -68,7 +99,7 @@ export function OfficeScene() {
 export function TableScene({ busy = false }: { busy?: boolean }) {
   return (
     <div className={FRAME}>
-      <Image src={roundtable} alt="Five analysts around the committee table" placeholder="blur" sizes="(min-width: 768px) 768px, 100vw" className="h-auto w-full" />
+      <WorkingScene src={roundtable} agents={TABLE} busy={busy} alt="Five analysts around the committee table" sizes="(min-width: 768px) 768px, 100vw" />
       <p role="status" className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium">
         <span className={`size-2 rounded-full ${busy ? "bg-dot-blue motion-safe:animate-pulse" : "bg-dot-green"}`} />
         {busy ? "Deliberating independently…" : "Committee ready"}
@@ -81,7 +112,7 @@ export function TableScene({ busy = false }: { busy?: boolean }) {
 export function VaultScene() {
   return (
     <div className={FRAME}>
-      <Image src={vault} alt="The vault and security gate that seal each decision" placeholder="blur" sizes="(min-width: 1024px) 560px, 100vw" className="h-auto w-full" />
+      <WorkingScene src={vault} agents={VAULT} alt="The vault and security gate that seal each decision" sizes="(min-width: 1024px) 560px, 100vw" />
     </div>
   );
 }

@@ -48,16 +48,15 @@ export default async function LandingPage() {
   return (
     <div>
       {/* Hero */}
-      <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 md:pt-16">
-        <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 text-xs text-muted-foreground">
+      <section className="mx-auto grid max-w-7xl gap-8 px-4 pt-10 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
+        <div>
+          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 text-xs text-muted-foreground">
           <span className="size-2 rounded-full bg-success" /> Live on Monad testnet
         </p>
-        <div className="mt-6 grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-10">
-          <h1 className="rise-in font-serif text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
+          <h1 className="rise-in mt-6 font-serif text-4xl leading-[1.05] sm:text-5xl xl:text-6xl">
             An AI investment committee you can audit.
           </h1>
-          <div>
-            <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               Five independent analysts debate every crypto asset. Their votes, reasoning and the exact data they saw are hashed and
               sealed on-chain — and every analyst’s track record is scored in public.
             </p>
@@ -70,13 +69,12 @@ export default async function LandingPage() {
               </Link>
             </div>
             <p className="mt-4 text-xs text-muted-foreground">Free starter credits · No card required · Not financial advice</p>
-          </div>
         </div>
 
-        <div className="relative mt-8">
+        <div className="min-w-0">
           <OfficeScene />
           {featured && (
-            <Link href={`/d/${featured.id}`} className="mt-2 block w-full rounded-xl border border-border bg-surface p-4 hover:border-foreground/30 sm:absolute sm:bottom-6 sm:left-6 sm:w-64">
+            <Link href={`/d/${featured.id}`} className="mt-2 block w-full rounded-xl border border-border bg-surface p-4 hover:border-foreground/30 sm:w-72">
               <p className="flex justify-between gap-2 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
                 Latest sealed decision <span>{timeAgo(featured.sealedAt ?? featured.createdAt)}</span>
               </p>

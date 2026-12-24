@@ -197,14 +197,8 @@ body {
 @keyframes rise-in { from { opacity: 0; filter: blur(6px); transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) { .rise-in { animation: none; } }
 
-/* Characters in the 3D scenes: a small working motion and a typing bubble. */
+/* Characters in the 3D scenes: a small working motion. */
 .agent-work { animation: agent-work var(--pace, 2.6s) ease-in-out infinite; }
-.agent-bubble { animation: agent-bubble 6s ease-in-out infinite both; }
-.agent-dot { animation: agent-dot 0.9s ease-in-out infinite; }
 @keyframes agent-work { 50% { transform: translateY(-0.9%) scale(1.012, 0.994); } }
-@keyframes agent-bubble { 0%, 55%, 100% { opacity: 0; } 10%, 45% { opacity: 1; } }
-@keyframes agent-dot { 50% { transform: translateY(-2px); opacity: 0.35; } }
 @media (prefers-reduced-motion: reduce) {
-  .agent-work, .agent-dot { animation: none; }
-  .agent-bubble { display: none; }
 }

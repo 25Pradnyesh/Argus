@@ -23,7 +23,7 @@ const VAULT = [at(29, 58, 6, 11), at(52.5, 64, 6, 11)];
 
 /**
  * A still render with its characters at work: each one is a soft-edged copy of
- * the picture that moves on its own, with a typing bubble above its head.
+ * the picture that moves on its own.
  */
 function WorkingScene({ src, agents, alt, sizes, priority, busy }: {
   src: StaticImageData; agents: Agent[]; alt: string; sizes: string; priority?: boolean; busy?: boolean;
@@ -43,14 +43,6 @@ function WorkingScene({ src, agents, alt, sizes, priority, busy }: {
               className="agent-motion agent-work absolute inset-0 h-full w-full"
               style={{ maskImage: mask, WebkitMaskImage: mask, transformOrigin: `${a.x}% ${a.y + a.ry}%`, animationDelay: delay }}
             />
-            <span
-              className="agent-motion agent-bubble absolute flex -translate-x-1/2 gap-0.5 rounded-full bg-white px-1.5 py-1 shadow-sm"
-              style={{ left: `${a.x}%`, top: `${a.y - a.ry - 4}%`, animationDelay: `${i * 0.9}s` }}
-            >
-              {[0, 1, 2].map((d) => (
-                <span key={d} className="agent-motion agent-dot size-1 rounded-full bg-[#141414]" style={{ animationDelay: `${d * 0.15}s` }} />
-              ))}
-            </span>
           </div>
         );
       })}
@@ -66,26 +58,43 @@ const HOTSPOTS = [
   { href: "/methodology#verify", title: "Vault", sub: "SHA-256 & seal", dot: "bg-dot-green", left: 31, top: 18 },
   { href: "/leaderboard", title: "Track record", sub: "Agent leaderboard", dot: "bg-dot-purple", left: 53, top: 12 },
   { href: "/methodology", title: "Prompt library", sub: "Methodology & code", dot: "bg-dot-blue", left: 66, top: 25 },
-  { href: "/decisions", title: "Decisions wall", sub: "Sealed records", dot: "bg-dot-orange", left: 79, top: 34 },
+  { href: "/decisions", title: "Decisions wall", sub: "Sealed records", dot: "bg-dot-orange", left: 78, top: 42 },
   { href: "/syndicate", title: "Desk 01", sub: "Consensus workbench", dot: "bg-dot-blue", left: 28, top: 68 },
   { href: "/methodology#verify", title: "Security gate", sub: "Verify independently", dot: "bg-dot-red", left: 69, top: 65 },
 ];
 
-/** The committee's office, with its stations numbered and linked below. */
+/** The committee's office, each station linking to the page it stands for. */
 export function OfficeScene() {
   return (
     <div className={FRAME}>
       <div className="relative">
         <WorkingScene src={hero} agents={OFFICE} alt="The Argus committee at work in their office" priority sizes="(min-width: 1024px) 720px, 100vw" />
         {HOTSPOTS.map((h, i) => (
-          <span key={h.title} aria-hidden="true" className={`${PIN} absolute`} style={{ left: `${h.left + 5}%`, top: `${h.top + 5}%` }}>
+          <span key={h.title} aria-hidden="true" className={`${PIN} absolute xl:hidden`} style={{ left: `${h.left + 5}%`, top: `${h.top + 5}%` }}>
             {i + 1}
           </span>
         ))}
+        <nav aria-label="Office stations" className="hidden xl:block">
+          {HOTSPOTS.map((h) => (
+            <Link
+              key={h.title}
+              href={h.href}
+              className={`${FOCUS} absolute flex items-center gap-2 whitespace-nowrap rounded-xl border border-white bg-white/90 px-2.5 py-1.5 shadow-[0_8px_24px_-6px_rgb(20_20_20/0.12)] backdrop-blur-md transition-transform duration-200 hover:-translate-y-0.5 focus-visible:-translate-y-0.5`}
+              style={{ left: `${h.left}%`, top: `${h.top}%` }}
+            >
+              <span className={`size-2 rounded-full ${h.dot}`} />
+              <span className="leading-tight">
+                <span className="block text-xs font-semibold">{h.title}</span>
+                <span className="block text-[11px] text-[#63625C]">{h.sub}</span>
+              </span>
+            </Link>
+          ))}
+        </nav>
       </div>
-      <nav aria-label="Office stations" className="flex flex-wrap gap-2 p-3">
+      {/* Too small for floating labels: the same stations as a list under the picture. */}
+      <nav aria-label="Office stations" className="flex flex-wrap gap-2 p-3 xl:hidden">
         {HOTSPOTS.map((h, i) => (
-          <Link key={h.title} href={h.href} title={h.sub} className={`${FOCUS} flex min-h-11 items-center gap-2 rounded-full bg-white px-3.5 text-xs font-semibold hover:bg-white/60 lg:min-h-9`}>
+          <Link key={h.title} href={h.href} title={h.sub} className={`${FOCUS} flex min-h-11 items-center gap-2 rounded-full bg-white px-3.5 text-xs font-semibold hover:bg-white/60`}>
             <span className={PIN}>{i + 1}</span>
             {h.title}
           </Link>

@@ -21,7 +21,7 @@ export function Logo() {
       </svg>
       <span className="leading-tight">
         <span className="block text-sm font-bold uppercase tracking-[0.34em]">Argus</span>
-        <span className="block text-[9px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">AI committee</span>
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">AI committee</span>
       </span>
     </Link>
   );

@@ -11,6 +11,8 @@ const FRAME = "relative overflow-hidden rounded-3xl bg-[#F4F3EF] text-[#141414]"
 // Label positions are percentages of the 16:9 render, taken from the Gemini design.
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141414]";
 
+const PIN = "flex size-5 shrink-0 items-center justify-center rounded-full bg-[#141414] text-[11px] font-bold text-white";
+
 const HOTSPOTS = [
   { href: "/methodology", title: "Whiteboard", sub: "Snapshot & inputs", dot: "bg-dot-yellow", left: 9, top: 30 },
   { href: "/methodology#verify", title: "Vault", sub: "SHA-256 & seal", dot: "bg-dot-green", left: 31, top: 18 },
@@ -25,7 +27,14 @@ const HOTSPOTS = [
 export function OfficeScene() {
   return (
     <div className={FRAME}>
-      <Image src={hero} alt="The Argus committee at work in their office" priority placeholder="blur" sizes="(min-width: 1280px) 1232px, 100vw" className="h-auto w-full" />
+      <div className="relative">
+        <Image src={hero} alt="The Argus committee at work in their office" priority placeholder="blur" sizes="(min-width: 1280px) 1232px, 100vw" className="h-auto w-full" />
+        {HOTSPOTS.map((h, i) => (
+          <span key={h.title} aria-hidden="true" className={`${PIN} absolute lg:hidden`} style={{ left: `${h.left + 5}%`, top: `${h.top + 5}%` }}>
+            {i + 1}
+          </span>
+        ))}
+      </div>
       <nav aria-label="Office stations" className="hidden lg:block">
         {HOTSPOTS.map((h) => (
           <Link
@@ -44,9 +53,9 @@ export function OfficeScene() {
       </nav>
       {/* Too small for floating labels: the same stations as a list under the picture. */}
       <nav aria-label="Office stations" className="flex flex-wrap gap-2 p-3 lg:hidden">
-        {HOTSPOTS.map((h) => (
+        {HOTSPOTS.map((h, i) => (
           <Link key={h.title} href={h.href} className={`${FOCUS} flex min-h-11 items-center gap-2 rounded-full bg-white px-3.5 text-xs font-semibold`}>
-            <span className={`size-2 rounded-full ${h.dot}`} />
+            <span className={PIN}>{i + 1}</span>
             {h.title}
           </Link>
         ))}

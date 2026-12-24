@@ -42,7 +42,7 @@ export function SiteFooter() {
         </div>
         {COLUMNS.map((col) => (
           <div key={col.title}>
-            <h3 className="mb-3 font-mono text-[10px] uppercase tracking-widest text-brass">{col.title}</h3>
+            <h3 className="mb-3 font-mono text-[11px] uppercase tracking-widest text-brass">{col.title}</h3>
             <ul className="space-y-2">
               {col.links.map((l) => (
                 <li key={l.href}>

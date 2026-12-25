@@ -13,11 +13,11 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="inline-flex size-7 items-center justify-center rounded-full border border-border bg-surface text-muted-foreground press hover:text-foreground"
+      className="inline-flex size-[31px] items-center justify-center rounded-full border border-border bg-surface text-muted-foreground press hover:text-foreground"
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       title={isDark ? "Light theme" : "Dark theme"}
     >
-      {isDark ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
+      {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
     </button>
   );
 }

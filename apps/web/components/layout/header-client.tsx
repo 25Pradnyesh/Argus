@@ -66,7 +66,7 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
     <button
       type="button"
       onClick={switchNetwork}
-      className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full press border border-warning/40 bg-warning/10 px-3 font-mono text-xs text-warning"
+      className="inline-flex h-[31px] items-center gap-1.5 whitespace-nowrap rounded-full press border border-warning/40 bg-warning/10 px-3.5 font-mono text-[13px] text-warning"
     >
       Switch to Monad
     </button>
@@ -75,7 +75,7 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
       type="button"
       onClick={disconnect}
       title="Disconnect wallet"
-      className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-success/30 bg-success/10 px-3 font-mono text-xs text-success"
+      className="inline-flex h-[31px] items-center gap-1.5 whitespace-nowrap rounded-full border border-success/30 bg-success/10 px-3.5 font-mono text-[13px] text-success"
     >
       <span className="size-1.5 rounded-full bg-success" />
       {shortAddress(address)}
@@ -85,16 +85,16 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
       type="button"
       disabled={isConnecting}
       onClick={connect}
-      className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-surface px-3 font-mono text-xs press hover:border-brass/50 disabled:opacity-50"
+      className="inline-flex h-[31px] items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-surface px-3.5 font-mono text-[13px] press hover:border-brass/50 disabled:opacity-50"
     >
-      <Wallet className="size-3.5" />
+      <Wallet className="size-4" />
       {isConnecting ? "Connecting…" : "Connect wallet"}
     </button>
   );
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-12 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-[53px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <div className="flex items-center gap-4">
           <Logo />
           <nav className="hidden items-center gap-1 rounded-full border border-border bg-surface p-0.5 xl:flex" aria-label="Main">
@@ -104,7 +104,7 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
                 href={item.href}
                 aria-current={isActive(pathname, item.href) ? "page" : undefined}
                 className={cn(
-                  "whitespace-nowrap rounded-full px-2.5 py-1 text-[13px] font-medium transition-colors",
+                  "whitespace-nowrap rounded-full px-[11px] py-[5px] text-[14.5px] font-medium transition-colors",
                   isActive(highlighted, item.href) ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -122,28 +122,28 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
               <Link
                 href="/account"
                 aria-current={isActive(pathname, "/account") ? "page" : undefined}
-                className="inline-flex h-7 items-center gap-2 rounded-full border border-border bg-surface aria-[current=page]:border-foreground px-3 font-mono text-xs press hover:border-brass/50"
+                className="inline-flex h-[31px] items-center gap-2 rounded-full border border-border bg-surface aria-[current=page]:border-foreground px-3.5 font-mono text-[13px] press hover:border-brass/50"
                 title={`${user.email} — account & credits`}
               >
-                <span className="text-xs text-brass">Credits</span>
+                <span className="text-[13px] text-brass">Credits</span>
                 <span className="tabular font-semibold">{formatUsd(user.creditsUsd)}</span>
               </Link>
               <button
                 type="button"
                 onClick={logout}
-                className="inline-flex size-7 items-center justify-center rounded-full border border-border bg-surface text-muted-foreground press hover:text-foreground"
+                className="inline-flex size-[31px] items-center justify-center rounded-full border border-border bg-surface text-muted-foreground press hover:text-foreground"
                 aria-label="Log out"
                 title="Log out"
               >
-                <LogOut className="size-3.5" />
+                <LogOut className="size-4" />
               </button>
             </>
           ) : (
             <>
-              <Link href="/login" className="inline-flex h-7 items-center rounded-full border border-border bg-surface px-3 text-xs font-medium press hover:bg-surface-2">
+              <Link href="/login" className="inline-flex h-[31px] items-center rounded-full border border-border bg-surface px-3.5 text-[13px] font-medium press hover:bg-surface-2">
                 Log in
               </Link>
-              <Link href="/signup" className="inline-flex h-7 items-center rounded-full bg-foreground px-3 text-xs font-semibold text-background press hover:bg-foreground/90">
+              <Link href="/signup" className="inline-flex h-[31px] items-center rounded-full bg-foreground px-3.5 text-[13px] font-semibold text-background press hover:bg-foreground/90">
                 Get started
               </Link>
             </>
@@ -156,12 +156,12 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
             ref={menuButton}
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex size-7 items-center justify-center rounded-full border border-border bg-surface"
+            className="inline-flex size-[31px] items-center justify-center rounded-full border border-border bg-surface"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
           >
-            {open ? <X className="size-3.5" /> : <Menu className="size-3.5" />}
+            {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
         </div>
       </div>

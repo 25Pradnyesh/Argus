@@ -96,7 +96,7 @@ export function TradingViewChart({ asset }: TradingViewChartProps) {
         </div>
         <span className="hidden font-mono text-xs text-muted-foreground sm:inline">Chart for context — agents use the snapshot data</span>
       </div>
-      <div className="relative min-h-[320px] flex-1">
+      <div className="relative min-h-[280px] flex-1">
         <div id={containerId} ref={containerRef} className="absolute inset-0" />
         {(!symbol || status !== "ready") && (
           <div className="absolute inset-0 flex items-center justify-center gap-2 text-xs text-muted-foreground">

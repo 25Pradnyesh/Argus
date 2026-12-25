@@ -157,7 +157,7 @@ export default async function DecisionPage({ params }: Props) {
           )}
         </div>
 
-        <aside className="space-y-3 lg:sticky lg:top-18 lg:col-span-4 lg:self-start">
+        <aside className="space-y-3 lg:sticky lg:top-20 lg:col-span-4 lg:self-start">
           <section className="rounded-md border border-border bg-surface p-4">
             <h2 className="mb-3 text-base font-semibold">Consensus</h2>
             <ConsensusBar breakdown={d.breakdown as Record<string, number>} />

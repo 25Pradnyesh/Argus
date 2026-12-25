@@ -36,18 +36,18 @@ export default async function LeaderboardPage() {
         title="Agent leaderboard"
         description={`Every sealed decision is scored ${OUTCOME_HORIZON_DAYS} days later against the realized price move. Rankings use the reputation index (1 − time-decayed Brier score), which punishes confident mistakes.`}
       />
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-      <TableScene showStatus={false} />
-      <dl className="grid grid-cols-2 gap-4">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <TableScene showStatus={false} zoom />
+      <dl className="grid grid-cols-2 gap-4 lg:grid-cols-1 lg:gap-3">
         {[
           ["Scored decisions", lb.scoredDecisions.toLocaleString()],
           ["Awaiting horizon", lb.pendingDecisions.toLocaleString()],
           ["Committee hit rate", lb.committee ? pct(lb.committee.hitRate) : "—"],
           ["Committee reputation", lb.committee ? lb.committee.reputation.toFixed(3) : "—"],
         ].map(([label, value]) => (
-          <div key={label} className="flex flex-col justify-center rounded-md border border-border bg-surface px-5 py-4">
+          <div key={label} className="flex flex-col justify-between lg:justify-center rounded-md border border-border bg-surface p-4">
             <dt className="text-sm text-muted-foreground">{label}</dt>
-            <dd className="tabular mt-1 font-serif text-3xl font-bold sm:text-4xl">{value}</dd>
+            <dd className="tabular mt-1 font-serif text-3xl font-bold">{value}</dd>
           </div>
         ))}
       </dl>

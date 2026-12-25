@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { cn } from '@workspace/ui/lib/utils';
 
 export type SpotlightShape = 'circle' | 'beam';
 
@@ -301,7 +302,7 @@ const SpotlightCard = ({
   return (
     <div
       ref={rootRef}
-      className={`${CARD}${className ? ` ${className}` : ''}`}
+      className={cn(CARD, className)}
       style={
         {
           '--spotlight-card-surface': palette.surface,

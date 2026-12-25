@@ -5,6 +5,7 @@ import { Skeleton } from "@workspace/ui/components/skeleton";
 import DecryptedText from "@/components/react-bits/DecryptedText";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import { agentById } from "@/lib/agents";
+import { AgentAvatar } from "./agent-avatar";
 import { VoteBadge, voteBgClass } from "./vote-badge";
 
 export interface AgentCardData {
@@ -27,18 +28,16 @@ export function AgentCard({ data }: { data: AgentCardData }) {
   return (
     <SpotlightCard
       role="article"
-      className={`flex flex-col rounded-2xl p-4 ${data.status === "abstained" || data.status === "failed" ? "opacity-90" : ""}`}
+      className={`flex flex-col rounded-md p-5 ${data.status === "abstained" || data.status === "failed" ? "opacity-90" : ""}`}
       spotlightColor="var(--foreground)"
       intensity={0.08}
       style={{ "--spotlight-card-surface": "var(--surface)", "--spotlight-card-border": "var(--border)", "--spotlight-card-shadow": "none" } as React.CSSProperties}
       aria-busy={data.status === "pending"}
     >
       <header className="flex items-start justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="flex size-7 items-center justify-center rounded-sm border border-border bg-surface-2 font-mono text-xs font-bold text-brass">
-            {agent?.short ?? "AGT"}
-          </span>
-          <div>
+        <div className="flex min-w-0 items-center gap-2.5">
+          {agent && <AgentAvatar id={agent.id} />}
+          <div className="min-w-0">
             <h3 className="font-serif text-sm font-bold leading-tight">{name}</h3>
             <p className="text-xs text-muted-foreground">{agent?.framework}</p>
           </div>
@@ -58,17 +57,17 @@ export function AgentCard({ data }: { data: AgentCardData }) {
       )}
 
       {data.status === "ok" && (
-        <div className="mt-4 flex flex-1 flex-col gap-3">
+        <div className="mt-4 flex flex-1 flex-col gap-3 transition-opacity duration-200 ease-out starting:opacity-0">
           <div className="space-y-1">
-            <div className="flex justify-between font-mono text-xs text-muted-foreground">
+            <div className="flex justify-between text-xs text-muted-foreground">
               <span>Confidence</span>
-              <span className="tabular font-bold text-foreground">{data.confidence}%</span>
+              <span className="tabular font-mono font-bold text-foreground">{data.confidence}%</span>
             </div>
-            <div className="h-1 overflow-hidden bg-muted">
-              <div className={`h-full ${voteBgClass(data.vote)}`} style={{ width: `${data.confidence ?? 0}%` }} />
+            <div className="h-1 overflow-hidden rounded-full bg-muted">
+              <div className={`h-full rounded-full ${voteBgClass(data.vote)}`} style={{ width: `${data.confidence ?? 0}%` }} />
             </div>
           </div>
-          <p className="text-xs leading-relaxed text-foreground/85">{data.reasoning}</p>
+          <p className="text-sm leading-relaxed text-foreground/85">{data.reasoning}</p>
           {data.dataPointsCited && data.dataPointsCited.length > 0 && (
             <ul className="flex flex-wrap gap-1" aria-label="Data points cited">
               {data.dataPointsCited.map((c, i) => (

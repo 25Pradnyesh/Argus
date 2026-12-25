@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getLeaderboard } from "@/lib/leaderboard";
 import { OUTCOME_HORIZON_DAYS } from "@/lib/outcomes";
 import { agentById, AGENT_ROSTER } from "@/lib/agents";
+import { AgentAvatar } from "@/components/agent-avatar";
 import { PageContainer, PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = {
@@ -35,23 +36,22 @@ export default async function LeaderboardPage() {
         title="Agent leaderboard"
         description={`Every sealed decision is scored ${OUTCOME_HORIZON_DAYS} days later against the realized price move. Rankings use the reputation index (1 − time-decayed Brier score), which punishes confident mistakes.`}
       />
-      <div className="mx-auto w-full max-w-md">
-        <TableScene />
-      </div>
-
-      <dl className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <TableScene showStatus={false} />
+      <dl className="grid grid-cols-2 gap-4">
         {[
           ["Scored decisions", lb.scoredDecisions.toLocaleString()],
           ["Awaiting horizon", lb.pendingDecisions.toLocaleString()],
           ["Committee hit rate", lb.committee ? pct(lb.committee.hitRate) : "—"],
           ["Committee reputation", lb.committee ? lb.committee.reputation.toFixed(3) : "—"],
         ].map(([label, value]) => (
-          <div key={label} className="rounded-md border border-border bg-surface p-4">
+          <div key={label} className="flex flex-col justify-end rounded-md border border-border bg-surface p-5">
             <dt className="text-xs text-muted-foreground">{label}</dt>
             <dd className="tabular mt-1 font-serif text-2xl font-bold">{value}</dd>
           </div>
         ))}
       </dl>
+      </div>
 
       {lb.scoredDecisions === 0 && (
         <div className="rounded-md border border-dashed border-border p-8 text-center">
@@ -85,11 +85,16 @@ export default async function LeaderboardPage() {
                 <tr key={row.agentId}>
                   <td className="px-4 py-3 font-mono text-xs text-muted-foreground">{r ? i + 1 : "—"}</td>
                   <td className="px-4 py-3">
-                    <p className="font-medium">{a?.name ?? row.agentId}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {a?.framework}
-                      {row.abstentions > 0 && ` · abstained ${row.abstentions}×`}
-                    </p>
+                    <div className="flex items-center gap-3">
+                      {a && <AgentAvatar id={a.id} />}
+                      <div>
+                        <p className="font-medium">{a?.name ?? row.agentId}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {a?.framework}
+                          {row.abstentions > 0 && ` · abstained ${row.abstentions}×`}
+                        </p>
+                      </div>
+                    </div>
                   </td>
                   <td className="tabular px-4 py-3 text-right font-mono">{r?.calls ?? 0}</td>
                   <td className="tabular px-4 py-3 text-right font-mono">{r ? pct(r.hitRate) : "—"}</td>

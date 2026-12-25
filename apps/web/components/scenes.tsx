@@ -79,7 +79,7 @@ export function OfficeScene() {
             <Link
               key={h.title}
               href={h.href}
-              className={`${FOCUS} absolute flex items-center gap-2 whitespace-nowrap rounded-xl border border-white bg-white/90 px-2.5 py-1.5 shadow-[0_8px_24px_-6px_rgb(20_20_20/0.12)] backdrop-blur-md transition-transform duration-200 hover:-translate-y-0.5 focus-visible:-translate-y-0.5`}
+              className={`${FOCUS} absolute flex items-center gap-2 whitespace-nowrap rounded-xl border border-white bg-white/90 px-2.5 py-1.5 shadow-[0_8px_24px_-6px_rgb(20_20_20/0.12)] transition-shadow duration-150 hover:shadow-[0_8px_24px_-4px_rgb(20_20_20/0.28)]`}
               style={{ left: `${h.left}%`, top: `${h.top}%` }}
             >
               <span className={`size-2 rounded-full ${h.dot}`} />
@@ -105,14 +105,14 @@ export function OfficeScene() {
 }
 
 /** The round table on the workbench, with the run state. */
-export function TableScene({ busy = false }: { busy?: boolean }) {
+export function TableScene({ busy = false, showStatus = true }: { busy?: boolean; showStatus?: boolean }) {
   return (
     <div className={FRAME}>
       <WorkingScene src={roundtable} agents={TABLE} busy={busy} alt="Five analysts around the committee table" sizes="(min-width: 768px) 768px, 100vw" />
-      <p role="status" className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-medium">
+      {showStatus && <p role="status" className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-medium">
         <span className={`size-2 rounded-full ${busy ? "bg-dot-blue motion-safe:animate-pulse" : "bg-dot-green"}`} />
         {busy ? "Deliberating independently…" : "Committee ready"}
-      </p>
+      </p>}
     </div>
   );
 }

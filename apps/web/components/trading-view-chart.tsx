@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { Spinner } from "@workspace/ui/components/spinner";
 
@@ -8,99 +8,99 @@ interface TradingViewChartProps {
   asset: string;
 }
 
-function getTradingViewSymbol(asset: string): string {
-  const clean = asset.trim().toUpperCase();
-  if (!clean) return "BINANCE:BTCUSDT";
-
-  // Specific overrides where ticker differs on Binance
-  const SYMBOL_OVERRIDES: Record<string, string> = {
-    USDT: "BINANCE:USDCUSDT",
-    USDC: "BINANCE:USDCUSDT",
-    POL: "BINANCE:POLUSDT",
-    MATIC: "BINANCE:MATICUSDT",
-    TON: "BINANCE:TONUSDT",
-    FET: "BINANCE:FETUSDT",
-    RENDER: "BINANCE:RENDERUSDT",
-  };
-
-  if (SYMBOL_OVERRIDES[clean]) {
-    return SYMBOL_OVERRIDES[clean];
-  }
-
-  // Dynamic BINANCE:{TICKER}USDT pattern
-  return `BINANCE:${clean}USDT`;
+function getTradingViewSymbol(asset: string): string | null {
+  const ticker = asset.trim().toUpperCase() || "BTC";
+  return ticker === "USDT" ? null : `BINANCE:${ticker}USDT`;
 }
+
+type Widget = { remove?: () => void };
+type TradingViewWindow = Window & {
+  TradingView?: { widget?: new (options: Record<string, unknown>) => Widget };
+};
 
 export function TradingViewChart({ asset }: TradingViewChartProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [scriptLoaded, setScriptLoaded] = useState(false);
+  const [status, setStatus] = useState<"loading" | "ready" | "unavailable">("loading");
 
   const { resolvedTheme } = useTheme();
   const theme = resolvedTheme === "light" ? "light" : "dark";
   const symbol = getTradingViewSymbol(asset);
-  const containerId = `tradingview_${asset.toLowerCase().replace(/[^a-z0-9]/g, "")}_chart`;
+  const pair = symbol?.replace(/^BINANCE:/, "").replace(/USDT$/, "/USDT");
+  const containerId = `tradingview_${useId().replace(/[^a-z0-9_-]/gi, "")}`;
 
   useEffect(() => {
-    // Check if script already exists
-    if ((window as any).TradingView) {
-      setScriptLoaded(true);
-      return;
+    const container = containerRef.current;
+    if (!symbol || !container) return;
+    const tradingView = window as TradingViewWindow;
+    let widget: Widget | undefined;
+    let script: HTMLScriptElement | undefined;
+
+    function createWidget() {
+      const Widget = tradingView.TradingView?.widget;
+      if (typeof Widget !== "function") {
+        setStatus("unavailable");
+        return;
+      }
+
+      try {
+        widget = new Widget({
+          autosize: true,
+          symbol,
+          interval: "D",
+          timezone: "Etc/UTC",
+          theme,
+          style: "1",
+          locale: "en",
+          enable_publishing: false,
+          allow_symbol_change: false,
+          container_id: containerId,
+          hide_side_toolbar: true,
+          studies: ["RSI@tv-basicstudies", "MACD@tv-basicstudies"],
+        });
+        setStatus("ready");
+      } catch {
+        container?.replaceChildren();
+        setStatus("unavailable");
+      }
     }
 
-    const script = document.createElement("script");
-    script.id = "tradingview-widget-script";
-    script.src = "https://s3.tradingview.com/tv.js";
-    script.async = true;
-    script.onload = () => setScriptLoaded(true);
-    document.head.appendChild(script);
+    if (tradingView.TradingView) {
+      createWidget();
+    } else {
+      setStatus("loading");
+      script = document.createElement("script");
+      script.src = "https://s3.tradingview.com/tv.js";
+      script.async = true;
+      script.onload = createWidget;
+      script.onerror = () => setStatus("unavailable");
+      document.head.appendChild(script);
+    }
 
     return () => {
-      // Keep script cached once loaded
+      if (script) {
+        script.onload = null;
+        script.onerror = null;
+        script.remove();
+      }
+      widget?.remove?.();
+      container.replaceChildren();
     };
-  }, []);
-
-  useEffect(() => {
-    if (!scriptLoaded || !containerRef.current) return;
-
-    // Clear previous widget content
-    containerRef.current.innerHTML = "";
-
-    const widgetContainer = document.createElement("div");
-    widgetContainer.id = containerId;
-    widgetContainer.className = "h-full w-full";
-    containerRef.current.appendChild(widgetContainer);
-
-    if ((window as any).TradingView) {
-      new (window as any).TradingView.widget({
-        autosize: true,
-        symbol,
-        interval: "D",
-        timezone: "Etc/UTC",
-        theme,
-        style: "1",
-        locale: "en",
-        enable_publishing: false,
-        allow_symbol_change: false,
-        container_id: containerId,
-        hide_side_toolbar: true,
-        studies: ["RSI@tv-basicstudies", "MACD@tv-basicstudies"],
-      });
-    }
-  }, [scriptLoaded, symbol, containerId, theme]);
+  }, [symbol, containerId, theme]);
 
   return (
     <div className="flex h-full w-full flex-col overflow-hidden rounded-md border border-border bg-surface">
       <div className="flex items-center justify-between border-b border-border px-3 py-2">
         <div className="flex items-center gap-2">
-          <span className="font-mono text-xs font-semibold tracking-wide">{asset.toUpperCase()}/USDT</span>
+          <span className="font-mono text-xs font-semibold tracking-wide">{pair ?? "USDT"}</span>
           <span className="font-mono text-xs text-muted-foreground">Daily · Binance via TradingView</span>
         </div>
         <span className="hidden font-mono text-xs text-muted-foreground sm:inline">Chart for context — agents use the snapshot data</span>
       </div>
-      <div ref={containerRef} className="relative flex min-h-[320px] flex-1 items-center justify-center">
-        {!scriptLoaded && (
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <Spinner /> Loading chart…
+      <div className="relative min-h-[320px] flex-1">
+        <div id={containerId} ref={containerRef} className="absolute inset-0" />
+        {(!symbol || status !== "ready") && (
+          <div className="absolute inset-0 flex items-center justify-center gap-2 text-xs text-muted-foreground">
+            {!symbol || status === "unavailable" ? "Chart unavailable" : <><Spinner /> Loading chart…</>}
           </div>
         )}
       </div>

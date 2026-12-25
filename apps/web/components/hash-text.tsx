@@ -11,7 +11,7 @@ export function HashText({ value, label, href }: { value: string | null | undefi
   return (
     <span className="inline-flex items-center gap-1.5 font-mono text-xs">
       {href ? (
-        <a href={href} target="_blank" rel="noreferrer" className="underline decoration-border underline-offset-4 hover:text-brass" title={value}>
+        <a href={href} target="_blank" rel="noreferrer" className="py-1 underline decoration-border underline-offset-4 hover:text-brass" title={value}>
           {display}
         </a>
       ) : (

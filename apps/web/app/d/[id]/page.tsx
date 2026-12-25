@@ -228,7 +228,7 @@ export default async function DecisionPage({ params }: Props) {
                   </Field>
                 )}
                 <Field label="Explorer">
-                  <a href={explorerTxUrl(d.txHash)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs hover:text-brass">
+                  <a href={explorerTxUrl(d.txHash)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 py-1 text-xs hover:text-brass">
                     View <ExternalLink className="size-3" />
                   </a>
                 </Field>

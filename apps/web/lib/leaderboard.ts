@@ -1,5 +1,6 @@
 import { isCallCorrect, summarizeTrackRecord, type ScoredCall, type TrackRecord } from "@argus/consensus";
 import type { VoteDirection } from "@argus/shared-types";
+import { AGENT_ROSTER } from "@/lib/agents";
 import { db } from "@/lib/db";
 
 const DAY_MS = 86_400_000;
@@ -18,6 +19,20 @@ export interface Leaderboard {
   committee: TrackRecord | null;
   scoredDecisions: number;
   pendingDecisions: number;
+}
+
+export function rankLeaderboardRows(rows: readonly LeaderboardRow[]): LeaderboardRow[] {
+  const byId = new Map(rows.map((row) => [row.agentId, row]));
+  for (const { id } of AGENT_ROSTER) {
+    if (!byId.has(id)) byId.set(id, { agentId: id, record: null, abstentions: 0, recent: [] });
+  }
+
+  const rosterOrder = new Map(AGENT_ROSTER.map(({ id }, index) => [id, index]));
+  return [...byId.values()].sort((a, b) =>
+    (b.record?.reputation ?? -1) - (a.record?.reputation ?? -1) ||
+    (rosterOrder.get(a.agentId) ?? AGENT_ROSTER.length) - (rosterOrder.get(b.agentId) ?? AGENT_ROSTER.length) ||
+    a.agentId.localeCompare(b.agentId),
+  );
 }
 
 export async function getLeaderboard(now = Date.now()): Promise<Leaderboard> {
@@ -68,7 +83,5 @@ export async function getLeaderboard(now = Date.now()): Promise<Leaderboard> {
     abstentions: e.abstentions,
     recent: e.calls.slice(0, 10).map((c) => c.correct),
   }));
-  agents.sort((a, b) => (b.record?.reputation ?? -1) - (a.record?.reputation ?? -1));
-
-  return { agents, committee: summarizeTrackRecord(committee), scoredDecisions: outcomes.length, pendingDecisions };
+  return { agents: rankLeaderboardRows(agents), committee: summarizeTrackRecord(committee), scoredDecisions: outcomes.length, pendingDecisions };
 }

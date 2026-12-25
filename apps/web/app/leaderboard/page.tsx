@@ -3,7 +3,7 @@ import { TableScene } from "@/components/scenes";
 import Link from "next/link";
 import { getLeaderboard } from "@/lib/leaderboard";
 import { OUTCOME_HORIZON_DAYS } from "@/lib/outcomes";
-import { agentById, AGENT_ROSTER } from "@/lib/agents";
+import { agentById } from "@/lib/agents";
 import { AgentAvatar } from "@/components/agent-avatar";
 import { PageContainer, PageHeader } from "@/components/page-header";
 
@@ -27,8 +27,6 @@ function Streak({ recent }: { recent: boolean[] }) {
 
 export default async function LeaderboardPage() {
   const lb = await getLeaderboard();
-  const known = new Set(lb.agents.map((a) => a.agentId));
-  const rows = [...lb.agents, ...AGENT_ROSTER.filter((a) => !known.has(a.id)).map((a) => ({ agentId: a.id, record: null, abstentions: 0, recent: [] }))];
 
   return (
     <PageContainer className="space-y-5">
@@ -37,7 +35,7 @@ export default async function LeaderboardPage() {
         description={`Every sealed decision is scored ${OUTCOME_HORIZON_DAYS} days later against the realized price move. Rankings use the reputation index (1 − time-decayed Brier score), which punishes confident mistakes.`}
       />
       <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-      <TableScene showStatus={false} zoom />
+      <TableScene showStatus={false} zoom sizes="(min-width: 1280px) 908px, (min-width: 1024px) calc((100vw - 64px) * 2 / 3 * 1.12), (min-width: 640px) calc((100vw - 48px) * 1.12), calc((100vw - 32px) * 1.12)" />
       <dl className="grid grid-cols-2 gap-4 lg:grid-cols-1 lg:gap-3">
         {[
           ["Scored decisions", lb.scoredDecisions.toLocaleString()],
@@ -63,6 +61,10 @@ export default async function LeaderboardPage() {
         </div>
       )}
 
+      {lb.agents.every((a) => a.record === null) && (
+        <p className="text-sm text-muted-foreground">Analysts are in starting roster order and will re-rank automatically once decisions are scored.</p>
+      )}
+
       <div className="overflow-x-auto rounded-md border border-border">
         <table className="w-full min-w-[720px] text-left text-sm">
           <thead className="bg-surface-2 text-xs text-muted-foreground">
@@ -78,12 +80,12 @@ export default async function LeaderboardPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-border bg-surface">
-            {rows.map((row, i) => {
+            {lb.agents.map((row, i) => {
               const a = agentById(row.agentId);
               const r = row.record;
               return (
                 <tr key={row.agentId}>
-                  <td className="px-4 py-3 font-mono text-xs text-muted-foreground">{r ? i + 1 : "—"}</td>
+                  <td className="px-4 py-3 font-mono font-semibold tabular-nums text-foreground">{i + 1}</td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       {a && <AgentAvatar id={a.id} />}

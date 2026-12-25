@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Menu, X, Wallet, LogOut } from "lucide-react";
 import { cn } from "@workspace/ui/lib/utils";
 import { useWallet } from "@/hooks/use-wallet";
@@ -30,6 +30,9 @@ const isActive = (pathname: string, href: string) => (href === "/" ? pathname ==
 
 export function HeaderClient({ user }: { user: HeaderUser | null }) {
   const pathname = usePathname();
+  const next = useSearchParams().get("next");
+  // Signed-out visitors to a private page land on /login?next=…; keep the tab they clicked highlighted.
+  const highlighted = next && (pathname === "/login" || pathname === "/signup") ? next : pathname;
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [logoutFailed, setLogoutFailed] = useState(false);
@@ -102,7 +105,7 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
                 aria-current={isActive(pathname, item.href) ? "page" : undefined}
                 className={cn(
                   "whitespace-nowrap rounded-full px-2.5 py-1 text-[13px] font-medium transition-colors",
-                  isActive(pathname, item.href) ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground",
+                  isActive(highlighted, item.href) ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 {item.label}
@@ -172,7 +175,7 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
                 href={item.href}
                 onClick={() => setOpen(false)}
                 aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                className={cn("py-2.5 text-base", isActive(pathname, item.href) ? "font-semibold text-foreground" : "text-muted-foreground")}
+                className={cn("py-2.5 text-base", isActive(highlighted, item.href) ? "font-semibold text-foreground" : "text-muted-foreground")}
               >
                 {item.label}
               </Link>

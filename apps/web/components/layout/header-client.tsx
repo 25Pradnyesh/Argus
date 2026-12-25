@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Menu, X, Wallet, LogOut } from "lucide-react";
@@ -32,12 +32,29 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const { address, isConnecting, isWrongNetwork, connect, disconnect, switchNetwork } = useWallet();
+  const [logoutFailed, setLogoutFailed] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const { address, error: walletError, isConnecting, isWrongNetwork, connect, disconnect, switchNetwork } = useWallet();
 
   const nav = [...HOME, ...PUBLIC_NAV, ...(user ? [{ href: "/history", label: "History" }] : [])];
 
+  useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      menuButton.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
   async function logout() {
-    await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+    const res = await fetch("/api/auth/logout", { method: "POST" }).catch(() => null);
+    setLogoutFailed(!res?.ok);
+    if (!res?.ok) return;
     router.push("/login");
     router.refresh();
   }
@@ -46,7 +63,7 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
     <button
       type="button"
       onClick={switchNetwork}
-      className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-warning/40 bg-warning/10 px-3 font-mono text-xs text-warning"
+      className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full press border border-warning/40 bg-warning/10 px-3 font-mono text-xs text-warning"
     >
       Switch to Monad
     </button>
@@ -65,7 +82,7 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
       type="button"
       disabled={isConnecting}
       onClick={connect}
-      className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-surface px-3 font-mono text-xs transition-colors hover:border-brass/50 disabled:opacity-50"
+      className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-surface px-3 font-mono text-xs press hover:border-brass/50 disabled:opacity-50"
     >
       <Wallet className="size-3.5" />
       {isConnecting ? "Connecting…" : "Connect wallet"}
@@ -101,7 +118,7 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
             <>
               <Link
                 href="/account"
-                className="inline-flex h-7 items-center gap-2 rounded-full border border-border bg-surface px-3 font-mono text-xs transition-colors hover:border-brass/50"
+                className="inline-flex h-7 items-center gap-2 rounded-full border border-border bg-surface px-3 font-mono text-xs press hover:border-brass/50"
                 title={`${user.email} — account & credits`}
               >
                 <span className="text-xs text-brass">Credits</span>
@@ -110,7 +127,7 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
               <button
                 type="button"
                 onClick={logout}
-                className="inline-flex size-7 items-center justify-center rounded-full border border-border bg-surface text-muted-foreground transition-colors hover:text-foreground"
+                className="inline-flex size-7 items-center justify-center rounded-full border border-border bg-surface text-muted-foreground press hover:text-foreground"
                 aria-label="Log out"
                 title="Log out"
               >
@@ -119,10 +136,10 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
             </>
           ) : (
             <>
-              <Link href="/login" className="inline-flex h-7 items-center rounded-full border border-border bg-surface px-3 text-xs font-medium hover:bg-surface-2">
+              <Link href="/login" className="inline-flex h-7 items-center rounded-full border border-border bg-surface px-3 text-xs font-medium press hover:bg-surface-2">
                 Log in
               </Link>
-              <Link href="/signup" className="inline-flex h-7 items-center rounded-full bg-foreground px-3 text-xs font-semibold text-background hover:bg-foreground/90">
+              <Link href="/signup" className="inline-flex h-7 items-center rounded-full bg-foreground px-3 text-xs font-semibold text-background press hover:bg-foreground/90">
                 Get started
               </Link>
             </>
@@ -132,11 +149,13 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
         <div className="flex items-center gap-2 xl:hidden">
           <ThemeToggle />
           <button
+            ref={menuButton}
             type="button"
             onClick={() => setOpen((v) => !v)}
             className="inline-flex size-7 items-center justify-center rounded-full border border-border bg-surface"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
+            aria-controls="mobile-menu"
           >
             {open ? <X className="size-3.5" /> : <Menu className="size-3.5" />}
           </button>
@@ -144,14 +163,15 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
       </div>
 
       {open && (
-        <div className="border-t border-border px-4 pb-4 xl:hidden">
+        <div id="mobile-menu" className="border-t border-border px-4 pb-4 transition-opacity duration-150 ease-out starting:opacity-0 xl:hidden">
           <nav className="flex flex-col py-2" aria-label="Mobile">
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className={cn("py-1.5 text-sm", isActive(pathname, item.href) ? "text-foreground" : "text-muted-foreground")}
+                aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                className={cn("py-2.5 text-base", isActive(pathname, item.href) ? "font-semibold text-foreground" : "text-muted-foreground")}
               >
                 {item.label}
               </Link>
@@ -161,21 +181,27 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
             {user ? (
               <>
                 {walletControl}
-                <Link href="/account" onClick={() => setOpen(false)} className="inline-flex h-7 items-center rounded-full border border-border px-3 font-mono text-xs">
+                <Link href="/account" onClick={() => setOpen(false)} className="inline-flex h-10 items-center rounded-full border border-border px-4 font-mono text-xs">
                   {formatUsd(user.creditsUsd)} credits
                 </Link>
-                <button type="button" onClick={logout} className="inline-flex h-7 items-center rounded-full border border-border px-3 text-xs">
+                <button type="button" onClick={logout} className="inline-flex h-10 items-center rounded-full border border-border px-4 text-xs">
                   Log out
                 </button>
               </>
             ) : (
               <>
-                <Link href="/login" className="inline-flex h-7 items-center rounded-full border border-border px-3 text-xs">Log in</Link>
-                <Link href="/signup" className="inline-flex h-7 items-center rounded-full bg-foreground px-3 text-xs font-semibold text-background">Get started</Link>
+                <Link href="/login" className="inline-flex h-10 items-center rounded-full border border-border px-4 text-xs">Log in</Link>
+                <Link href="/signup" className="inline-flex h-10 items-center rounded-full bg-foreground px-4 text-xs font-semibold text-background">Get started</Link>
               </>
             )}
           </div>
         </div>
+      )}
+
+      {(logoutFailed || (user && walletError)) && (
+        <p role="alert" className="border-t border-border bg-surface px-4 py-2 text-center text-xs text-destructive">
+          {logoutFailed ? "You are still logged in: the log out request failed. Try again." : `Wallet: ${walletError}`}
+        </p>
       )}
     </header>
   );

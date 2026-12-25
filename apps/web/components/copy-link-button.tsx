@@ -14,7 +14,7 @@ export function CopyLinkButton() {
           setTimeout(() => setCopied(false), 1500);
         })
       }
-      className="inline-flex h-8 items-center gap-1.5 rounded-sm border border-border px-3 text-xs hover:bg-surface-2"
+      className="inline-flex h-8 items-center gap-1.5 rounded-sm border border-border px-3 text-xs press hover:bg-surface-2"
     >
       {copied ? <Check className="size-3.5 text-success" /> : <Link2 className="size-3.5" />}
       {copied ? "Copied" : "Copy link"}

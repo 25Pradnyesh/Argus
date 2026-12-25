@@ -33,6 +33,8 @@ interface Props {
 
 type CheckState = { status: "pending" | "running" | "pass" | "fail" | "skip"; detail?: string };
 
+const STATUS_LABELS = { pending: "Pending", running: "Running", pass: "Passed", fail: "Failed", skip: "Skipped" };
+
 async function sha256Hex(text: string): Promise<string> {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -110,6 +112,11 @@ export function VerifyPanel(props: Props) {
     setRunning(false);
   }
 
+  const statuses = results ? Object.values(results).map(({ status }) => status) : [];
+  const passed = statuses.filter((status) => status === "pass").length;
+  const failed = statuses.filter((status) => status === "fail").length;
+  const skipped = statuses.filter((status) => status === "skip").length;
+
   return (
     <div className="mt-4 space-y-3">
       <button
@@ -118,7 +125,7 @@ export function VerifyPanel(props: Props) {
         disabled={running}
         className="inline-flex h-8 w-full items-center justify-center gap-2 rounded-sm border border-brass/50 text-xs font-medium text-brass transition-colors hover:bg-brass/10 disabled:opacity-60"
       >
-        {running ? <Spinner /> : null}
+        {running ? <span aria-hidden="true"><Spinner /></span> : null}
         {running ? "Verifying…" : results ? "Verify again" : "Verify independently"}
       </button>
       {results && (
@@ -127,17 +134,20 @@ export function VerifyPanel(props: Props) {
             const s = results[id];
             return (
               <li key={id} className="flex gap-2 text-xs">
-                {s.status === "pass" ? (
-                  <CheckCircle2 className="mt-px size-3.5 shrink-0 text-success" />
-                ) : s.status === "fail" ? (
-                  <XCircle className="mt-px size-3.5 shrink-0 text-destructive" />
-                ) : s.status === "running" ? (
-                  <Spinner className="mt-px size-3.5 shrink-0" />
-                ) : (
-                  <Circle className="mt-px size-3.5 shrink-0 text-muted-foreground" />
-                )}
+                <span aria-hidden="true" className="mt-px shrink-0">
+                  {s.status === "pass" ? (
+                    <CheckCircle2 className="size-3.5 text-success" />
+                  ) : s.status === "fail" ? (
+                    <XCircle className="size-3.5 text-destructive" />
+                  ) : s.status === "running" ? (
+                    <Spinner className="size-3.5" />
+                  ) : (
+                    <Circle className="size-3.5 text-muted-foreground" />
+                  )}
+                </span>
                 <span>
                   {label}
+                  <span className="sr-only">. {STATUS_LABELS[s.status]}.</span>
                   {s.detail && <span className="block text-muted-foreground">{s.detail}</span>}
                 </span>
               </li>
@@ -145,6 +155,9 @@ export function VerifyPanel(props: Props) {
           })}
         </ul>
       )}
+      <p role="status" className="sr-only">
+        {results && !running && `Verification complete. ${passed} passed, ${failed} failed, ${skipped} skipped.`}
+      </p>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Menu, X, Wallet, LogOut } from "lucide-react";
@@ -34,6 +34,9 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
   // Signed-out visitors to a private page land on /login?next=…; keep the tab they clicked highlighted.
   const highlighted = next && (pathname === "/login" || pathname === "/signup") ? next : pathname;
   const router = useRouter();
+  const [navigating, startNavigation] = useTransition();
+  const [pendingTab, setPendingTab] = useState<{ href: string; pathname: string; next: string | null } | null>(null);
+  const [prefetchTabs, setPrefetchTabs] = useState<ReadonlySet<string>>(() => new Set());
   const [open, setOpen] = useState(false);
   const [logoutFailed, setLogoutFailed] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -42,6 +45,25 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
   const nav = [...HOME, ...PUBLIC_NAV, ...(user ? [{ href: "/history", label: "History" }] : [])];
 
   useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => setPendingTab(null), [pathname, next]);
+
+  useEffect(() => {
+    if (!navigating) setPendingTab(null);
+  }, [navigating]);
+
+  useEffect(() => {
+    const clearPending = () => setPendingTab(null);
+    window.addEventListener("popstate", clearPending);
+    return () => window.removeEventListener("popstate", clearPending);
+  }, []);
+
+  const desktopHighlight = navigating && pendingTab?.pathname === pathname && pendingTab.next === next
+    ? pendingTab.href
+    : highlighted;
+
+  function prefetchOnIntent(href: string) {
+    setPrefetchTabs((tabs) => tabs.has(href) ? tabs : new Set(tabs).add(href));
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -93,23 +115,27 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
   );
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-40 before:pointer-events-none before:absolute before:inset-x-0 before:-bottom-5 before:top-0 before:-z-10 before:bg-linear-to-b before:from-background before:from-65% before:to-transparent",
-        open && "bg-background",
-      )}
-    >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 pb-2 pt-4 sm:px-6">
+    <header className="header-fade sticky top-0 z-40">
+      <div className={cn("mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 pb-2 pt-4 sm:px-6", open && "bg-popover xl:bg-transparent")}>
           <Logo />
           <nav className="hidden h-[38px] items-center gap-0.5 rounded-full border border-border bg-surface p-[3px] xl:flex" aria-label="Main">
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={prefetchTabs.has(item.href) ? true : null}
+                onMouseEnter={() => prefetchOnIntent(item.href)}
+                onFocus={() => prefetchOnIntent(item.href)}
+                onTouchStart={() => prefetchOnIntent(item.href)}
+                onNavigate={(event) => {
+                  event.preventDefault();
+                  setPendingTab({ href: item.href, pathname, next });
+                  startNavigation(() => router.push(item.href));
+                }}
                 aria-current={isActive(pathname, item.href) ? "page" : undefined}
                 className={cn(
                   "flex h-full items-center whitespace-nowrap rounded-full px-3 text-[14.5px] font-medium transition-colors",
-                  isActive(highlighted, item.href) ? "bg-foreground text-background" : "text-muted-foreground hover:bg-surface-2 hover:text-foreground",
+                  isActive(desktopHighlight, item.href) ? "bg-foreground text-background" : "text-muted-foreground hover:bg-surface-2 hover:text-foreground",
                 )}
               >
                 {item.label}
@@ -170,13 +196,14 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
       </div>
 
       {open && (
-        <div id="mobile-menu" className="px-4 pb-4 shadow-[0_24px_32px_-24px_rgb(0_0_0/0.25)] transition-opacity duration-150 ease-out starting:opacity-0 xl:hidden">
+        <div id="mobile-menu" className="bg-popover px-4 pb-4 shadow-[0_24px_32px_-24px_color-mix(in_oklab,var(--shadow-color)_30%,transparent)] motion-safe:transition-opacity motion-safe:duration-150 motion-safe:starting:opacity-0 xl:hidden">
           <nav className="flex flex-col py-2" aria-label="Mobile">
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={() => setOpen(false)}
+                prefetch={true}
+                onNavigate={() => setOpen(false)}
                 aria-current={isActive(pathname, item.href) ? "page" : undefined}
                 className={cn("py-2.5 text-base", isActive(highlighted, item.href) ? "font-semibold text-foreground" : "text-muted-foreground")}
               >
@@ -184,11 +211,11 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
               </Link>
             ))}
           </nav>
-          <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
+          <div className="flex flex-wrap items-center gap-2 pt-3">
             {user ? (
               <>
                 {walletControl}
-                <Link href="/account" onClick={() => setOpen(false)} className="inline-flex h-10 items-center rounded-full border border-border px-4 font-mono text-xs">
+                <Link href="/account" prefetch={true} onNavigate={() => setOpen(false)} className="inline-flex h-10 items-center rounded-full border border-border px-4 font-mono text-xs">
                   {formatUsd(user.creditsUsd)} credits
                 </Link>
                 <button type="button" onClick={logout} className="inline-flex h-10 items-center rounded-full border border-border px-4 text-xs">
@@ -197,8 +224,8 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
               </>
             ) : (
               <>
-                <Link href="/login" className="inline-flex h-10 items-center rounded-full border border-border px-4 text-xs">Log in</Link>
-                <Link href="/signup" className="inline-flex h-10 items-center rounded-full bg-foreground px-4 text-xs font-semibold text-background">Get started</Link>
+                <Link href="/login" prefetch={true} onNavigate={() => setOpen(false)} className="inline-flex h-10 items-center rounded-full border border-border px-4 text-xs">Log in</Link>
+                <Link href="/signup" prefetch={true} onNavigate={() => setOpen(false)} className="inline-flex h-10 items-center rounded-full bg-foreground px-4 text-xs font-semibold text-background">Get started</Link>
               </>
             )}
           </div>
@@ -206,7 +233,7 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
       )}
 
       {(logoutFailed || (user && walletError)) && (
-        <p role="alert" className="border-t border-border bg-surface px-4 py-2 text-center text-xs text-destructive">
+        <p role="alert" className="bg-surface px-4 py-2 text-center text-xs text-destructive wrap-anywhere">
           {logoutFailed ? "You are still logged in: the log out request failed. Try again." : `Wallet: ${walletError}`}
         </p>
       )}

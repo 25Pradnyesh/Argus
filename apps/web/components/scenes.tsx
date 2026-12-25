@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
+import { Pause, Play } from "lucide-react";
 import hero from "@/public/scenes/hero.webp";
 import vault from "@/public/scenes/vault.webp";
 import roundtable from "@/public/scenes/roundtable.webp";
@@ -7,7 +8,7 @@ import roundtable from "@/public/scenes/roundtable.webp";
 // The 3D renders from the shared Gemini design. Their paper is off-white, so the
 // frame stays light in both themes and matches the render's background.
 const FRAME =
-  "relative overflow-hidden rounded-xl bg-[#F4F3EF] text-[#141414] [color-scheme:light] dark:brightness-[0.86] has-[:checked]:[&_.agent-motion]:[animation-play-state:paused]";
+  "relative overflow-hidden rounded-xl bg-[#F4F3EF] text-[#141414] [color-scheme:light] dark:brightness-[0.86]";
 
 // The frame stays light in both themes, so its links cannot use the theme ring.
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141414]";
@@ -25,11 +26,12 @@ const VAULT = [at(29, 58, 6, 11), at(52.5, 64, 6, 11)];
  * A still render with its characters at work: each one is a soft-edged copy of
  * the picture that moves on its own.
  */
-function WorkingScene({ src, agents, alt, sizes, priority, busy }: {
-  src: StaticImageData; agents: Agent[]; alt: string; sizes: string; priority?: boolean; busy?: boolean;
+function WorkingScene({ src, agents, alt, sizes, priority, busy, zoom }: {
+  src: StaticImageData; agents: Agent[]; alt: string; sizes: string; priority?: boolean; busy?: boolean; zoom?: boolean;
 }) {
   return (
-    <div className="relative" style={{ "--pace": busy ? "1.1s" : "2.6s" } as React.CSSProperties}>
+    <div className="agent-scene relative" style={{ "--pace": busy ? "1.1s" : "2.6s" } as React.CSSProperties}>
+      <div className={zoom ? "scale-[1.12]" : undefined}>
       <Image src={src} alt={alt} priority={priority} placeholder="blur" sizes={sizes} className="h-auto w-full" />
       {agents.map((a, i) => {
         const mask = `radial-gradient(ellipse ${a.rx}% ${a.ry}% at ${a.x}% ${a.y}%, #000 70%, transparent 100%)`;
@@ -40,14 +42,20 @@ function WorkingScene({ src, agents, alt, sizes, priority, busy }: {
               src={src}
               alt=""
               sizes={sizes}
-              className="agent-motion agent-work absolute inset-0 h-full w-full"
+              className="agent-work absolute inset-0 h-full w-full"
               style={{ maskImage: mask, WebkitMaskImage: mask, transformOrigin: `${a.x}% ${a.y + a.ry}%`, animationDelay: delay }}
             />
           </div>
         );
       })}
-      <label className="absolute bottom-2 right-2 flex min-h-6 cursor-pointer items-center gap-1.5 rounded-full bg-white/90 px-2.5 text-xs font-medium motion-reduce:hidden">
-        <input type="checkbox" className="accent-[#141414]" /> Pause motion
+      </div>
+      <label
+        title="Pause or play motion"
+        className="group absolute bottom-3 right-3 flex size-8 cursor-pointer items-center justify-center rounded-full bg-white/90 shadow-[0_2px_8px_rgb(20_20_20/0.12)] press hover:bg-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#141414] motion-reduce:hidden"
+      >
+        <input type="checkbox" aria-label="Pause motion" className="sr-only" />
+        <Pause aria-hidden="true" className="size-3.5 fill-current group-has-[:checked]:hidden" />
+        <Play aria-hidden="true" className="hidden size-3.5 translate-x-px fill-current group-has-[:checked]:block" />
       </label>
     </div>
   );
@@ -105,10 +113,10 @@ export function OfficeScene() {
 }
 
 /** The round table on the workbench, with the run state. */
-export function TableScene({ busy = false, showStatus = true }: { busy?: boolean; showStatus?: boolean }) {
+export function TableScene({ busy = false, showStatus = true, zoom = false }: { busy?: boolean; showStatus?: boolean; zoom?: boolean }) {
   return (
     <div className={FRAME}>
-      <WorkingScene src={roundtable} agents={TABLE} busy={busy} alt="Five analysts around the committee table" sizes="(min-width: 768px) 768px, 100vw" />
+      <WorkingScene src={roundtable} agents={TABLE} busy={busy} zoom={zoom} alt="Five analysts around the committee table" sizes="(min-width: 768px) 768px, 100vw" />
       {showStatus && <p role="status" className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-medium">
         <span className={`size-2 rounded-full ${busy ? "bg-dot-blue motion-safe:animate-pulse" : "bg-dot-green"}`} />
         {busy ? "Deliberating independently…" : "Committee ready"}

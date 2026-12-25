@@ -212,8 +212,16 @@ body {
 
 /* Characters in the 3D scenes: a small working motion. */
 .agent-work { animation: agent-work var(--pace, 2.6s) ease-in-out infinite; }
+.agent-scene:has(:checked) .agent-work { animation-play-state: paused; }
 @keyframes agent-work { 50% { transform: translateY(-0.9%) scale(1.012, 0.994); } }
 @media (prefers-reduced-motion: reduce) { .agent-work { animation: none; } }
+
+/* Pricing questions slide open where the browser can animate to auto height. */
+@media (prefers-reduced-motion: no-preference) {
+  .faq { interpolate-size: allow-keywords; }
+  .faq::details-content { height: 0; overflow: clip; transition: height 220ms ease-out, content-visibility 220ms allow-discrete; }
+  .faq[open]::details-content { height: auto; }
+}
 
 /* iOS zooms the page when a focused field is under 16px. */
 @media (max-width: 639px) {

@@ -22,7 +22,7 @@ export function SnapshotSummary({ data, unavailable }: { data: Data; unavailable
   const s = data?.sentiment;
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+      <div className={`grid gap-2 ${s || t ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"}`}>
         <Metric label="Price" value={formatUsd(p.priceUsd)} />
         <Metric label="24h" value={formatPct(p.priceChangePercent24h, 2, true)} tone={tone(p.priceChangePercent24h)} />
         <Metric label="Market cap" value={p.marketCapUsd ? formatUsd(p.marketCapUsd, { compact: true }) : "—"} />

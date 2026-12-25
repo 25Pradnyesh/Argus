@@ -36,7 +36,7 @@ export default async function LeaderboardPage() {
         title="Agent leaderboard"
         description={`Every sealed decision is scored ${OUTCOME_HORIZON_DAYS} days later against the realized price move. Rankings use the reputation index (1 − time-decayed Brier score), which punishes confident mistakes.`}
       />
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
       <TableScene showStatus={false} />
       <dl className="grid grid-cols-2 gap-4">
         {[

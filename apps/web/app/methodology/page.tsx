@@ -41,7 +41,7 @@ export default function MethodologyPage() {
 
       <article className="@container min-w-0 max-w-[820px]">
         <header className="pb-9">
-          <h1 className="mt-0 font-sans text-[28px] leading-[1.12] font-semibold tracking-[-0.03em] max-lg:text-balance lg:text-[clamp(30px,4.65cqi,36px)] lg:whitespace-nowrap">How Argus reaches —&nbsp;and&nbsp;proves&nbsp;— a decision</h1>
+          <h1 className="mt-0 font-sans text-[length:min(5cqi,36px)] leading-[1.12] font-semibold tracking-[-0.03em] whitespace-nowrap">How Argus reaches and proves a decision</h1>
           <p className="mt-4 max-w-[58ch] text-[15px] leading-[1.6] text-muted-foreground">
             Everything below is implemented in the open-source code. Where this page and the code disagree, the code wins and
             this page is a bug.

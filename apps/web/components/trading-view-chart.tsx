@@ -82,14 +82,15 @@ export function TradingViewChart({ asset }: TradingViewChartProps) {
         script.onerror = null;
         script.remove();
       }
-      widget?.remove?.();
+      // On a page change React has already detached the chart, and remove() would throw.
+      if (container.isConnected) widget?.remove?.();
       container.replaceChildren();
     };
   }, [symbol, containerId, theme]);
 
   return (
     <div className="flex h-full w-full flex-col overflow-hidden rounded-md border border-border bg-surface">
-      <div className="flex items-center justify-between border-b border-border px-3 py-2">
+      <div className="flex items-center justify-between px-3 py-2">
         <div className="flex items-center gap-2">
           <span className="font-ticker text-xs font-semibold tracking-[-0.01em]">{pair ?? "USDT"}</span>
           <span className="font-mono text-xs text-muted-foreground">Daily · Binance via TradingView</span>

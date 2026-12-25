@@ -19,5 +19,5 @@ export function PageHeader({
 }
 
 export function PageContainer({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 ${className}`}>{children}</div>;
+  return <div className={`mx-auto w-full max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12 ${className}`}>{children}</div>;
 }

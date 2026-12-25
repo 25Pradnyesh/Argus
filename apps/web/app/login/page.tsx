@@ -65,7 +65,7 @@ function LoginPageForm() {
   return (
     <div className="flex flex-col ">
 
-      <div className="flex flex-1 flex-col items-center justify-center px-4 py-8 sm:px-6">
+      <div className="flex flex-1 flex-col items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
         <div className="w-full max-w-md rounded-sm border border-border bg-surface p-6">
           <div className="text-left">
             <AnimatedMark className="mb-3 size-14" />

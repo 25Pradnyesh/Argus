@@ -50,7 +50,7 @@ export default async function LeaderboardPage() {
         ].map(([label, value]) => (
           <div key={label} className="flex flex-col justify-between lg:justify-center rounded-md border border-border bg-surface p-4">
             <dt className="text-sm text-muted-foreground">{label}</dt>
-            <dd className="tabular mt-1 font-serif text-3xl font-bold wrap-anywhere">{value}</dd>
+            <dd className="tabular mt-1 whitespace-nowrap font-serif text-2xl font-bold sm:text-3xl">{value}</dd>
           </div>
         ))}
       </dl>

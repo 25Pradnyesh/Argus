@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { MONAD_TESTNET_EXPLORER_URL } from "@argus/chain-adapters/browser";
 import { publicChainConfig } from "@/lib/chain-public";
@@ -50,10 +51,7 @@ export default async function LandingPage() {
       {/* Hero */}
       <section className="mx-auto grid max-w-7xl gap-8 px-4 pt-10 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 text-xs text-muted-foreground">
-          <span className="size-2 rounded-full bg-success" /> Live on Monad testnet
-        </p>
-          <h1 className="rise-in mt-6 font-serif text-4xl leading-[1.05] sm:text-5xl xl:text-6xl">
+          <h1 className="rise-in font-serif text-4xl leading-[1.05] sm:text-5xl xl:text-6xl">
             An AI investment committee you can audit.
           </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -61,33 +59,18 @@ export default async function LandingPage() {
               sealed on-chain — and every analyst’s track record is scored in public.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/signup" className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 sm:w-auto text-sm font-semibold text-background hover:bg-foreground/90">
+              <Link href="/signup" className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 sm:w-auto text-sm font-semibold text-background press hover:bg-foreground/90">
                 Start analyzing <ArrowRight className="size-4" />
               </Link>
-              <Link href="/decisions" className="inline-flex h-12 w-full items-center justify-center rounded-full border border-border bg-surface px-6 text-sm hover:bg-surface-2 sm:w-auto">
+              <Link href="/decisions" className="inline-flex h-12 w-full items-center justify-center rounded-full border border-border bg-surface px-6 text-sm press hover:bg-surface-2 sm:w-auto">
                 Browse sealed decisions
               </Link>
             </div>
-            <p className="mt-4 text-xs text-muted-foreground">Free starter credits · No card required · Not financial advice</p>
+            <p className="mt-4 text-xs text-muted-foreground">Live on Monad testnet. Free starter credits, no card required. Not financial advice.</p>
         </div>
 
         <div className="min-w-0">
           <OfficeScene />
-          {featured && (
-            <Link href={`/d/${featured.id}`} className="mt-2 block w-full rounded-xl border border-border bg-surface p-4 hover:border-foreground/30 sm:w-72">
-              <p className="flex justify-between gap-2 text-xs font-semibold text-muted-foreground">
-                Latest sealed decision <span>{timeAgo(featured.sealedAt ?? featured.createdAt)}</span>
-              </p>
-              <p className="mt-2 flex items-center gap-2">
-                <span className="font-mono text-lg font-bold">{featured.asset}</span>
-                <VoteBadge vote={featured.recommendation} />
-                <span className="tabular font-mono text-sm">{featured.confidence.toFixed(1)}%</span>
-              </p>
-              <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
-                View votes, reasoning & proof
-              </p>
-            </Link>
-          )}
         </div>
       </section>
 
@@ -97,38 +80,57 @@ export default async function LandingPage() {
         </p>
       )}
 
-      {/* Stats */}
-      <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-6 sm:px-6 md:grid-cols-4">
-        {[
-          stats && stats.sealedDecisions > 0
-            ? (["Decisions sealed", stats.sealedDecisions] as const)
-            : (["Decision record", failed ? "Unavailable" : "Open ledger"] as const),
-          stats && stats.assetsCovered > 0
-            ? (["Crypto assets covered", stats.assetsCovered] as const)
-            : (["Crypto assets supported", "100+"] as const),
-          ["Independent analysts", AGENT_ROSTER.length] as const,
-          ["Inputs hashed", "100%"] as const,
-        ].map(([label, value]) => (
-          <div key={label} className="rounded-xl border border-border bg-surface p-5">
-            <dt className="text-xs font-semibold text-muted-foreground">
-              {label}
-            </dt>
-            <dd className="mt-2 font-mono text-2xl font-bold sm:text-3xl">
-              {value.toLocaleString("en-US")}
-            </dd>
-          </div>
-        ))}
-      </dl>
+      {/* The record so far */}
+      <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
+        <div className="grid divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:divide-x lg:divide-y-0">
+          {featured ? (
+            <Link href={`/d/${featured.id}`} className="block p-5 transition-colors hover:bg-surface-2 focus-visible:-outline-offset-2">
+              <p className="flex justify-between gap-2 text-sm text-muted-foreground">
+                Latest sealed decision <span>{timeAgo(featured.sealedAt ?? featured.createdAt)}</span>
+              </p>
+              <p className="mt-2 flex items-center gap-3">
+                <span className="font-mono text-2xl font-bold">{featured.asset}</span>
+                <VoteBadge vote={featured.recommendation} />
+                <span className="tabular font-mono text-sm">{featured.confidence.toFixed(1)}%</span>
+                <span className="ml-auto text-sm font-medium underline underline-offset-4">See the votes</span>
+              </p>
+            </Link>
+          ) : (
+            <p className="p-5 text-sm text-muted-foreground">{failed ? "Decision record unavailable" : "No decision has been sealed yet."}</p>
+          )}
+          <dl className="grid grid-cols-3 divide-x divide-border">
+            {[
+              ["Decisions sealed", stats ? stats.sealedDecisions : "—"] as const,
+              stats && stats.assetsCovered > 0
+                ? (["Assets covered", stats.assetsCovered] as const)
+                : (["Assets supported", "100+"] as const),
+              ["Independent analysts", AGENT_ROSTER.length] as const,
+            ].map(([label, value]) => (
+              <div key={label} className="flex flex-col justify-between p-4 sm:p-5">
+                <dt className="text-xs text-muted-foreground sm:text-sm">{label}</dt>
+                <dd className="tabular mt-2 text-2xl font-semibold">{value.toLocaleString("en-US")}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
 
       {/* How it works */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <h2 className="mt-2 max-w-3xl font-serif text-3xl">From raw market data to a decision anyone can re-check</h2>
-        <ol className="mt-10 grid gap-4 md:grid-cols-4">
+        <h2 className="max-w-3xl font-serif text-3xl">From raw market data to a decision anyone can re-check</h2>
+        <ol className="mt-10 grid md:grid-cols-4">
           {STEPS.map((step, i) => (
-            <li key={step.title} className="rounded-xl border border-border bg-surface p-6">
-              <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
-              <h3 className="mt-6 text-lg font-semibold">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+            <li key={step.title} className="relative flex gap-4 pb-8 last:pb-0 md:block md:pb-0 md:pr-8">
+              {i < STEPS.length - 1 && (
+                <span aria-hidden="true" className="absolute bottom-0 left-4 top-8 w-px bg-foreground/20 md:bottom-auto md:left-8 md:right-0 md:top-4 md:h-px md:w-auto" />
+              )}
+              <span aria-hidden="true" className="tabular relative flex size-8 shrink-0 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background">
+                {i + 1}
+              </span>
+              <div>
+                <h3 className="pt-1 text-lg font-semibold md:mt-5 md:pt-0">{step.title}</h3>
+                <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+              </div>
             </li>
           ))}
         </ol>
@@ -137,55 +139,54 @@ export default async function LandingPage() {
       {/* Committee */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <h2 className="mt-2 font-serif text-3xl">Five frameworks that rarely agree</h2>
-          </div>
-          <Link href="/leaderboard" className="inline-flex min-h-6 items-center gap-1 text-sm hover:underline">
+          <h2 className="font-serif text-3xl">Five frameworks that rarely agree</h2>
+          <Link href="/leaderboard" className="inline-flex min-h-6 items-center text-sm font-medium underline underline-offset-4">
             See their track records
           </Link>
         </div>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {AGENT_ROSTER.map((a) => (
-            <SpotlightCard
-              key={a.id}
-              className="flex flex-col rounded-2xl p-5"
-              spotlightColor="var(--foreground)"
-              intensity={0.08}
-              style={{ "--spotlight-card-surface": "var(--surface)", "--spotlight-card-border": "var(--border)", "--spotlight-card-shadow": "none" } as React.CSSProperties}
-            >
-              <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-surface-2 px-2.5 py-1 font-mono text-xs font-bold">
-                <span className={`size-2 rounded-full ${a.dot}`} /> {a.short}
-              </span>
-              <h3 className="mt-4 text-base font-semibold">{a.name}</h3>
-              <p className="mb-4 mt-1 text-xs text-muted-foreground">{a.framework}</p>
-              <p className="mt-auto min-h-11 border-t border-border pt-3 text-xs italic text-muted-foreground">“{a.bias}”</p>
-            </SpotlightCard>
+            <li key={a.id}>
+              <SpotlightCard
+                className="flex h-full items-center rounded-xl p-0 sm:block"
+                spotlightColor="var(--foreground)"
+                intensity={0.08}
+                style={{ "--spotlight-card-surface": "var(--surface)", "--spotlight-card-border": "var(--border)", "--spotlight-card-shadow": "none" } as React.CSSProperties}
+              >
+                <Image src={`/agents/${a.id}.webp`} alt="" width={240} height={240} sizes="(min-width: 640px) 240px, 112px" className="aspect-square w-28 shrink-0 object-cover sm:aspect-4/3 sm:w-full" />
+                <div className="p-4 sm:p-5">
+                  <h3 className="text-base font-semibold">{a.name}</h3>
+                  <p className="mt-1 text-sm">{a.bias}.</p>
+                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{a.framework}</p>
+                </div>
+              </SpotlightCard>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       {/* Trust */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="grid items-center gap-8 rounded-2xl border border-border bg-surface p-6 md:p-10 lg:grid-cols-2">
           <div>
-          <h2 className="mt-2 font-serif text-3xl">Every claim on this site can be checked without us</h2>
+          <h2 className="font-serif text-3xl">Every claim on this site can be checked without us</h2>
           <p className="mt-4 max-w-3xl text-muted-foreground">
             Each decision page has a “Verify independently” button that recomputes every hash in your browser and reads the
             on-chain event straight from a public Monad RPC. If anything was edited after sealing, it fails.
           </p>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+          <dl className="mt-6 divide-y divide-border border-y border-border text-sm">
             {[
               ["Data hash", "The exact market snapshot every analyst saw."],
               ["Prompt hash", "The exact versioned instructions each analyst followed."],
               ["Reasoning hash", "Every vote, confidence score and sentence of reasoning."],
               ["On-chain event", "Asset, decision, confidence and hashes, emitted by a contract that holds no funds."],
             ].map(([t, b]) => (
-              <li key={t} className="rounded-xl bg-surface-2 p-4">
-                <p className="text-sm font-semibold">{t}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{b}</p>
-              </li>
+              <div key={t} className="grid gap-x-4 py-3 sm:grid-cols-[8rem_1fr]">
+                <dt className="font-semibold">{t}</dt>
+                <dd className="text-muted-foreground">{b}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
           <dl className="mt-6 space-y-2 text-sm">
             <div>
               <dt className="font-semibold">Registry contract</dt>
@@ -201,10 +202,10 @@ export default async function LandingPage() {
             </div>
           </dl>
           <p className="mt-3 text-xs text-muted-foreground">Records are on Monad testnet: no real funds, and a test network can be reset.</p>
-          <a href="https://github.com/Shrysxs/Argus" target="_blank" rel="noreferrer" className="mr-6 mt-6 inline-flex min-h-6 items-center text-sm font-medium hover:underline">
+          <a href="https://github.com/Shrysxs/Argus" target="_blank" rel="noreferrer" className="mr-6 mt-6 inline-flex min-h-6 items-center text-sm font-medium underline underline-offset-4">
             Source code
           </a>
-          <Link href="/methodology#verify" className="mt-6 inline-flex min-h-6 items-center gap-1 text-sm font-medium hover:underline">
+          <Link href="/methodology#verify" className="mt-6 inline-flex min-h-6 items-center text-sm font-medium underline underline-offset-4">
             Read the methodology
           </Link>
           </div>
@@ -217,7 +218,7 @@ export default async function LandingPage() {
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
           <div className="mb-4 flex items-end justify-between">
             <h2 className="font-serif text-3xl">Recently sealed</h2>
-            <Link href="/decisions" className="inline-flex min-h-6 items-center gap-1 text-sm hover:underline">
+            <Link href="/decisions" className="inline-flex min-h-6 items-center text-sm font-medium underline underline-offset-4">
               View all
             </Link>
           </div>
@@ -236,7 +237,7 @@ export default async function LandingPage() {
             <h2 className="font-serif text-2xl">Convene your first committee</h2>
             <p className="mt-1 text-sm opacity-70">Starter credits included. Results in under a minute.</p>
           </div>
-          <Link href="/signup" className="inline-flex h-12 items-center gap-2 rounded-full bg-background px-6 text-sm font-semibold text-foreground hover:bg-background/90">
+          <Link href="/signup" className="inline-flex h-12 items-center gap-2 rounded-full bg-background px-6 text-sm font-semibold text-foreground press hover:bg-background/90">
             Create a free account
           </Link>
         </div>

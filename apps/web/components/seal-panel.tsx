@@ -7,7 +7,7 @@ import type { DecisionPayload } from "@argus/shared-types";
 import { explorerTxUrl } from "@argus/chain-adapters/browser";
 import { Spinner } from "@workspace/ui/components/spinner";
 import { useWallet } from "@/hooks/use-wallet";
-import { sealAnalysis } from "@/lib/api";
+import { ApiError, sealAnalysis } from "@/lib/api";
 import { shortAddress, shortHash } from "@/lib/format";
 
 type Mode = "wallet" | "relayer";
@@ -44,6 +44,8 @@ export function SealPanel({ analysisId, payload }: { analysisId: string; payload
         router.refresh();
       }
     } catch (err) {
+      // A reverted transaction can never verify, so let the user sign a new one.
+      if (err instanceof ApiError && err.status === 422 && /reverted/i.test(err.message)) setSubmittedHash(null);
       setError(err instanceof Error ? err.message : "Sealing failed");
     } finally {
       setBusy(null);
@@ -107,7 +109,7 @@ export function SealPanel({ analysisId, payload }: { analysisId: string; payload
           label
         )}
       </button>
-      {error && <p className="text-xs text-destructive">{error}</p>}
+      {error && <p role="alert" className="text-xs text-destructive">{error}</p>}
       {mode === "wallet" && walletError && <p role="alert" className="text-xs text-destructive">{walletError}</p>}
     </div>
   );

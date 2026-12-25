@@ -13,10 +13,11 @@ import { shortAddress, shortHash } from "@/lib/format";
 type Mode = "wallet" | "relayer";
 
 export function SealPanel({ analysisId, payload }: { analysisId: string; payload: DecisionPayload }) {
-  const { address, isWrongNetwork, connect, switchNetwork, adapter } = useWallet();
+  const { address, isConnecting, error: walletError, isWrongNetwork, connect, switchNetwork, adapter } = useWallet();
   const [mode, setMode] = useState<Mode>(address ? "wallet" : "relayer");
   const [busy, setBusy] = useState<string | null>(null);
   const [txHash, setTxHash] = useState<string | null>(null);
+  const [submittedHash, setSubmittedHash] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
 
@@ -24,10 +25,14 @@ export function SealPanel({ analysisId, payload }: { analysisId: string; payload
     setError(null);
     try {
       if (mode === "wallet") {
-        if (!address) return void (await connect());
-        if (isWrongNetwork) return void (await switchNetwork());
-        setBusy("Confirm in your wallet…");
-        const { txHash: hash } = await adapter.recordDecision(payload);
+        let hash = submittedHash;
+        if (!hash) {
+          if (!address) return void (await connect());
+          if (isWrongNetwork) return void (await switchNetwork());
+          setBusy("Confirm in your wallet…");
+          ({ txHash: hash } = await adapter.recordDecision(payload));
+          setSubmittedHash(hash);
+        }
         setBusy("Verifying on-chain…");
         await sealAnalysis(analysisId, hash);
         setTxHash(hash);
@@ -59,7 +64,9 @@ export function SealPanel({ analysisId, payload }: { analysisId: string; payload
   }
 
   const label =
-    mode === "wallet"
+    submittedHash
+      ? "Retry verification"
+      : mode === "wallet"
       ? !address
         ? "Connect wallet to seal"
         : isWrongNetwork
@@ -69,7 +76,7 @@ export function SealPanel({ analysisId, payload }: { analysisId: string; payload
 
   return (
     <div className="space-y-2.5">
-      <fieldset className="grid grid-cols-2 gap-2" aria-label="Signer">
+      <fieldset className="grid grid-cols-2 gap-2" aria-label="Signer" disabled={busy !== null || submittedHash !== null}>
         {(
           [
             ["wallet", "Your wallet", address ? shortAddress(address) : "You pay gas · you are the signer"],
@@ -91,7 +98,7 @@ export function SealPanel({ analysisId, payload }: { analysisId: string; payload
       <button
         type="button"
         onClick={seal}
-        disabled={busy !== null}
+        disabled={busy !== null || (mode === "wallet" && !submittedHash && isConnecting)}
         className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-sm bg-foreground text-xs font-bold text-background transition-colors hover:bg-foreground/90 disabled:opacity-60"
       >
         {busy ? (
@@ -103,6 +110,7 @@ export function SealPanel({ analysisId, payload }: { analysisId: string; payload
         )}
       </button>
       {error && <p className="text-xs text-destructive">{error}</p>}
+      {mode === "wallet" && walletError && <p role="alert" className="text-xs text-destructive">{walletError}</p>}
     </div>
   );
 }

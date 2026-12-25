@@ -46,7 +46,7 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
     <button
       type="button"
       onClick={switchNetwork}
-      className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-warning/40 bg-warning/10 px-3 font-mono text-sm text-warning"
+      className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-warning/40 bg-warning/10 px-3 font-mono text-xs text-warning"
     >
       Switch to Monad
     </button>
@@ -55,7 +55,7 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
       type="button"
       onClick={disconnect}
       title="Disconnect wallet"
-      className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-success/30 bg-success/10 px-3 font-mono text-sm text-success"
+      className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-success/30 bg-success/10 px-3 font-mono text-xs text-success"
     >
       <span className="size-1.5 rounded-full bg-success" />
       {shortAddress(address)}
@@ -65,7 +65,7 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
       type="button"
       disabled={isConnecting}
       onClick={connect}
-      className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-surface px-3 font-mono text-sm transition-colors hover:border-brass/50 disabled:opacity-50"
+      className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-surface px-3 font-mono text-xs transition-colors hover:border-brass/50 disabled:opacity-50"
     >
       <Wallet className="size-3.5" />
       {isConnecting ? "Connecting…" : "Connect wallet"}
@@ -74,17 +74,17 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-12 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <div className="flex items-center gap-4">
           <Logo />
-          <nav className="hidden items-center gap-1 rounded-full border border-border bg-surface p-1 xl:flex" aria-label="Main">
+          <nav className="hidden items-center gap-1 rounded-full border border-border bg-surface p-0.5 xl:flex" aria-label="Main">
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isActive(pathname, item.href) ? "page" : undefined}
                 className={cn(
-                  "whitespace-nowrap rounded-full px-2.5 py-2 text-[15px] 2xl:px-3.5 font-medium transition-colors",
+                  "whitespace-nowrap rounded-full px-2.5 py-1 text-[13px] font-medium transition-colors",
                   isActive(pathname, item.href) ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -101,28 +101,28 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
             <>
               <Link
                 href="/account"
-                className="inline-flex h-9 items-center gap-2 rounded-full border border-border bg-surface px-3 font-mono text-sm transition-colors hover:border-brass/50"
+                className="inline-flex h-7 items-center gap-2 rounded-full border border-border bg-surface px-3 font-mono text-xs transition-colors hover:border-brass/50"
                 title={`${user.email} — account & credits`}
               >
-                <span className="text-xs text-brass">CREDITS</span>
+                <span className="text-[10px] text-brass">CREDITS</span>
                 <span className="tabular font-semibold">{formatUsd(user.creditsUsd)}</span>
               </Link>
               <button
                 type="button"
                 onClick={logout}
-                className="inline-flex size-8 items-center justify-center rounded-full border border-border bg-surface text-muted-foreground transition-colors hover:text-foreground"
+                className="inline-flex size-7 items-center justify-center rounded-full border border-border bg-surface text-muted-foreground transition-colors hover:text-foreground"
                 aria-label="Log out"
                 title="Log out"
               >
-                <LogOut className="size-4" />
+                <LogOut className="size-3.5" />
               </button>
             </>
           ) : (
             <>
-              <Link href="/login" className="inline-flex h-9 items-center rounded-full border border-border bg-surface px-4 text-sm font-medium hover:bg-surface-2">
+              <Link href="/login" className="inline-flex h-7 items-center rounded-full border border-border bg-surface px-3 text-xs font-medium hover:bg-surface-2">
                 Log in
               </Link>
-              <Link href="/signup" className="inline-flex h-9 items-center rounded-full bg-foreground px-4 text-sm font-semibold text-background hover:bg-foreground/90">
+              <Link href="/signup" className="inline-flex h-7 items-center rounded-full bg-foreground px-3 text-xs font-semibold text-background hover:bg-foreground/90">
                 Get started
               </Link>
             </>
@@ -134,11 +134,11 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex size-8 items-center justify-center rounded-full border border-border bg-surface"
+            className="inline-flex size-7 items-center justify-center rounded-full border border-border bg-surface"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >
-            {open ? <X className="size-4" /> : <Menu className="size-4" />}
+            {open ? <X className="size-3.5" /> : <Menu className="size-3.5" />}
           </button>
         </div>
       </div>
@@ -151,7 +151,7 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className={cn("py-2 text-base", isActive(pathname, item.href) ? "text-foreground" : "text-muted-foreground")}
+                className={cn("py-1.5 text-sm", isActive(pathname, item.href) ? "text-foreground" : "text-muted-foreground")}
               >
                 {item.label}
               </Link>
@@ -161,17 +161,17 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
             {user ? (
               <>
                 {walletControl}
-                <Link href="/account" onClick={() => setOpen(false)} className="inline-flex h-9 items-center rounded-full border border-border px-3 font-mono text-sm">
+                <Link href="/account" onClick={() => setOpen(false)} className="inline-flex h-7 items-center rounded-full border border-border px-3 font-mono text-xs">
                   {formatUsd(user.creditsUsd)} credits
                 </Link>
-                <button type="button" onClick={logout} className="inline-flex h-9 items-center rounded-full border border-border px-3 text-xs">
+                <button type="button" onClick={logout} className="inline-flex h-7 items-center rounded-full border border-border px-3 text-xs">
                   Log out
                 </button>
               </>
             ) : (
               <>
-                <Link href="/login" className="inline-flex h-9 items-center rounded-full border border-border px-3 text-xs">Log in</Link>
-                <Link href="/signup" className="inline-flex h-9 items-center rounded-full bg-foreground px-3 text-xs font-semibold text-background">Get started</Link>
+                <Link href="/login" className="inline-flex h-7 items-center rounded-full border border-border px-3 text-xs">Log in</Link>
+                <Link href="/signup" className="inline-flex h-7 items-center rounded-full bg-foreground px-3 text-xs font-semibold text-background">Get started</Link>
               </>
             )}
           </div>

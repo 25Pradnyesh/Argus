@@ -12,7 +12,7 @@ const IRIS = [
 export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-80" aria-label="Argus home">
-      <svg viewBox="0 0 32 32" className="size-9" aria-hidden>
+      <svg viewBox="0 0 32 32" className="size-7" aria-hidden>
         <rect width="32" height="32" rx="9" fill="#141414" />
         <path d="M2.5 16Q16 2.5 29.5 16Q16 29.5 2.5 16Z" fill="none" stroke="#fff" strokeWidth="2" strokeLinejoin="round" />
         {IRIS.map(([color, d]) => (
@@ -20,7 +20,7 @@ export function Logo() {
         ))}
         <circle cx="16" cy="16" r="1.6" fill="#fff" />
       </svg>
-      <span className="text-xl font-bold lowercase tracking-tight">Argus</span>
+      <span className="text-base font-bold lowercase tracking-tight">Argus</span>
     </Link>
   );
 }

@@ -121,7 +121,7 @@ export function Workbench({ costCents, balanceCents }: { costCents: number; bala
         </div>
 
         <section className="flex flex-col rounded-md border border-border bg-surface p-4 lg:col-span-5" aria-live="polite">
-          <div className="flex items-center justify-between border-b border-border pb-3">
+          <div className="flex items-center justify-between pb-3">
             <div>
               <h2 className="flex items-center gap-2 font-serif text-lg font-bold">
                 {state.status === "done" && <AssetIcon symbol={state.result.asset} size={28} />}
@@ -140,7 +140,7 @@ export function Workbench({ costCents, balanceCents }: { costCents: number; bala
           {state.status === "idle" && balanceCents < costCents && (
             <div className="my-auto py-6">
               <Alert variant="warning">
-                <AlertTitle>Out of credits</AlertTitle>
+                <AlertTitle>Not enough credits</AlertTitle>
                 <AlertDescription>
                   A run costs ${(costCents / 100).toFixed(2)} and your balance is ${(balanceCents / 100).toFixed(2)}.{" "}
                   <Link href="/pricing" className="underline">
@@ -211,7 +211,7 @@ export function Workbench({ costCents, balanceCents }: { costCents: number; bala
       )}
 
       <section>
-        <div className="mb-3 flex items-end justify-between border-b border-border pb-3">
+        <div className="mb-3 flex items-end justify-between gap-2 pb-3">
           <div>
             <h2 className="font-serif text-lg font-bold">Analyst dossiers</h2>
           </div>
@@ -301,7 +301,7 @@ function ResultSummary({ result }: { result: AnalysisResponse }) {
         Research tool only — not financial advice.
       </p>
 
-      <div className="mt-auto space-y-3 border-t border-border pt-4">
+      <div className="mt-auto space-y-3 pt-4">
         {result.sealable && result.sealPayload ? (
           <SealPanel analysisId={result.id} payload={result.sealPayload} />
         ) : null}

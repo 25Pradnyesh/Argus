@@ -126,9 +126,9 @@ export function AssetSelector({ value, onChange, disabled }: AssetSelectorProps)
         // Safari does not focus buttons on click: the blur would close the picker and this click reopen it.
         onMouseDown={(e) => isOpen && e.preventDefault()}
         onClick={() => isOpen ? close() : setIsOpen(true)}
-        className="flex h-9 w-full items-center justify-between rounded-sm border border-border bg-surface px-3 py-1 text-xs text-foreground transition-colors hover:border-brass/50 focus:border-brass/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brass disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex h-9 w-full items-center justify-between rounded-sm border border-border bg-surface px-3 py-1 text-xs text-foreground transition-colors hover:border-brass/50 focus:border-brass/60 disabled:cursor-not-allowed disabled:opacity-50"
       >
-        <div className="flex items-center gap-2 truncate">
+        <div className="flex min-w-0 items-center gap-2 truncate">
           <AssetIcon symbol={selectedCoin.symbol} size={24} />
           <span className="shrink-0 font-ticker font-semibold tracking-[-0.01em] text-foreground">{selectedCoin.symbol}</span>
           <span className="truncate text-muted-foreground font-sans text-xs">({selectedCoin.name})</span>
@@ -149,7 +149,7 @@ export function AssetSelector({ value, onChange, disabled }: AssetSelectorProps)
       </button>
 
       {/* Popover Dropdown */}
-      <div hidden={!isOpen} className="absolute right-0 top-full z-50 mt-1 w-full min-w-[260px] rounded-sm border border-border bg-background p-2 shadow-2xl">
+      <div hidden={!isOpen} className="absolute right-0 top-full z-50 mt-1 w-full rounded-sm border border-border bg-popover p-2 shadow-[0_18px_36px_-12px_color-mix(in_oklab,var(--shadow-color)_40%,transparent)]">
         {/* Search Box */}
         <div className="relative mb-2">
           <svg
@@ -181,7 +181,7 @@ export function AssetSelector({ value, onChange, disabled }: AssetSelectorProps)
               setActiveIndex(0);
             }}
             placeholder="Type ticker or name (e.g. DOGE, LINK)…"
-            className="w-full rounded-sm border border-border bg-surface py-1.5 pl-8 pr-3 text-xs text-foreground placeholder:font-ticker placeholder:font-semibold placeholder:tracking-[-0.01em] placeholder:text-muted-foreground focus:border-brass focus:outline-none focus-visible:ring-2 focus-visible:ring-brass"
+            className="w-full rounded-sm border border-border bg-surface py-1.5 pl-8 pr-3 text-xs text-foreground placeholder:font-ticker placeholder:font-semibold placeholder:tracking-[-0.01em] placeholder:text-muted-foreground focus:border-brass"
             onKeyDown={handleSearchKeyDown}
           />
         </div>
@@ -205,7 +205,7 @@ export function AssetSelector({ value, onChange, disabled }: AssetSelectorProps)
                     : "text-foreground/80 hover:bg-muted hover:text-foreground"
                 } ${isActive ? "ring-2 ring-inset ring-brass" : ""}`}
               >
-                <div className="flex items-center gap-2 truncate">
+                <div className="flex min-w-0 items-center gap-2 truncate">
                   <AssetIcon symbol={coin.symbol} size={24} />
                   <span className="shrink-0 font-ticker font-semibold tracking-[-0.01em] text-foreground">{coin.symbol}</span>
                   <span className="truncate text-muted-foreground text-xs font-sans">{coin.name}</span>
@@ -217,7 +217,7 @@ export function AssetSelector({ value, onChange, disabled }: AssetSelectorProps)
           })}
         </div>
         {filteredCoins.length === 0 && (
-          <div role="status" className="py-4 text-center text-xs font-mono text-muted-foreground/80">
+          <div role="status" className="py-4 text-center text-xs font-mono text-muted-foreground/80 wrap-anywhere">
             No supported assets match &quot;{search}&quot;
           </div>
         )}

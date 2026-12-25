@@ -28,7 +28,7 @@ export function AgentCard({ data }: { data: AgentCardData }) {
   return (
     <SpotlightCard
       role="article"
-      className={`flex flex-col rounded-md p-4 ${data.status === "abstained" || data.status === "failed" ? "opacity-90" : ""}`}
+      className={`flex min-w-0 flex-col rounded-md p-4 wrap-anywhere ${data.status === "abstained" || data.status === "failed" ? "opacity-90" : ""}`}
       spotlightColor="var(--foreground)"
       intensity={0.08}
       style={{ "--spotlight-card-surface": "var(--surface)", "--spotlight-card-border": "var(--border)", "--spotlight-card-shadow": "none" } as React.CSSProperties}
@@ -77,7 +77,7 @@ export function AgentCard({ data }: { data: AgentCardData }) {
               ))}
             </ul>
           )}
-          <footer className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-2 font-mono text-xs text-muted-foreground">
+          <footer className="mt-auto flex items-center justify-between gap-2 pt-2 font-mono text-xs text-muted-foreground">
             <span className="text-brass">{data.promptVersion}</span>
             <span className="truncate" title={`${data.provider ?? ""} ${data.modelUsed ?? ""}`}>
               {data.provider ? `${data.provider} · ` : ""}

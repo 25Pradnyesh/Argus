@@ -31,8 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${d.asset}: ${d.recommendation} at ${d.confidence.toFixed(1)}% confidence`;
   return {
     title,
-    description: `Argus committee decision on ${d.asset}, sealed on Monad testnet. Votes, reasoning, source data and hashes are publicly verifiable.`,
-    openGraph: { title: `${title} · Argus` },
+    description: `Verify the analyst votes, reasoning and source data for this ${d.asset.slice(0, 32)} decision sealed on Monad testnet.`,
   };
 }
 
@@ -67,7 +66,7 @@ export default async function DecisionPage({ params }: Props) {
         / <span className="font-ticker font-semibold tracking-[-0.01em] text-foreground">{d.asset}</span>
       </nav>
 
-      <header className="flex flex-col gap-4 border-b border-border pb-4 md:flex-row md:items-end md:justify-between">
+      <header className="flex flex-col gap-4 pb-4 md:flex-row md:items-end md:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="flex min-w-0 items-center gap-3 font-serif text-3xl font-bold tracking-tight">
@@ -85,10 +84,10 @@ export default async function DecisionPage({ params }: Props) {
             )}
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
-            Committee convened {formatDateTime(d.createdAt)} · decision id <span className="font-mono">{d.id}</span>
+            Committee convened {formatDateTime(d.createdAt)} · decision id <span className="font-mono wrap-anywhere">{d.id}</span>
           </p>
         </div>
-        <div className="flex items-end gap-6">
+        <div className="flex flex-wrap items-end gap-x-6 gap-y-2">
           <div className="md:text-right">
             <p className="text-xs text-muted-foreground">Recommendation</p>
             <p className={`font-serif text-4xl font-extrabold ${voteTextClass(d.recommendation)}`}>
@@ -103,7 +102,7 @@ export default async function DecisionPage({ params }: Props) {
       </header>
 
       <div className="grid gap-4 lg:grid-cols-12">
-        <div className="space-y-4 lg:col-span-8">
+        <div className="min-w-0 space-y-4 lg:col-span-8">
           <section>
             <h2 className="mb-3 text-base font-semibold">Analyst votes & reasoning</h2>
             <div className="grid gap-3 sm:grid-cols-2">

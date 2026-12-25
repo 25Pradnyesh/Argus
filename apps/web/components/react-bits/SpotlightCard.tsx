@@ -40,7 +40,7 @@ const THEMES: Record<'dark' | 'light', Palette> = {
   dark: {
     surface: '#111111',
     border: 'rgba(255, 255, 255, 0.08)',
-    shadow: '0 24px 48px -24px rgba(0, 0, 0, 0.6)',
+    shadow: '0 24px 48px -24px color-mix(in oklab, var(--shadow-color) 60%, transparent)',
     light: '#ffffff',
     fill: 1,
     edge: 1
@@ -48,7 +48,7 @@ const THEMES: Record<'dark' | 'light', Palette> = {
   light: {
     surface: '#ffffff',
     border: 'rgba(24, 24, 27, 0.1)',
-    shadow: '0 1px 2px rgba(24, 24, 27, 0.04), 0 18px 40px -20px rgba(24, 24, 27, 0.16)',
+    shadow: '0 1px 2px color-mix(in oklab, var(--shadow-color) 4%, transparent), 0 18px 40px -20px color-mix(in oklab, var(--shadow-color) 16%, transparent)',
     light: '#18181b',
     fill: 0.28,
     edge: 0.7
@@ -100,6 +100,7 @@ const SpotlightCard = ({
   ...rest
 }: SpotlightCardProps) => {
   const rootRef = useRef<HTMLDivElement>(null);
+  const effectRef = useRef<HTMLSpanElement>(null);
   const lightRef = useRef<HTMLSpanElement>(null);
   const grainRef = useRef<HTMLSpanElement>(null);
   const edgeRef = useRef<HTMLSpanElement>(null);
@@ -129,10 +130,11 @@ const SpotlightCard = ({
 
   useEffect(() => {
     const root = rootRef.current;
+    const effect = effectRef.current;
     const light = lightRef.current;
     const noise = grainRef.current;
     const edge = edgeRef.current;
-    if (!root || !light || !noise || !edge) return undefined;
+    if (!root || !effect || !light || !noise || !edge) return undefined;
 
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const state = { x: 0, y: 0, presence: 0, flare: 0, time: Math.random() * 60, pressed: false, visible: true };
@@ -164,15 +166,16 @@ const SpotlightCard = ({
         drawn.edge = rim;
         edge.style.background = rim;
       }
-      light.style.opacity = String(Math.min(1, state.presence * s.intensity * boost));
-      edge.style.opacity = String(Math.min(1, state.presence * s.borderGlow * boost));
+      effect.style.opacity = String(state.presence);
+      light.style.opacity = String(Math.min(1, s.intensity * boost));
+      edge.style.opacity = String(Math.min(1, s.borderGlow * boost));
       const grainy = s.grain > 0 ? gradient(s, size, state.x, state.y, '#000 0%, transparent 100%') : 'none';
       if (grainy !== drawn.noise) {
         drawn.noise = grainy;
         noise.style.webkitMaskImage = grainy;
         noise.style.maskImage = grainy;
       }
-      noise.style.opacity = String(state.presence * s.grain);
+      noise.style.opacity = String(s.grain);
     };
 
     const tick = (now: number) => {
@@ -314,26 +317,15 @@ const SpotlightCard = ({
       {...rest}
     >
       <span
-        ref={lightRef}
-        className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] opacity-0"
+        className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] p-px [background:var(--spotlight-card-border)] [-webkit-mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] [-webkit-mask-composite:xor] [mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)]"
         aria-hidden="true"
       />
-      <span
-        ref={grainRef}
-        className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-[length:160px_160px] opacity-0 mix-blend-overlay"
-        style={{ backgroundImage: NOISE }}
-        aria-hidden="true"
-      />
+      <span ref={effectRef} className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] opacity-0" aria-hidden="true">
+        <span ref={lightRef} className="absolute inset-0 rounded-[inherit]" />
+        <span ref={grainRef} className="absolute inset-0 rounded-[inherit] bg-[length:160px_160px] mix-blend-overlay" style={{ backgroundImage: NOISE }} />
+        <span ref={edgeRef} className="absolute inset-0 rounded-[inherit] p-px [-webkit-mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] [-webkit-mask-composite:xor] [mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)]" />
+      </span>
       {children}
-      <span
-        className="pointer-events-none absolute inset-0 z-[1] rounded-[inherit] p-px [background:var(--spotlight-card-border)] [-webkit-mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] [-webkit-mask-composite:xor] [mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)]"
-        aria-hidden="true"
-      />
-      <span
-        ref={edgeRef}
-        className="pointer-events-none absolute inset-0 z-[1] rounded-[inherit] p-px opacity-0 [-webkit-mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] [-webkit-mask-composite:xor] [mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)]"
-        aria-hidden="true"
-      />
     </div>
   );
 };

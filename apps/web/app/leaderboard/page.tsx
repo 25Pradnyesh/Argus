@@ -6,6 +6,7 @@ import { OUTCOME_HORIZON_DAYS } from "@/lib/outcomes";
 import { agentById } from "@/lib/agents";
 import { AgentAvatar } from "@/components/agent-avatar";
 import { PageContainer, PageHeader } from "@/components/page-header";
+import { LiveRefresh } from "@/components/live-refresh";
 
 export const metadata: Metadata = {
   title: "Agent leaderboard",
@@ -17,10 +18,13 @@ const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
 function Streak({ recent }: { recent: boolean[] }) {
   if (recent.length === 0) return <span className="text-muted-foreground">—</span>;
   return (
-    <span className="inline-flex gap-0.5" aria-label={`Last ${recent.length} calls`}>
-      {recent.map((ok, i) => (
-        <span key={i} className={`h-3 w-1.5 rounded-[1px] ${ok ? "bg-success" : "bg-destructive/70"}`} title={ok ? "correct" : "wrong"} />
-      ))}
+    <span>
+      <span className="sr-only">Recent calls: {recent.map((ok) => ok ? "correct" : "wrong").join(", ")}</span>
+      <span className="inline-flex gap-0.5" aria-hidden="true">
+        {recent.map((ok, i) => (
+          <span key={i} className={`h-3 w-1.5 rounded-[1px] ${ok ? "bg-success" : "bg-destructive/70"}`} title={ok ? "Correct" : "Wrong"} />
+        ))}
+      </span>
     </span>
   );
 }
@@ -30,6 +34,7 @@ export default async function LeaderboardPage() {
 
   return (
     <PageContainer className="space-y-5">
+      <LiveRefresh />
       <PageHeader
         title="Agent leaderboard"
         description={`Every sealed decision is scored ${OUTCOME_HORIZON_DAYS} days later against the realized price move. Rankings use the reputation index (1 − time-decayed Brier score), which punishes confident mistakes.`}
@@ -45,7 +50,7 @@ export default async function LeaderboardPage() {
         ].map(([label, value]) => (
           <div key={label} className="flex flex-col justify-between lg:justify-center rounded-md border border-border bg-surface p-4">
             <dt className="text-sm text-muted-foreground">{label}</dt>
-            <dd className="tabular mt-1 font-serif text-3xl font-bold">{value}</dd>
+            <dd className="tabular mt-1 font-serif text-3xl font-bold wrap-anywhere">{value}</dd>
           </div>
         ))}
       </dl>
@@ -65,18 +70,18 @@ export default async function LeaderboardPage() {
         <p className="text-sm text-muted-foreground">Analysts are in starting roster order and will re-rank automatically once decisions are scored.</p>
       )}
 
-      <div className="overflow-x-auto rounded-md border border-border">
-        <table className="w-full min-w-[720px] text-left text-sm">
+      <div className="overflow-hidden rounded-md border border-border">
+        <table className="w-full text-left text-sm max-md:[&_:is(td,th)]:px-3">
           <thead className="bg-surface-2 text-xs text-muted-foreground">
             <tr>
               <th className="px-4 py-3">#</th>
               <th className="px-4 py-3">Analyst</th>
-              <th className="px-4 py-3 text-right">Calls</th>
-              <th className="px-4 py-3 text-right">Hit rate</th>
-              <th className="px-4 py-3 text-right" title="Mean squared error of confidence vs outcome. Lower is better.">Brier ↓</th>
+              <th className="px-4 py-3 text-right max-md:hidden">Calls</th>
+              <th className="px-4 py-3 text-right max-md:hidden">Hit rate</th>
+              <th className="px-4 py-3 text-right max-md:hidden" title="Mean squared error of confidence vs outcome. Lower is better.">Brier ↓</th>
               <th className="px-4 py-3 text-right" title="1 − time-decayed Brier (MATH.md §2). Higher is better.">Reputation ↑</th>
-              <th className="px-4 py-3 text-right">Avg conf.</th>
-              <th className="px-4 py-3">Last 10</th>
+              <th className="px-4 py-3 text-right max-md:hidden">Avg conf.</th>
+              <th className="px-4 py-3 max-md:hidden">Last 10</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border bg-surface">
@@ -95,15 +100,18 @@ export default async function LeaderboardPage() {
                           {a?.framework}
                           {row.abstentions > 0 && ` · abstained ${row.abstentions}×`}
                         </p>
+                        <p className="tabular mt-1 text-xs text-muted-foreground md:hidden">
+                          {r ? `${r.calls} calls, ${pct(r.hitRate)} hit rate, Brier ${r.brier.toFixed(3)}, ${r.avgConfidence.toFixed(0)}% average confidence` : "No scored calls yet"}
+                        </p>
                       </div>
                     </div>
                   </td>
-                  <td className="tabular px-4 py-3 text-right font-mono">{r?.calls ?? 0}</td>
-                  <td className="tabular px-4 py-3 text-right font-mono">{r ? pct(r.hitRate) : "—"}</td>
-                  <td className="tabular px-4 py-3 text-right font-mono">{r ? r.brier.toFixed(3) : "—"}</td>
+                  <td className="tabular px-4 py-3 text-right max-md:hidden font-mono">{r?.calls ?? 0}</td>
+                  <td className="tabular px-4 py-3 text-right max-md:hidden font-mono">{r ? pct(r.hitRate) : "—"}</td>
+                  <td className="tabular px-4 py-3 text-right max-md:hidden font-mono">{r ? r.brier.toFixed(3) : "—"}</td>
                   <td className="tabular px-4 py-3 text-right font-mono font-semibold">{r ? r.reputation.toFixed(3) : "—"}</td>
-                  <td className="tabular px-4 py-3 text-right font-mono">{r ? `${r.avgConfidence.toFixed(0)}%` : "—"}</td>
-                  <td className="px-4 py-3">
+                  <td className="tabular px-4 py-3 text-right max-md:hidden font-mono">{r ? `${r.avgConfidence.toFixed(0)}%` : "—"}</td>
+                  <td className="px-4 py-3 max-md:hidden">
                     <Streak recent={row.recent} />
                   </td>
                 </tr>

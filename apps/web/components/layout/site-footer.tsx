@@ -31,7 +31,7 @@ const COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-border bg-surface/40">
+    <footer className="mt-auto bg-surface/40">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-6 sm:grid-cols-3 sm:px-6 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div className="col-span-full space-y-3 md:col-span-1">
           <Logo />
@@ -55,13 +55,11 @@ export function SiteFooter() {
           </div>
         ))}
       </div>
-      <div className="border-t border-border">
-        <p className="mx-auto max-w-7xl px-4 py-3 text-xs leading-relaxed text-muted-foreground sm:px-6">
-          Argus is a research and decision-support tool. Nothing on this site is financial, investment, legal or tax
-          advice. Crypto-assets are highly volatile; past agent accuracy does not predict future results. ©{" "}
-          {new Date().getFullYear()} Argus.
-        </p>
-      </div>
+      <p className="mx-auto max-w-7xl px-4 py-3 text-xs leading-relaxed text-muted-foreground sm:px-6">
+        Argus is a research and decision-support tool. Nothing on this site is financial, investment, legal or tax
+        advice. Crypto-assets are highly volatile; past agent accuracy does not predict future results. ©{" "}
+        {new Date().getFullYear()} Argus.
+      </p>
     </footer>
   );
 }

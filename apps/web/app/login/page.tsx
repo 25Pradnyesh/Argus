@@ -9,7 +9,7 @@ import { Alert, AlertDescription } from "@workspace/ui/components/alert";
 import { safeNextPath } from "@/lib/safe-redirect";
 import { validateEmail, validatePassword } from "@/lib/auth/validation";
 
-const inputClass = "h-10 w-full rounded-sm border border-border bg-background px-3.5 text-sm text-foreground placeholder:text-muted-foreground/80 transition-colors focus:border-brass focus:outline-none focus-visible:ring-2 focus-visible:ring-brass";
+const inputClass = "h-10 w-full rounded-sm border border-border bg-background px-3.5 text-sm text-foreground placeholder:text-muted-foreground/80 transition-colors focus:border-brass";
 
 type FormError = { message: string; field?: "email" | "password" };
 

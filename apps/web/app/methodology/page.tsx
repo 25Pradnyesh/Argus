@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 function Section({ id, eyebrow, title, children }: { id: string; eyebrow?: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-[88px] border-t border-border py-9 last:pb-0">
+    <section id={id} className="scroll-mt-[88px] py-9 last:pb-0">
       {eyebrow && <p className="text-xs font-medium text-muted-foreground tabular-nums">{eyebrow}</p>}
       <h2 className={`font-sans text-[22px] leading-[1.25] font-semibold tracking-[-0.02em] ${eyebrow ? "mt-1.5" : "mt-0"}`}>
         {title}

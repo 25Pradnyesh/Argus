@@ -55,20 +55,20 @@ export default async function AccountPage() {
               How credits work
             </Link>
           </div>
-          <div className="overflow-x-auto rounded-md border border-border">
-            <table className="w-full min-w-[480px] text-left text-sm">
+          <div className="overflow-hidden rounded-md border border-border">
+            <table className="w-full text-left text-sm max-sm:[&_:is(td,th)]:px-3">
               <thead className="bg-surface-2 text-xs text-muted-foreground">
                 <tr>
                   <th className="px-4 py-2">Date</th>
                   <th className="px-4 py-2">Description</th>
                   <th className="px-4 py-2 text-right">Amount</th>
-                  <th className="px-4 py-2 text-right">Balance</th>
+                  <th className="px-4 py-2 text-right max-sm:hidden">Balance</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border bg-surface">
                 {txns.map((t) => (
                   <tr key={t.id}>
-                    <td className="whitespace-nowrap px-4 py-2 text-xs text-muted-foreground">{formatDateTime(t.createdAt)}</td>
+                    <td className="px-4 sm:whitespace-nowrap py-2 text-xs text-muted-foreground">{formatDateTime(t.createdAt)}</td>
                     <td className="px-4 py-2 text-xs">
                       {t.reference && !t.reference.startsWith("pending:") && (t.kind === "analysis" || t.kind === "refund") ? (
                         <Link href={`/d/${t.reference}`} className="hover:text-brass">
@@ -82,8 +82,9 @@ export default async function AccountPage() {
                     <td className={`tabular px-4 py-2 text-right font-mono text-xs ${t.amountCents < 0 ? "" : "text-success"}`}>
                       {t.amountCents < 0 ? "−" : "+"}
                       {formatCents(Math.abs(t.amountCents))}
+                      <span className="block text-muted-foreground sm:hidden">Balance {formatCents(t.balanceAfterCents)}</span>
                     </td>
-                    <td className="tabular px-4 py-2 text-right font-mono text-xs">{formatCents(t.balanceAfterCents)}</td>
+                    <td className="tabular px-4 py-2 text-right font-mono text-xs max-sm:hidden">{formatCents(t.balanceAfterCents)}</td>
                   </tr>
                 ))}
                 {txns.length === 0 && (

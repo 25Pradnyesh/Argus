@@ -6,7 +6,7 @@ import { Alert, AlertDescription } from "@workspace/ui/components/alert";
 import { Spinner } from "@workspace/ui/components/spinner";
 
 const input =
-  "h-9 w-full rounded-sm border border-border bg-background px-3 text-sm focus:border-brass focus:outline-none";
+  "h-9 w-full rounded-sm border border-border bg-background px-3 text-sm focus:border-brass";
 
 export function AccountForms() {
   const router = useRouter();

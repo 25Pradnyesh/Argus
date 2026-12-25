@@ -87,7 +87,7 @@ function WorkingScene({ src, agents, alt, sizes, priority, busy, zoom }: {
       </div>
       <label
         title="Pause or play motion"
-        className="group absolute bottom-3 right-3 flex size-8 cursor-pointer items-center justify-center rounded-full bg-white/90 shadow-[0_2px_8px_rgb(20_20_20/0.12)] press hover:bg-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#141414] motion-reduce:hidden"
+        className="group absolute bottom-3 right-3 flex size-8 cursor-pointer items-center justify-center rounded-full bg-white/90 shadow-[0_2px_8px_color-mix(in_oklab,var(--shadow-color)_12%,transparent)] press hover:bg-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#141414] motion-reduce:hidden"
       >
         <input type="checkbox" aria-label="Pause motion" className="sr-only" />
         <Pause aria-hidden="true" className="size-3.5 fill-current group-has-[:checked]:hidden" />
@@ -123,7 +123,7 @@ export function OfficeScene() {
             <Link
               key={h.title}
               href={h.href}
-              className={`${FOCUS} absolute flex items-center gap-2 whitespace-nowrap rounded-xl border border-white bg-white/90 px-2.5 py-1.5 shadow-[0_8px_24px_-6px_rgb(20_20_20/0.12)] transition-shadow duration-150 hover:shadow-[0_8px_24px_-4px_rgb(20_20_20/0.28)]`}
+              className={`${FOCUS} absolute flex items-center gap-2 whitespace-nowrap rounded-xl border border-white bg-white/90 px-2.5 py-1.5 shadow-[0_8px_24px_-6px_color-mix(in_oklab,var(--shadow-color)_12%,transparent)] transition-shadow duration-150 hover:shadow-[0_8px_24px_-4px_color-mix(in_oklab,var(--shadow-color)_28%,transparent)]`}
               style={{ left: `${h.left}%`, top: `${h.top}%` }}
             >
               <span className={`size-2 rounded-full ${h.dot}`} />
@@ -138,7 +138,7 @@ export function OfficeScene() {
       {/* Too small for floating labels: the same stations as a list under the picture. */}
       <nav aria-label="Office stations" className="grid grid-cols-2 gap-2 p-3 sm:flex sm:flex-wrap xl:hidden">
         {HOTSPOTS.map((h, i) => (
-          <Link key={h.title} href={h.href} title={h.sub} className={`${FOCUS} flex min-h-11 items-center gap-2 rounded-full bg-white px-3 text-xs font-semibold press last:odd:col-span-2 hover:bg-white/60`}>
+          <Link key={h.title} href={h.href} title={h.sub} className={`${FOCUS} flex min-h-11 items-center gap-1.5 rounded-full bg-white px-2 text-xs font-semibold press sm:gap-2 sm:px-3 last:odd:col-span-2 hover:bg-white/60`}>
             <span className={PIN}>{i + 1}</span>
             {h.title}
           </Link>

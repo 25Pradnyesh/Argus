@@ -9,7 +9,7 @@ import { Alert, AlertDescription } from "@workspace/ui/components/alert";
 import { safeNextPath } from "@/lib/safe-redirect";
 import { calculatePasswordStrength, validateEmail, validatePassword } from "@/lib/auth/validation";
 
-const inputClass = "h-10 w-full rounded-sm border border-border bg-background px-3.5 text-sm text-foreground placeholder:text-muted-foreground/80 transition-colors focus:border-brass focus:outline-none focus-visible:ring-2 focus-visible:ring-brass";
+const inputClass = "h-10 w-full rounded-sm border border-border bg-background px-3.5 text-sm text-foreground placeholder:text-muted-foreground/80 transition-colors focus:border-brass";
 
 type FormError = { message: string; field?: "email" | "password" };
 
@@ -145,6 +145,7 @@ function SignupPageForm() {
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-muted-foreground">Strength</span>
                   <span
+                    aria-live="polite"
                     className={
                       strength.score === 0
                         ? "text-destructive font-bold"
@@ -162,7 +163,7 @@ function SignupPageForm() {
                 </div>
 
                 {/* 4-Segment Progress Bar */}
-                <div className="grid grid-cols-4 gap-1.5 h-1">
+                <div aria-hidden="true" className="grid grid-cols-4 gap-1.5 h-1">
                   {[1, 2, 3, 4].map((step) => {
                     let bgColor = "bg-border";
                     if (step <= strength.score) {

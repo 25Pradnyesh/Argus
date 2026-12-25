@@ -115,7 +115,7 @@ export default function PricingPage() {
             </a>
           </p>
         </div>
-        <div className="divide-y divide-border border-y border-border">
+        <div className="divide-y divide-border">
           {QUESTIONS.map(({ q, a }, i) => (
             <details key={q} name="pricing-questions" open={i === 0} className="faq group">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium [&::-webkit-details-marker]:hidden">

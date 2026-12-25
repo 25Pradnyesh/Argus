@@ -7,6 +7,7 @@ import { DecisionRow } from "@/components/decision-row";
 import { DecisionCard } from "@/components/decision-card";
 import { Pagination } from "@/components/pagination";
 import { voteBgClass } from "@/components/vote-badge";
+import { LiveRefresh } from "@/components/live-refresh";
 
 export const metadata: Metadata = {
   title: "Sealed decisions",
@@ -32,6 +33,7 @@ export default async function DecisionsPage({ searchParams }: Props) {
 
   return (
     <PageContainer className="space-y-4">
+      <LiveRefresh />
       <PageHeader
         title="Sealed decisions"
         description="Every decision here has its data, prompt and reasoning hashes recorded on Monad. Open any one to verify it yourself."
@@ -52,7 +54,7 @@ export default async function DecisionsPage({ searchParams }: Props) {
               name="asset"
               defaultValue={asset}
               placeholder="Asset, e.g. BTC"
-              className="h-9 w-36 rounded-sm sm:w-44 border border-border bg-surface px-3 font-ticker text-xs font-semibold tracking-[-0.01em] uppercase placeholder:normal-case placeholder:text-muted-foreground focus:border-brass focus:outline-none"
+              className="h-9 w-36 rounded-sm sm:w-44 border border-border bg-surface px-3 font-ticker text-xs font-semibold tracking-[-0.01em] uppercase placeholder:normal-case placeholder:text-muted-foreground focus:border-brass"
               aria-label="Filter by asset"
             />
             <button className="h-9 rounded-sm border border-border px-3 text-xs hover:bg-surface-2">Filter</button>

@@ -55,7 +55,7 @@ export function SealPanel({ analysisId, payload }: { analysisId: string; payload
 
   if (txHash) {
     return (
-      <div className="flex items-center justify-between gap-2 rounded-sm border border-success/30 bg-success/10 px-3 py-2 text-xs text-success">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-sm border border-success/30 bg-success/10 px-3 py-2 text-xs text-success">
         <span className="inline-flex items-center gap-1.5 font-medium">
           <AssetIcon symbol="MON" size={20} /> Sealed on Monad testnet
         </span>
@@ -89,7 +89,7 @@ export function SealPanel({ analysisId, payload }: { analysisId: string; payload
         ).map(([value, title, sub]) => (
           <label
             key={value}
-            className={`cursor-pointer rounded-sm border px-3 py-2 text-xs transition-colors ${
+            className={`cursor-pointer rounded-sm border px-3 py-2 text-xs transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring ${
               mode === value ? "border-brass bg-surface-2" : "border-border hover:border-brass/40"
             }`}
           >

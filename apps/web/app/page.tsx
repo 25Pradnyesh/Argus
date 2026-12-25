@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { MONAD_TESTNET_EXPLORER_URL } from "@argus/chain-adapters/browser";
@@ -11,7 +12,11 @@ import { DecisionCard } from "@/components/decision-card";
 import { AssetIcon } from "@/components/asset-icon";
 import { VoteBadge } from "@/components/vote-badge";
 import { timeAgo } from "@/lib/format";
+import { LiveRefresh } from "@/components/live-refresh";
 
+export const metadata: Metadata = {
+  description: "Five AI analysts assess crypto assets independently. Explore their sealed decisions, verify the source data and compare public track records.",
+};
 
 const STEPS = [
   {
@@ -49,6 +54,7 @@ export default async function LandingPage() {
 
   return (
     <div>
+      <LiveRefresh />
       {/* Hero */}
       <section className="mx-auto grid max-w-7xl gap-6 px-4 pt-8 sm:px-6 sm:pt-12 lg:grid-cols-[minmax(0,4.3fr)_minmax(0,7.7fr)] lg:items-center">
         <div>
@@ -83,7 +89,7 @@ export default async function LandingPage() {
 
       {/* The record so far */}
       <div className="mx-auto max-w-7xl px-4 pb-4 pt-5 sm:px-6">
-        <div className="grid divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:divide-x lg:divide-y-0">
+        <div className="grid gap-2 overflow-hidden rounded-xl border border-border bg-surface lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           {featured ? (
             <Link href={`/d/${featured.id}`} className="block p-5 transition-colors hover:bg-surface-2 focus-visible:-outline-offset-2">
               <p className="flex justify-between gap-2 text-sm font-medium">
@@ -104,7 +110,7 @@ export default async function LandingPage() {
           ) : (
             <p className="p-5 text-sm text-muted-foreground">{failed ? "Decision record unavailable" : "No decision has been sealed yet."}</p>
           )}
-          <dl className="grid grid-cols-3 divide-x divide-border">
+          <dl className="grid grid-cols-3">
             {[
               ["Decisions sealed", stats ? stats.sealedDecisions : "—"] as const,
               stats && stats.assetsCovered > 0
@@ -114,7 +120,7 @@ export default async function LandingPage() {
             ].map(([label, value]) => (
               <div key={label} className="grid grid-rows-subgrid row-span-2 justify-items-center gap-4 px-2 py-4 text-center sm:p-5">
                 <dt className="self-end text-xs text-muted-foreground sm:text-sm">{label}</dt>
-                <dd className="tabular self-start text-3xl font-semibold">{value.toLocaleString("en-US")}</dd>
+                <dd className="tabular self-start text-2xl font-semibold wrap-anywhere sm:text-3xl">{value.toLocaleString("en-US")}</dd>
               </div>
             ))}
           </dl>
@@ -178,9 +184,9 @@ export default async function LandingPage() {
           <h2 className="font-serif text-3xl">Every claim on this site can be checked without us</h2>
           <p className="mt-4 max-w-3xl text-muted-foreground">
             Each decision page has a “Verify independently” button that recomputes every hash in your browser and reads the
-            on-chain event straight from a public Monad RPC. If anything was edited after sealing, it fails.
+              on-chain event straight from a public Monad RPC. <mark>If anything was edited after sealing, it fails.</mark>
           </p>
-          <dl className="mt-6 divide-y divide-border border-y border-border text-sm">
+            <dl className="mt-6 divide-y divide-border text-sm">
             {[
               ["Data hash", "The exact market snapshot every analyst saw."],
               ["Prompt hash", "The exact versioned instructions each analyst followed."],

@@ -14,7 +14,7 @@ import { PageContainer } from "@/components/page-header";
 import { AgentCard } from "@/components/agent-card";
 import { ConsensusBar } from "@/components/consensus-bar";
 import { SnapshotSummary } from "@/components/snapshot-summary";
-import { VoteBadge, voteTextClass } from "@/components/vote-badge";
+import { voteTextClass } from "@/components/vote-badge";
 import { HashText } from "@/components/hash-text";
 import { SealPanel } from "@/components/seal-panel";
 import { CopyLinkButton } from "@/components/copy-link-button";
@@ -70,14 +70,13 @@ export default async function DecisionPage({ params }: Props) {
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="font-serif text-3xl font-bold tracking-tight">{d.asset}</h1>
-            <VoteBadge vote={d.recommendation} />
             {d.sealed ? (
               <span className="inline-flex items-center gap-1 rounded-sm border border-success/30 bg-success/10 px-2 py-0.5 font-mono text-xs text-success">
-                <ShieldCheck className="size-3" /> SEALED
+                <ShieldCheck className="size-3" /> Sealed
               </span>
             ) : (
               <span className="inline-flex items-center gap-1 rounded-sm border border-border bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground">
-                <Lock className="size-3" /> PRIVATE · NOT SEALED
+                <Lock className="size-3" /> Private, not sealed
               </span>
             )}
           </div>
@@ -86,13 +85,13 @@ export default async function DecisionPage({ params }: Props) {
           </p>
         </div>
         <div className="flex items-end gap-6">
-          <div className="text-right">
+          <div className="md:text-right">
             <p className="text-xs text-muted-foreground">Recommendation</p>
             <p className={`font-serif text-4xl font-extrabold ${voteTextClass(d.recommendation)}`}>
               {d.recommendation === "NONE" ? "None" : d.recommendation}
             </p>
           </div>
-          <div className="text-right">
+          <div className="md:text-right">
             <p className="text-xs text-muted-foreground">Confidence</p>
             <p className="tabular font-mono text-4xl font-bold">{d.confidence.toFixed(1)}%</p>
           </div>
@@ -102,10 +101,7 @@ export default async function DecisionPage({ params }: Props) {
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-8">
           <section>
-            <div className="mb-6">
-              <TableScene />
-            </div>
-            <h2 className="mb-3 text-xs text-brass">Analyst votes & reasoning</h2>
+            <h2 className="mb-3 text-base font-semibold">Analyst votes & reasoning</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               {d.agentVotes.map((v) => (
                 <AgentCard
@@ -124,6 +120,12 @@ export default async function DecisionPage({ params }: Props) {
                   }}
                 />
               ))}
+              {/* An odd committee leaves one empty cell: the round table fills it. */}
+              {d.agentVotes.length % 2 === 1 && (
+                <div className="hidden self-center sm:block">
+                  <TableScene showStatus={false} />
+                </div>
+              )}
               {d.agentVotes.length === 0 && (
                 <p className="text-sm text-muted-foreground">
                   This decision predates per-agent vote storage; only the aggregate consensus was recorded.
@@ -135,7 +137,7 @@ export default async function DecisionPage({ params }: Props) {
           {d.snapshot && (
             <section className="rounded-md border border-border bg-surface p-5">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-xs text-brass">Market snapshot</h2>
+                <h2 className="text-base font-semibold">Market snapshot</h2>
                 <span className="text-xs text-muted-foreground">
                   Captured {formatDateTime(d.snapshot.capturedAt)} · {d.snapshot.sources.join(", ")}
                 </span>
@@ -157,7 +159,7 @@ export default async function DecisionPage({ params }: Props) {
 
         <aside className="space-y-4 lg:col-span-4">
           <section className="rounded-md border border-border bg-surface p-5">
-            <h2 className="mb-3 text-xs text-brass">Consensus</h2>
+            <h2 className="mb-3 text-base font-semibold">Consensus</h2>
             <ConsensusBar breakdown={d.breakdown as Record<string, number>} />
             <p className="mt-3 font-mono text-xs text-muted-foreground">
               {okVotes.length} voted{abstained ? ` · ${abstained} abstained` : ""}
@@ -174,7 +176,7 @@ export default async function DecisionPage({ params }: Props) {
 
           {d.sealed && (
             <section className="rounded-md border border-border bg-surface p-5">
-              <h2 className="mb-2 text-xs text-brass">Outcome</h2>
+              <h2 className="mb-2 text-base font-semibold">Outcome</h2>
               {d.outcome ? (
                 <dl className="divide-y divide-border">
                   <Field label="Result">
@@ -206,7 +208,7 @@ export default async function DecisionPage({ params }: Props) {
           )}
 
           <section className="rounded-md border border-border bg-surface p-5">
-            <h2 className="mb-2 text-xs text-brass">On-chain record</h2>
+            <h2 className="mb-2 text-base font-semibold">On-chain record</h2>
             {d.sealed && d.txHash ? (
               <dl className="divide-y divide-border">
                 <Field label="Network">
@@ -248,7 +250,7 @@ export default async function DecisionPage({ params }: Props) {
           </section>
 
           <section className="rounded-md border border-border bg-surface p-5">
-            <h2 className="mb-2 text-xs text-brass">Integrity</h2>
+            <h2 className="mb-2 text-base font-semibold">Integrity</h2>
             <dl className="divide-y divide-border">
               <Field label="Data snapshot">
                 <HashText value={d.dataSnapshotHash} label="snapshot hash" />

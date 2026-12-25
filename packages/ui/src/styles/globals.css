@@ -65,6 +65,10 @@
     --color-buy: var(--buy);
     --color-sell: var(--sell);
     --color-hold: var(--hold);
+    --color-buy-fill: var(--buy-fill);
+    --color-sell-fill: var(--sell-fill);
+    --color-hold-fill: var(--hold-fill);
+    --color-hold-fill-foreground: #141414;
     --color-success: var(--success);
     --color-warning: var(--warning);
     --color-info: var(--info);
@@ -101,9 +105,12 @@
     --ring: rgba(20, 20, 20, 0.55);
     --brass: #5F5E58;
     --brass-foreground: #F6F5F2;
-    --buy: #106A33;
-    --sell: #B41818;
+    --buy: #007A35;
+    --sell: #C8101C;
     --hold: #8F5A06;
+    --buy-fill: #00873A;
+    --sell-fill: #DC1020;
+    --hold-fill: #FFC400;
     --success: #106A33;
     --warning: #8F5A06;
     --info: #2563EB;
@@ -148,7 +155,10 @@
     --brass-foreground: #111110;
     --buy: #4ADE80;
     --sell: #F87171;
-    --hold: #FBBF24;
+    --hold: #FFC400;
+    --buy-fill: #00873A;
+    --sell-fill: #DC1020;
+    --hold-fill: #FFC400;
     --success: #4ADE80;
     --warning: #FBBF24;
     --info: #60A5FA;
@@ -216,9 +226,9 @@ body {
 .agent-scene:has(:checked) .agent-work { animation-play-state: paused; }
 @keyframes agent-work {
   0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
-  24% { transform: translate(calc(var(--agent-drift) * 0.35), calc(-0.38% * var(--agent-breath))) rotate(calc(var(--agent-lean) * 0.3)) scale(calc(1 + 0.008 * var(--agent-breath))); }
-  47% { transform: translate(var(--agent-drift), calc(-0.54% * var(--agent-breath))) rotate(var(--agent-lean)) scale(calc(1 + 0.012 * var(--agent-breath))); }
-  73% { transform: translate(calc(var(--agent-drift) * 0.5), calc(-0.14% * var(--agent-breath))) rotate(calc(var(--agent-lean) * 0.55)) scale(calc(1 + 0.004 * var(--agent-breath))); }
+  18% { transform: translate(calc(var(--agent-drift) * -0.2), 0) rotate(calc(var(--agent-lean) * -0.2)) scale(calc(1 + 0.014 * var(--agent-breath)), calc(1 - 0.02 * var(--agent-breath))); }
+  54% { transform: translate(var(--agent-drift), calc(-1.17% * var(--agent-breath))) rotate(var(--agent-lean)) scale(calc(1 - 0.012 * var(--agent-breath)), calc(1 + 0.025 * var(--agent-breath))); }
+  80% { transform: translate(calc(var(--agent-drift) * 0.36), calc(-0.3% * var(--agent-breath))) rotate(calc(var(--agent-lean) * 0.45)) scale(1, calc(1 + 0.008 * var(--agent-breath))); }
 }
 @media (prefers-reduced-motion: reduce) { .agent-work { animation: none; } }
 

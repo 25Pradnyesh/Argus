@@ -15,22 +15,31 @@ const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visi
 
 const PIN = "flex size-5 shrink-0 items-center justify-center rounded-full bg-[#141414] text-xs font-bold text-white";
 
-// Where each character stands in its render: centre and radius, in percent.
-type Agent = { x: number; y: number; rx: number; ry: number };
-const at = (x: number, y: number, rx = 4.5, ry = 10): Agent => ({ x, y, rx, ry });
-const OFFICE = [at(25.3, 48.4), at(40, 42), at(42, 59), at(53, 38), at(68, 44, 3.5, 10), at(76, 53), at(60, 72)];
-const TABLE = [at(50, 41), at(39, 49), at(61, 48), at(42.5, 61), at(57.5, 62)];
-const VAULT = [at(29, 58, 6, 11), at(52.5, 64, 6, 11)];
+// Centre, radii and planted base of each character, in picture percentages.
+const at = (x: number, y: number, rx: number, ry: number, base: number) => ({ x, y, rx, ry, base });
+type Agent = ReturnType<typeof at>;
+const OFFICE = [
+  at(25, 47.1, 5, 10.5, 56.7), at(40, 40, 3.7, 8.7, 48.4),
+  at(41.7, 55.8, 3.5, 7.5, 63.2), at(53.2, 36.1, 3.9, 8.7, 44.2),
+  at(68, 43, 3.1, 11.9, 53.5), at(76.2, 52.3, 4.4, 8.7, 60),
+  at(60.1, 70.9, 4.1, 10.6, 80),
+];
+const TABLE = [
+  at(50, 39.8, 3.9, 8.5, 48.8), at(39.2, 45.8, 3.5, 8.8, 54.7),
+  at(61, 45.9, 3.5, 8.9, 54.8), at(42.4, 58.4, 3.8, 8.9, 67.3),
+  at(57.6, 58.5, 3.6, 9.1, 67.9),
+];
+const VAULT = [at(29.4, 55.5, 6.6, 10.8, 67), at(52.3, 62.4, 6.8, 11.2, 73.3)];
 
-// Cycle length (s), sideways drift (%), lean (deg), and breath strength.
+// Cycle length (s), sideways drift (%), lean (deg), breath strength and phase.
 const MOTION = [
-  [7.2, -0.24, -0.36, 0.88],
-  [8.6, 0.3, 0.44, 0.72],
-  [6.7, -0.16, 0.28, 0.96],
-  [7.9, 0.2, -0.32, 0.65],
-  [9.1, -0.28, -0.42, 0.82],
-  [7.5, 0.14, 0.34, 0.76],
-  [8.3, 0.26, 0.38, 0.91],
+  [3.2, -0.38, -2.2, 1, 0],
+  [3.6, 0.3, 2.4, 0.94, 0.23],
+  [2.7, -0.22, 1.8, 0.99, 0.55],
+  [3.4, 0.24, -2, 0.92, 0.78],
+  [3.8, -0.29, -2.3, 0.96, 0.36],
+  [2.9, 0.19, 1.9, 0.93, 0.91],
+  [3.3, 0.33, 2.1, 0.98, 0.65],
 ] as const;
 
 /**
@@ -45,11 +54,18 @@ function WorkingScene({ src, agents, alt, sizes, priority, busy, zoom }: {
       <div className={zoom ? "scale-[1.12]" : undefined}>
       <Image src={src} alt={alt} priority={priority} placeholder="blur" quality={90} sizes={sizes} className="h-auto w-full" />
       {agents.map((a, i) => {
-        const mask = `radial-gradient(ellipse ${a.rx}% ${a.ry}% at ${a.x}% ${a.y}%, #000 70%, transparent 100%)`;
-        const [duration, drift, lean, strength] = MOTION[i % MOTION.length] ?? MOTION[0];
-        const amplitude = busy ? 1 : 0.68;
+        const mask = `radial-gradient(ellipse ${a.rx}% ${a.ry}% at ${a.x}% ${a.y}%, #000 78%, transparent), linear-gradient(#000 ${a.base - 6}%, transparent ${a.base - 2}%)`;
+        const [cycle, drift, lean, strength, phase] = MOTION[i % MOTION.length] ?? MOTION[0];
+        const duration = cycle * (busy ? 0.74 : 1);
+        const amplitude = busy ? 1.1 : 1;
         return (
-          <div key={i} aria-hidden="true">
+          <div
+            key={i}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            // Keep the feather and the contact with the floor or seat stationary.
+            style={{ maskImage: mask, maskComposite: "intersect" }}
+          >
             <Image
               src={src}
               alt=""
@@ -57,11 +73,9 @@ function WorkingScene({ src, agents, alt, sizes, priority, busy, zoom }: {
               sizes={sizes}
               className="agent-work absolute inset-0 h-full w-full"
               style={{
-                maskImage: mask,
-                WebkitMaskImage: mask,
-                transformOrigin: `${a.x}% ${a.y + a.ry}%`,
-                animationDelay: `${-i * 0.85}s`,
-                "--agent-duration": `${duration * (busy ? 0.58 : 1)}s`,
+                transformOrigin: `${a.x}% ${a.base}%`,
+                animationDelay: `${-phase * duration}s`,
+                "--agent-duration": `${duration}s`,
                 "--agent-drift": `${drift * amplitude}%`,
                 "--agent-lean": `${lean * amplitude}deg`,
                 "--agent-breath": strength * amplitude,

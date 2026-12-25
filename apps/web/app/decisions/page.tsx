@@ -6,6 +6,7 @@ import { PageContainer, PageHeader } from "@/components/page-header";
 import { DecisionRow } from "@/components/decision-row";
 import { DecisionCard } from "@/components/decision-card";
 import { Pagination } from "@/components/pagination";
+import { voteBgClass } from "@/components/vote-badge";
 
 export const metadata: Metadata = {
   title: "Sealed decisions",
@@ -16,12 +17,7 @@ type Props = { searchParams: Promise<{ page?: string; asset?: string; view?: str
 
 const PAGE_SIZE = 25;
 
-const COLUMNS = [
-  ["BUY", "bg-buy"],
-  ["HOLD", "bg-hold"],
-  ["SELL", "bg-sell"],
-  ["NONE", "bg-muted-foreground"],
-] as const;
+const COLUMNS = ["BUY", "HOLD", "SELL", "NONE"] as const;
 
 export default async function DecisionsPage({ searchParams }: Props) {
   const sp = await searchParams;
@@ -93,7 +89,7 @@ export default async function DecisionsPage({ searchParams }: Props) {
             </ul>
           ) : (
             <div className="grid items-start gap-4 md:grid-cols-3">
-              {COLUMNS.map(([vote, dot]) => {
+              {COLUMNS.map((vote) => {
                 const items = data.items.filter((d) => d.recommendation === vote);
                 // "No consensus" only takes a column when there is something in it.
                 if (vote === "NONE" && items.length === 0) return null;
@@ -101,7 +97,7 @@ export default async function DecisionsPage({ searchParams }: Props) {
                   <section key={vote} className="rounded-2xl bg-surface-2 p-3">
                     <h2 className="flex items-center justify-between px-1 pb-3 text-xs font-semibold tracking-widest">
                       <span className="flex items-center gap-2">
-                        <span className={`size-2 rounded-full ${dot}`} /> {vote === "NONE" ? "NO CONSENSUS" : vote}
+                        <span className={`size-2.5 rounded-full ${voteBgClass(vote)}`} /> {vote === "NONE" ? "NO CONSENSUS" : vote}
                       </span>
                       <span className="font-mono text-muted-foreground">{items.length}</span>
                     </h2>

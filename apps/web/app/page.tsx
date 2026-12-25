@@ -112,9 +112,9 @@ export default async function LandingPage() {
                 : (["Assets supported", "100+"] as const),
               ["Independent analysts", AGENT_ROSTER.length] as const,
             ].map(([label, value]) => (
-              <div key={label} className="flex flex-col justify-between p-4 sm:p-5">
-                <dt className="text-xs text-muted-foreground sm:text-sm">{label}</dt>
-                <dd className="tabular mt-2 text-2xl font-semibold">{value.toLocaleString("en-US")}</dd>
+              <div key={label} className="grid grid-rows-subgrid row-span-2 justify-items-center gap-1 px-2 py-4 text-center sm:p-5">
+                <dt className="self-end text-xs text-muted-foreground sm:text-sm">{label}</dt>
+                <dd className="tabular self-start text-3xl font-semibold">{value.toLocaleString("en-US")}</dd>
               </div>
             ))}
           </dl>

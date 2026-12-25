@@ -139,7 +139,7 @@ function SignupPageForm() {
               </div>
 
               {/* Password Strength Meter */}
-              <div className={`mt-3 space-y-2 rounded-sm border border-border bg-background p-3 ${password ? "" : "invisible"}`}>
+              <div className="mt-3 space-y-2 rounded-sm border border-border bg-background p-3">
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-muted-foreground">Strength</span>
                   <span
@@ -155,7 +155,7 @@ function SignupPageForm() {
                         : "text-success font-bold"
                     }
                   >
-                    {strength.label}
+                    {password && strength.label}
                   </span>
                 </div>
 

@@ -49,7 +49,7 @@ export default async function LandingPage() {
   return (
     <div>
       {/* Hero */}
-      <section className="mx-auto grid max-w-7xl gap-6 px-4 pt-6 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
+      <section className="mx-auto grid max-w-7xl gap-6 px-4 pt-8 sm:px-6 sm:pt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
         <div>
           <h1 className="rise-in font-serif text-4xl leading-[1.05] sm:text-5xl xl:text-6xl">
             An AI investment committee you can audit.
@@ -153,7 +153,7 @@ export default async function LandingPage() {
                 intensity={0.08}
                 style={{ "--spotlight-card-surface": "var(--surface)", "--spotlight-card-border": "var(--border)", "--spotlight-card-shadow": "none" } as React.CSSProperties}
               >
-                <Image src={`/agents/${a.id}.webp`} alt="" width={240} height={240} sizes="(min-width: 640px) 240px, 112px" className="aspect-square w-28 shrink-0 object-cover dark:brightness-[0.86] sm:aspect-4/3 sm:w-full" />
+                <Image src={`/agents/${a.id}.webp`} alt="" width={720} height={720} quality={90} sizes="(min-width: 1024px) 240px, (min-width: 640px) 50vw, 112px" className="aspect-square w-28 shrink-0 object-cover dark:brightness-[0.86] sm:aspect-4/3 sm:w-full" />
                 <div className="p-4 sm:p-5">
                   <h3 className="text-base font-semibold">{a.name}</h3>
                   <p className="mt-1 text-sm">{a.bias}.</p>

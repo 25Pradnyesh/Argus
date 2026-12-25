@@ -2,12 +2,16 @@
 
 import { AnimatedMark } from "@/components/animated-mark";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Alert, AlertDescription } from "@workspace/ui/components/alert";
 import { safeNextPath } from "@/lib/safe-redirect";
+import { validateEmail, validatePassword } from "@/lib/auth/validation";
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const inputClass = "h-10 w-full rounded-sm border border-border bg-background px-3.5 text-sm text-foreground placeholder:text-muted-foreground/80 transition-colors focus:border-brass focus:outline-none focus-visible:ring-2 focus-visible:ring-brass";
+
+type FormError = { message: string; field?: "email" | "password" };
 
 function LoginPageForm() {
   const router = useRouter();
@@ -15,31 +19,22 @@ function LoginPageForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<FormError | null>(null);
   const [loading, setLoading] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
-  const validate = (): string | null => {
-    const trimmedEmail = email.trim();
-    if (!trimmedEmail) return "Email address is required.";
-    if (!EMAIL_REGEX.test(trimmedEmail)) return "Invalid email address format.";
-    if (!password) return "Password is required.";
-    if (password.length < 8) return "Password must be at least 8 characters long.";
-    if (!/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
-      return "Password must contain at least one letter and one number.";
-    }
-    return null;
-  };
+  useEffect(() => {
+    if (error?.field) formRef.current?.querySelector<HTMLInputElement>(`input[name="${error.field}"]`)?.focus();
+  }, [error]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const emailError = validateEmail(email).error;
+    if (emailError) return setError({ field: "email", message: emailError });
+    const passwordError = password ? validatePassword(password).error : "Password is required.";
+    if (passwordError) return setError({ field: "password", message: passwordError });
+
     setError(null);
-
-    const clientValidationError = validate();
-    if (clientValidationError) {
-      setError(clientValidationError);
-      return;
-    }
-
     setLoading(true);
 
     try {
@@ -52,14 +47,14 @@ function LoginPageForm() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.error || "Login failed. Please try again.");
+        setError({ message: data.error || "Login failed. Please try again." });
         return;
       }
 
       router.push(safeNextPath(searchParams.get("next")));
       router.refresh();
     } catch {
-      setError("An unexpected network error occurred.");
+      setError({ message: "An unexpected network error occurred." });
     } finally {
       setLoading(false);
     }
@@ -68,8 +63,8 @@ function LoginPageForm() {
   return (
     <div className="flex flex-col ">
 
-      <div className="flex flex-1 flex-col items-center justify-center px-4 py-16 sm:px-6">
-        <div className="w-full max-w-md rounded-sm border border-border bg-surface p-6 sm:p-8">
+      <div className="flex flex-1 flex-col items-center justify-center px-4 py-8 sm:px-6">
+        <div className="w-full max-w-md rounded-sm border border-border bg-surface p-6">
           <div className="text-left">
             <AnimatedMark className="-ml-1 mb-4 size-16" />
             <h1 className="text-3xl font-serif font-bold tracking-tight text-foreground">Welcome back.</h1>
@@ -79,18 +74,15 @@ function LoginPageForm() {
           </div>
 
           {error && (
-            <div
-              role="alert"
-              className="mt-6 flex items-start gap-2.5 rounded-sm border border-destructive/30 bg-destructive/10 px-4 py-3 text-xs text-destructive"
-            >
-              <svg className="h-4 w-4 shrink-0 text-destructive mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <Alert id="login-error" variant="destructive" className="mt-6 flex items-start gap-2.5 rounded-sm">
+              <svg aria-hidden="true" className="h-4 w-4 shrink-0 text-destructive mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
               </svg>
-              <span>{error}</span>
-            </div>
+              <AlertDescription>{error.message}</AlertDescription>
+            </Alert>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <form ref={formRef} noValidate onSubmit={handleSubmit} className="mt-5 space-y-3">
             <div>
               <label
                 htmlFor="login-email"
@@ -103,11 +95,13 @@ function LoginPageForm() {
                 name="email"
                 type="email"
                 required
+                aria-invalid={error?.field === "email" || undefined}
+                aria-describedby={error?.field === "email" ? "login-error" : undefined}
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@example.com"
-                className="w-full rounded-sm border border-border bg-surface-2 px-3.5 py-2 text-sm text-foreground placeholder:text-muted-foreground/80 focus:border-brass focus:outline-none transition-all"
+                className={inputClass}
               />
             </div>
 
@@ -124,11 +118,13 @@ function LoginPageForm() {
                   name="password"
                   type={showPassword ? "text" : "password"}
                   required
+                  aria-invalid={error?.field === "password" || undefined}
+                  aria-describedby={error?.field === "password" ? "login-error" : undefined}
                   autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full rounded-sm border border-border bg-surface-2 pl-3.5 pr-12 py-2 text-sm text-foreground placeholder:text-muted-foreground/80 focus:border-brass focus:outline-none transition-all"
+                  className={`${inputClass} pr-12`}
                 />
                 <button
                   type="button"

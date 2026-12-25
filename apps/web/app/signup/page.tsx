@@ -31,7 +31,9 @@ function SignupPageForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const emailError = validateEmail(email).error;
+    // noValidate turns off the browser's stricter email check, so ask for it here.
+    const badEmail = formRef.current?.querySelector<HTMLInputElement>('input[name="email"]')?.validity.typeMismatch;
+    const emailError = validateEmail(email).error ?? (badEmail ? "Invalid email address format." : undefined);
     if (emailError) return setError({ field: "email", message: emailError });
     const passwordError = password ? validatePassword(password).error : "Password is required.";
     if (passwordError) return setError({ field: "password", message: passwordError });

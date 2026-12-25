@@ -87,12 +87,6 @@ export function AssetSelector({ value, onChange, disabled }: AssetSelectorProps)
       case "ArrowUp":
         setActiveIndex(activeIndex < 0 ? lastIndex : Math.max(activeIndex - 1, 0));
         break;
-      case "Home":
-        setActiveIndex(lastIndex < 0 ? -1 : 0);
-        break;
-      case "End":
-        setActiveIndex(lastIndex);
-        break;
       case "Enter": {
         const coin = activeCoin ?? filteredCoins[0];
         if (coin) handleSelect(coin);
@@ -128,6 +122,8 @@ export function AssetSelector({ value, onChange, disabled }: AssetSelectorProps)
         aria-expanded={isOpen}
         aria-controls={listboxId}
         aria-haspopup="listbox"
+        // Safari does not focus buttons on click: the blur would close the picker and this click reopen it.
+        onMouseDown={(e) => isOpen && e.preventDefault()}
         onClick={() => isOpen ? close() : setIsOpen(true)}
         className="flex h-9 w-full items-center justify-between rounded-sm border border-border bg-surface px-3 py-1.5 text-xs text-foreground transition-colors hover:border-brass/50 focus:border-brass/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brass disabled:cursor-not-allowed disabled:opacity-50"
       >

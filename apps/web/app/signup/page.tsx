@@ -68,7 +68,7 @@ function SignupPageForm() {
       <div className="flex flex-1 flex-col items-center justify-center px-4 py-8 sm:px-6">
         <div className="w-full max-w-md rounded-sm border border-border bg-surface p-6">
           <div className="text-left">
-            <AnimatedMark className="-ml-1 mb-4 size-16" />
+            <AnimatedMark className="mb-3 size-14" />
             <h1 className="text-3xl font-serif font-bold tracking-tight text-foreground">Create account</h1>
             <p className="mt-2 text-xs text-muted-foreground">
               Starter credits included. No card required.

@@ -12,6 +12,7 @@ import { OUTCOME_HORIZON_DAYS } from "@/lib/outcomes";
 import { quoteSignal } from "@/lib/signal-quote";
 import { PageContainer } from "@/components/page-header";
 import { AgentCard } from "@/components/agent-card";
+import { AssetIcon } from "@/components/asset-icon";
 import { ConsensusBar } from "@/components/consensus-bar";
 import { SnapshotSummary } from "@/components/snapshot-summary";
 import { voteTextClass } from "@/components/vote-badge";
@@ -69,7 +70,10 @@ export default async function DecisionPage({ params }: Props) {
       <header className="flex flex-col gap-4 border-b border-border pb-4 md:flex-row md:items-end md:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-serif text-3xl font-bold tracking-tight">{d.asset}</h1>
+            <h1 className="flex min-w-0 items-center gap-3 font-serif text-3xl font-bold tracking-tight">
+            <AssetIcon symbol={d.asset} size={40} />
+              <span className="break-all">{d.asset}</span>
+            </h1>
             {d.sealed ? (
               <span className="inline-flex items-center gap-1 rounded-sm border border-success/30 bg-success/10 px-2 py-0.5 font-mono text-xs text-success">
                 <ShieldCheck className="size-3" /> Sealed
@@ -212,7 +216,9 @@ export default async function DecisionPage({ params }: Props) {
             {d.sealed && d.txHash ? (
               <dl className="divide-y divide-border">
                 <Field label="Network">
-                  <span className="text-xs">Monad testnet</span>
+                  <span className="inline-flex items-center gap-2 text-xs">
+                    <AssetIcon symbol="MON" size={20} /> Monad testnet
+                  </span>
                 </Field>
                 <Field label="Transaction">
                   <HashText value={d.txHash} label="transaction hash" href={explorerTxUrl(d.txHash)} />

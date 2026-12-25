@@ -8,6 +8,7 @@ import { ArrowRight } from "lucide-react";
 import { AGENT_ROSTER } from "@/lib/agents";
 import { getPublicStats, listSealedDecisions } from "@/lib/decisions";
 import { DecisionCard } from "@/components/decision-card";
+import { AssetIcon } from "@/components/asset-icon";
 import { VoteBadge } from "@/components/vote-badge";
 import { timeAgo } from "@/lib/format";
 
@@ -85,15 +86,20 @@ export default async function LandingPage() {
         <div className="grid divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:divide-x lg:divide-y-0">
           {featured ? (
             <Link href={`/d/${featured.id}`} className="block p-5 transition-colors hover:bg-surface-2 focus-visible:-outline-offset-2">
-              <p className="flex justify-between gap-2 text-sm text-muted-foreground">
-                Latest sealed decision <span>{timeAgo(featured.sealedAt ?? featured.createdAt)}</span>
+              <p className="flex justify-between gap-2 text-sm font-medium">
+                Latest sealed decision <span className="text-right text-xs font-normal text-muted-foreground">{timeAgo(featured.sealedAt ?? featured.createdAt)}</span>
               </p>
-              <p className="mt-2 flex items-center gap-3">
-                <span className="font-mono text-2xl font-bold">{featured.asset}</span>
-                <VoteBadge vote={featured.recommendation} />
-                <span className="tabular font-mono text-sm">{featured.confidence.toFixed(1)}%</span>
-                <span className="ml-auto text-sm font-medium underline underline-offset-4">See the votes</span>
-              </p>
+              <div className="mt-3 flex items-center gap-3">
+                <AssetIcon symbol={featured.asset} size={48} />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-mono text-xl font-bold">{featured.asset}</p>
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <VoteBadge vote={featured.recommendation} />
+                    <span className="tabular font-mono text-xs text-muted-foreground">{featured.confidence.toFixed(1)}%</span>
+                  </div>
+                </div>
+                <span className="max-w-20 text-right text-xs font-medium underline underline-offset-4 sm:max-w-none sm:text-sm">See the votes</span>
+              </div>
             </Link>
           ) : (
             <p className="p-5 text-sm text-muted-foreground">{failed ? "Decision record unavailable" : "No decision has been sealed yet."}</p>
@@ -188,8 +194,11 @@ export default async function LandingPage() {
             ))}
           </dl>
           <dl className="mt-6 space-y-2 text-sm">
-            <div>
-              <dt className="font-semibold">Registry contract</dt>
+            <div className="relative pl-11">
+              <dt className="font-semibold">
+                <AssetIcon symbol="MON" size={32} className="absolute left-0 top-0" />
+                <span>Registry contract <span className="text-xs font-normal text-muted-foreground">· Monad testnet</span></span>
+              </dt>
               <dd>
                 <a href={`${MONAD_TESTNET_EXPLORER_URL}/address/${chain.registryAddress}`} target="_blank" rel="noreferrer" className="break-all font-mono text-xs underline">
                   {chain.registryAddress}

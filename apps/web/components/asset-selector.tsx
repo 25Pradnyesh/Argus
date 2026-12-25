@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useLayoutEffect, useMemo, useId, type KeyboardEvent } from "react";
 import { Check } from "lucide-react";
 import { STATIC_COINS_LIST, type CoinInfo } from "@argus/data-layer/coins";
+import { AssetIcon } from "./asset-icon";
 
 interface AssetSelectorProps {
   value: string;
@@ -125,17 +126,18 @@ export function AssetSelector({ value, onChange, disabled }: AssetSelectorProps)
         // Safari does not focus buttons on click: the blur would close the picker and this click reopen it.
         onMouseDown={(e) => isOpen && e.preventDefault()}
         onClick={() => isOpen ? close() : setIsOpen(true)}
-        className="flex h-9 w-full items-center justify-between rounded-sm border border-border bg-surface px-3 py-1.5 text-xs text-foreground transition-colors hover:border-brass/50 focus:border-brass/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brass disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex h-9 w-full items-center justify-between rounded-sm border border-border bg-surface px-3 py-1 text-xs text-foreground transition-colors hover:border-brass/50 focus:border-brass/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brass disabled:cursor-not-allowed disabled:opacity-50"
       >
         <div className="flex items-center gap-2 truncate">
-          <span className="font-mono font-bold text-foreground">{selectedCoin.symbol}</span>
+          <AssetIcon symbol={selectedCoin.symbol} size={24} />
+          <span className="shrink-0 font-mono font-bold text-foreground">{selectedCoin.symbol}</span>
           <span className="truncate text-muted-foreground font-sans text-xs">({selectedCoin.name})</span>
         </div>
 
         {/* Chevron icon */}
         <svg
           aria-hidden="true"
-          className={`ml-2 h-3.5 w-3.5 text-muted-foreground ${
+          className={`ml-2 size-3.5 shrink-0 text-muted-foreground ${
             isOpen ? "rotate-180 text-brass" : ""
           }`}
           fill="none"
@@ -204,7 +206,8 @@ export function AssetSelector({ value, onChange, disabled }: AssetSelectorProps)
                 } ${isActive ? "ring-2 ring-inset ring-brass" : ""}`}
               >
                 <div className="flex items-center gap-2 truncate">
-                  <span className="font-mono font-bold text-foreground">{coin.symbol}</span>
+                  <AssetIcon symbol={coin.symbol} size={24} />
+                  <span className="shrink-0 font-mono font-bold text-foreground">{coin.symbol}</span>
                   <span className="truncate text-muted-foreground text-xs font-sans">{coin.name}</span>
                 </div>
 

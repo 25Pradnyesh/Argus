@@ -10,6 +10,7 @@ import { Alert, AlertDescription, AlertTitle } from "@workspace/ui/components/al
 import { Spinner } from "@workspace/ui/components/spinner";
 import { AnimatedMark } from "@/components/animated-mark";
 import { AgentAvatar } from "@/components/agent-avatar";
+import { AssetIcon } from "@/components/asset-icon";
 import { AssetSelector } from "@/components/asset-selector";
 import { TradingViewChart } from "@/components/trading-view-chart";
 import { PageHeader } from "@/components/page-header";
@@ -122,8 +123,9 @@ export function Workbench({ costCents, balanceCents }: { costCents: number; bala
         <section className="flex flex-col rounded-md border border-border bg-surface p-4 lg:col-span-5" aria-live="polite">
           <div className="flex items-center justify-between border-b border-border pb-3">
             <div>
-              <h2 className="font-serif text-lg font-bold">
-                Committee decision{state.status === "done" ? ` on ${state.result.asset}` : ""}
+              <h2 className="flex items-center gap-2 font-serif text-lg font-bold">
+                {state.status === "done" && <AssetIcon symbol={state.result.asset} size={28} />}
+                <span>Committee decision{state.status === "done" ? ` on ${state.result.asset}` : ""}</span>
               </h2>
             </div>
             {state.status === "running" && (

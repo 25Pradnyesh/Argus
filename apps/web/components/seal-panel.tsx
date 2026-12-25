@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ExternalLink, ShieldCheck } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import type { DecisionPayload } from "@argus/shared-types";
 import { explorerTxUrl } from "@argus/chain-adapters/browser";
 import { Spinner } from "@workspace/ui/components/spinner";
 import { useWallet } from "@/hooks/use-wallet";
 import { ApiError, sealAnalysis } from "@/lib/api";
 import { shortAddress, shortHash } from "@/lib/format";
+import { AssetIcon } from "./asset-icon";
 
 type Mode = "wallet" | "relayer";
 
@@ -56,7 +57,7 @@ export function SealPanel({ analysisId, payload }: { analysisId: string; payload
     return (
       <div className="flex items-center justify-between gap-2 rounded-sm border border-success/30 bg-success/10 px-3 py-2 text-xs text-success">
         <span className="inline-flex items-center gap-1.5 font-medium">
-          <ShieldCheck className="size-4" /> Sealed on Monad testnet
+          <AssetIcon symbol="MON" size={20} /> Sealed on Monad testnet
         </span>
         <a href={explorerTxUrl(txHash)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-mono underline">
           {shortHash(txHash)} <ExternalLink className="size-3" />
@@ -76,6 +77,9 @@ export function SealPanel({ analysisId, payload }: { analysisId: string; payload
 
   return (
     <div className="space-y-2.5">
+      <p className="flex items-center gap-2 text-xs text-muted-foreground">
+        <AssetIcon symbol="MON" size={20} /> Monad testnet
+      </p>
       <fieldset className="grid grid-cols-2 gap-2" aria-label="Signer" disabled={busy !== null || submittedHash !== null}>
         {(
           [

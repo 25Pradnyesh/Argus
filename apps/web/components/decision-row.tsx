@@ -22,13 +22,13 @@ export function DecisionRow({ d, showSeal = false }: { d: DecisionRowData; showS
     <li>
       <Link
         href={`/d/${d.id}`}
-        className="grid grid-cols-[4.5rem_1fr_auto] items-center gap-3 px-4 py-3 transition-colors hover:bg-surface-2 sm:grid-cols-[6rem_7rem_1fr_auto]"
+        className="grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 transition-colors hover:bg-surface-2 sm:grid-cols-[6rem_7rem_minmax(0,1fr)_auto]"
       >
         <span className="font-mono text-sm font-semibold">{d.asset}</span>
         <span className="hidden sm:block">
           <VoteBadge vote={d.recommendation} />
         </span>
-        <span className="flex items-center gap-2 text-xs text-muted-foreground">
+        <span className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground sm:flex-nowrap">
           <span className="sm:hidden">
             <VoteBadge vote={d.recommendation} />
           </span>

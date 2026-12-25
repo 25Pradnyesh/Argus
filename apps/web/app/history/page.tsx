@@ -18,22 +18,26 @@ export default async function HistoryPage({ searchParams }: Props) {
   if (!user) redirect("/login?next=/history");
 
   const sp = await searchParams;
-  const page = Math.max(1, Number(sp.page) || 1);
+  const requestedPage = Number(sp.page);
+  const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
   const filter = sp.filter === "sealed" || sp.filter === "unsealed" ? sp.filter : "all";
   const where = { userId: user.id, ...(filter === "all" ? {} : { sealed: filter === "sealed" }) };
 
-  const [items, total, sealedCount] = await Promise.all([
-    db.analyzeResult.findMany({
-      where,
-      orderBy: { createdAt: "desc" },
-      skip: (page - 1) * PAGE_SIZE,
-      take: PAGE_SIZE,
-      select: { id: true, asset: true, recommendation: true, confidence: true, disagreement: true, sealed: true, status: true, createdAt: true },
-    }),
+  const [total, sealedCount] = await Promise.all([
     db.analyzeResult.count({ where }),
     db.analyzeResult.count({ where: { userId: user.id, sealed: true } }),
   ]);
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const hrefFor = (p: number) => `/history?page=${p}${filter !== "all" ? `&filter=${filter}` : ""}`;
+  if (page > totalPages) redirect(hrefFor(totalPages));
+
+  const items = await db.analyzeResult.findMany({
+    where,
+    orderBy: { createdAt: "desc" },
+    skip: (page - 1) * PAGE_SIZE,
+    take: PAGE_SIZE,
+    select: { id: true, asset: true, recommendation: true, confidence: true, disagreement: true, sealed: true, status: true, createdAt: true },
+  });
   const tab = (value: string, label: string) => (
     <Link
       href={value === "all" ? "/history" : `/history?filter=${value}`}
@@ -46,7 +50,7 @@ export default async function HistoryPage({ searchParams }: Props) {
   );
 
   return (
-    <PageContainer className="space-y-6">
+    <PageContainer className="space-y-4">
       <PageHeader
         title="My analyses"
         description={`${sealedCount} sealed on-chain. Unsealed runs are private to you; sealing one publishes it to the public ledger.`}
@@ -77,7 +81,7 @@ export default async function HistoryPage({ searchParams }: Props) {
           <Pagination
             page={page}
             totalPages={totalPages}
-            hrefFor={(p) => `/history?page=${p}${filter !== "all" ? `&filter=${filter}` : ""}`}
+            hrefFor={hrefFor}
           />
         </>
       )}

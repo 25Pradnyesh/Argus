@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { listSealedDecisions } from "@/lib/decisions";
 import { PageContainer, PageHeader } from "@/components/page-header";
 import { DecisionRow } from "@/components/decision-row";
@@ -13,6 +14,8 @@ export const metadata: Metadata = {
 
 type Props = { searchParams: Promise<{ page?: string; asset?: string; view?: string }> };
 
+const PAGE_SIZE = 25;
+
 const COLUMNS = [
   ["BUY", "bg-buy"],
   ["HOLD", "bg-hold"],
@@ -22,14 +25,17 @@ const COLUMNS = [
 
 export default async function DecisionsPage({ searchParams }: Props) {
   const sp = await searchParams;
-  const page = Math.max(1, Number(sp.page) || 1);
+  const requestedPage = Number(sp.page);
+  const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
   const asset = sp.asset?.toUpperCase().replace(/[^A-Z0-9]/g, "") || undefined;
-  const data = await listSealedDecisions({ page, asset, pageSize: 25 });
   const view = sp.view === "table" ? "table" : "wall";
   const hrefFor = (p: number, v: string = view) => `/decisions?page=${p}&view=${v}${asset ? `&asset=${asset}` : ""}`;
 
+  const data = await listSealedDecisions({ page, asset, pageSize: PAGE_SIZE });
+  if (page > data.totalPages) redirect(hrefFor(data.totalPages));
+
   return (
-    <PageContainer className="space-y-6">
+    <PageContainer className="space-y-4">
       <PageHeader
         title="Sealed decisions"
         description="Every decision here has its data, prompt and reasoning hashes recorded on Monad. Open any one to verify it yourself."

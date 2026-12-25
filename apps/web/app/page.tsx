@@ -50,14 +50,14 @@ export default async function LandingPage() {
   return (
     <div>
       {/* Hero */}
-      <section className="mx-auto grid max-w-7xl gap-6 px-4 pt-8 sm:px-6 sm:pt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
+      <section className="mx-auto grid max-w-7xl gap-6 px-4 pt-8 sm:px-6 sm:pt-12 lg:grid-cols-[minmax(0,4.3fr)_minmax(0,7.7fr)] lg:items-center">
         <div>
-          <h1 className="rise-in font-serif text-4xl leading-[1.05] sm:text-5xl xl:text-6xl">
+          <h1 className="rise-in font-serif text-4xl leading-[1.05] sm:text-5xl lg:text-[2.6rem] xl:text-[3.25rem]">
             An AI investment committee you can audit.
           </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Five independent analysts debate every crypto asset. Their votes, reasoning and the exact data they saw are hashed and
-              sealed on-chain — and every analyst’s track record is scored in public.
+              Five AI analysts assess each crypto asset independently. Their votes, their reasoning and the exact data they used are hashed,
+              and the hashes are sealed on-chain. Every analyst’s track record is public.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/signup" className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 sm:w-auto text-sm font-semibold text-background press hover:bg-foreground/90">
@@ -67,7 +67,7 @@ export default async function LandingPage() {
                 Browse sealed decisions
               </Link>
             </div>
-            <p className="mt-4 text-xs text-muted-foreground">Live on Monad testnet. Free starter credits, no card required. Not financial advice.</p>
+            <p className="mt-4 text-balance text-xs text-muted-foreground">Live on Monad testnet. Free starter credits, no card required. Not financial advice.</p>
         </div>
 
         <div className="min-w-0">

@@ -112,7 +112,7 @@ export function OfficeScene() {
   return (
     <div className={FRAME}>
       <div className="relative">
-        <WorkingScene src={hero} agents={OFFICE} alt="The Argus committee at work in their office" priority sizes="(min-width: 1280px) 705px, (min-width: 1024px) calc((100vw - 72px) * 7 / 12), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" />
+        <WorkingScene src={hero} agents={OFFICE} alt="The Argus committee at work in their office" priority sizes="(min-width: 1280px) 775px, (min-width: 1024px) calc((100vw - 72px) * 7.7 / 12), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" />
         {HOTSPOTS.map((h, i) => (
           <span key={h.title} aria-hidden="true" className={`${PIN} absolute xl:hidden`} style={{ left: `${h.left + 5}%`, top: `${h.top + 5}%` }}>
             {i + 1}

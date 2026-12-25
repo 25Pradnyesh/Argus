@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s · Argus",
   },
   description:
-    "Five independent AI analysts debate every asset. Their votes, reasoning and source data are hashed and sealed on-chain, and every agent's track record is public.",
+    "Five AI analysts assess each crypto asset independently. Their votes, reasoning and source data are hashed and sealed on-chain, and every analyst's track record is public.",
   applicationName: "Argus",
   openGraph: {
     type: "website",

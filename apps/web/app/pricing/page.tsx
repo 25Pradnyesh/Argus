@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 /** A card that turns dark when picked. A radio group, so it needs no client JavaScript. */
 function Plan({ name, defaultChecked, children }: { name: string; defaultChecked?: boolean; children: React.ReactNode }) {
   return (
-    <div className="group relative rounded-2xl border border-border bg-surface p-7 transition-colors hover:border-foreground/40 has-[:checked]:border-foreground has-[:checked]:bg-foreground has-[:checked]:text-background has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-foreground">
+    <div className="group relative flex flex-col items-start rounded-2xl border border-border bg-surface p-7 transition-colors hover:border-foreground/40 has-[:checked]:border-foreground has-[:checked]:bg-foreground has-[:checked]:text-background has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-foreground">
       <label className="absolute inset-0 cursor-pointer rounded-2xl">
         <input type="radio" name="plan" aria-label={name} defaultChecked={defaultChecked} className="sr-only" />
       </label>
@@ -58,7 +58,7 @@ export default function PricingPage() {
           <p className="mt-2 text-sm opacity-70">
             Granted on sign-up{runs !== null ? ` — enough for ${runs} committee runs` : ""}. No card required.
           </p>
-          <Link href="/signup" className="relative mt-6 inline-flex h-10 items-center rounded-full press bg-foreground px-5 text-sm font-semibold text-background group-has-[:checked]:bg-background group-has-[:checked]:text-foreground">
+          <Link href="/signup" className="relative mt-8 inline-flex h-10 items-center rounded-full press lg:mt-auto bg-foreground px-5 text-sm font-semibold text-background group-has-[:checked]:bg-background group-has-[:checked]:text-foreground">
             Create an account
           </Link>
         </Plan>

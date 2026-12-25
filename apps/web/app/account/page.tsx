@@ -77,7 +77,7 @@ export default async function AccountPage() {
                       ) : (
                         (KIND_LABEL[t.kind] ?? t.kind)
                       )}
-                      {t.note && <span className="block text-xs text-muted-foreground">{t.note}</span>}
+                      {t.note && t.note !== (KIND_LABEL[t.kind] ?? t.kind) && <span className="block text-xs text-muted-foreground">{t.note}</span>}
                     </td>
                     <td className={`tabular px-4 py-2 text-right font-mono text-xs ${t.amountCents < 0 ? "" : "text-success"}`}>
                       {t.amountCents < 0 ? "−" : "+"}

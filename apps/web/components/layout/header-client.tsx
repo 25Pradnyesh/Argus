@@ -118,7 +118,8 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
             <>
               <Link
                 href="/account"
-                className="inline-flex h-7 items-center gap-2 rounded-full border border-border bg-surface px-3 font-mono text-xs press hover:border-brass/50"
+                aria-current={isActive(pathname, "/account") ? "page" : undefined}
+                className="inline-flex h-7 items-center gap-2 rounded-full border border-border bg-surface aria-[current=page]:border-foreground px-3 font-mono text-xs press hover:border-brass/50"
                 title={`${user.email} — account & credits`}
               >
                 <span className="text-xs text-brass">Credits</span>

@@ -182,16 +182,16 @@ function SignupPageForm() {
 
                 {/* Requirement Checklist */}
                 <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-xs pt-1 text-muted-foreground">
-                  <span className={strength.hasMinLength ? "text-success flex items-center gap-1" : "text-muted-foreground/80 flex items-center gap-1"}>
+                  <span className={strength.hasMinLength ? "text-success flex items-center gap-1" : "text-muted-foreground flex items-center gap-1"}>
                     {strength.hasMinLength ? "+" : "○"} Min 8 characters
                   </span>
-                  <span className={strength.hasLetter ? "text-success flex items-center gap-1" : "text-muted-foreground/80 flex items-center gap-1"}>
+                  <span className={strength.hasLetter ? "text-success flex items-center gap-1" : "text-muted-foreground flex items-center gap-1"}>
                     {strength.hasLetter ? "+" : "○"} Includes letter
                   </span>
-                  <span className={strength.hasNumber ? "text-success flex items-center gap-1" : "text-muted-foreground/80 flex items-center gap-1"}>
+                  <span className={strength.hasNumber ? "text-success flex items-center gap-1" : "text-muted-foreground flex items-center gap-1"}>
                     {strength.hasNumber ? "+" : "○"} Includes number
                   </span>
-                  <span className={strength.hasSpecial ? "text-success flex items-center gap-1" : "text-muted-foreground/80 flex items-center gap-1"}>
+                  <span className={strength.hasSpecial ? "text-success flex items-center gap-1" : "text-muted-foreground flex items-center gap-1"}>
                     {strength.hasSpecial ? "+" : "○"} Special character
                   </span>
                 </div>

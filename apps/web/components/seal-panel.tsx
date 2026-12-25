@@ -84,7 +84,7 @@ export function SealPanel({ analysisId, payload }: { analysisId: string; payload
           >
             <input type="radio" name="signer" value={value} checked={mode === value} onChange={() => setMode(value)} className="sr-only" />
             <span className="block font-medium">{title}</span>
-            <span className="block font-mono text-[10px] text-muted-foreground">{sub}</span>
+            <span className="block font-mono text-xs text-muted-foreground">{sub}</span>
           </label>
         ))}
       </fieldset>
@@ -102,7 +102,7 @@ export function SealPanel({ analysisId, payload }: { analysisId: string; payload
           label
         )}
       </button>
-      {error && <p className="text-[11px] text-destructive">{error}</p>}
+      {error && <p className="text-xs text-destructive">{error}</p>}
     </div>
   );
 }

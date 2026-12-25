@@ -31,7 +31,6 @@ export default async function DecisionsPage({ searchParams }: Props) {
   return (
     <PageContainer className="space-y-6">
       <PageHeader
-        eyebrow="Public ledger"
         title="Sealed decisions"
         description="Every decision here has its data, prompt and reasoning hashes recorded on Monad. Open any one to verify it yourself."
         actions={
@@ -50,8 +49,8 @@ export default async function DecisionsPage({ searchParams }: Props) {
             <input
               name="asset"
               defaultValue={asset}
-              placeholder="Filter by asset (BTC)"
-              className="h-9 w-44 rounded-sm border border-border bg-surface px-3 font-mono text-xs uppercase placeholder:normal-case placeholder:text-muted-foreground focus:border-brass focus:outline-none"
+              placeholder="Asset, e.g. BTC"
+              className="h-9 w-36 rounded-sm sm:w-44 border border-border bg-surface px-3 font-mono text-xs uppercase placeholder:normal-case placeholder:text-muted-foreground focus:border-brass focus:outline-none"
               aria-label="Filter by asset"
             />
             <button className="h-9 rounded-sm border border-border px-3 text-xs hover:bg-surface-2">Filter</button>
@@ -74,7 +73,7 @@ export default async function DecisionsPage({ searchParams }: Props) {
         </div>
       ) : (
         <>
-          <p className="font-mono text-[11px] text-muted-foreground">
+          <p className="font-mono text-xs text-muted-foreground">
             {data.total.toLocaleString()} sealed decision{data.total === 1 ? "" : "s"}
             {asset ? ` for ${asset}` : ""}
           </p>

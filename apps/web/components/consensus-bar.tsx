@@ -12,7 +12,7 @@ export function ConsensusBar({ breakdown }: { breakdown: Record<string, number> 
             w > 0 ? <div key={d} className={voteBgClass(d)} style={{ width: `${(w / total) * 100}%` }} title={`${d}: ${w.toFixed(0)}`} /> : null,
           )}
       </div>
-      <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-muted-foreground">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted-foreground">
         {entries.map(([d, w]) => (
           <span key={d} className="inline-flex items-center gap-1.5">
             <span className={`size-2 rounded-[1px] ${voteBgClass(d)}`} />

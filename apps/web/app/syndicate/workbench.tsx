@@ -4,7 +4,7 @@ import { TableScene } from "@/components/scenes";
 import { useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Play } from "lucide-react";
+import { Play } from "lucide-react";
 import type { MarketDataSnapshot } from "@argus/shared-types";
 import { Alert, AlertDescription, AlertTitle } from "@workspace/ui/components/alert";
 import { Spinner } from "@workspace/ui/components/spinner";
@@ -93,7 +93,6 @@ export function Workbench({ costCents, balanceCents }: { costCents: number; bala
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Syndicate"
         title="Workbench"
         description="Pick an asset and convene the committee. Each analyst sees the same hashed market snapshot and votes independently."
         actions={
@@ -121,11 +120,10 @@ export function Workbench({ costCents, balanceCents }: { costCents: number; bala
         <section className="flex flex-col rounded-md border border-border bg-surface p-5 lg:col-span-5" aria-live="polite">
           <div className="flex items-center justify-between border-b border-border pb-3">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-widest text-brass">Consensus engine</p>
               <h2 className="font-serif text-lg font-bold">Committee decision</h2>
             </div>
             {state.status === "running" && (
-              <span className="font-mono text-[11px] text-muted-foreground">
+              <span className="font-mono text-xs text-muted-foreground">
                 {reported}/{AGENT_ROSTER.length} reported
               </span>
             )}
@@ -149,7 +147,7 @@ export function Workbench({ costCents, balanceCents }: { costCents: number; bala
             <div className="my-auto py-10 text-center">
               <p className="font-serif text-base font-semibold">Ready when you are</p>
               <p className="mx-auto mt-1 max-w-xs text-xs text-muted-foreground">
-                Run an analysis on {asset} to see each analyst&apos;s vote stream in, then seal the result on-chain.
+                Run an analysis on {asset}{" "}to see each analyst&apos;s vote stream in, then seal the result on-chain.
               </p>
             </div>
           )}
@@ -165,7 +163,7 @@ export function Workbench({ costCents, balanceCents }: { costCents: number; bala
       </div>
 
       {snapshot && (
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   Snapshot <HashText value={snapshot.hash} label="snapshot hash" />
                 </p>
               )}
@@ -198,8 +196,8 @@ export function Workbench({ costCents, balanceCents }: { costCents: number; bala
       {snapshot && (
         <section className="rounded-md border border-border bg-surface p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-mono text-[10px] uppercase tracking-widest text-brass">What the committee saw</h2>
-            <span className="text-[11px] text-muted-foreground">
+            <h2 className="text-xs text-brass">What the committee saw</h2>
+            <span className="text-xs text-muted-foreground">
               Sources: {snapshot.sources.join(", ")} · hash <HashText value={snapshot.hash} label="snapshot hash" />
             </span>
           </div>
@@ -210,11 +208,10 @@ export function Workbench({ costCents, balanceCents }: { costCents: number; bala
       <section>
         <div className="mb-4 flex items-end justify-between border-b border-border pb-3">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-brass">Committee</p>
             <h2 className="font-serif text-lg font-bold">Analyst dossiers</h2>
           </div>
-          <Link href="/methodology#agents" className="text-xs text-muted-foreground hover:text-foreground">
-            How each analyst works →
+          <Link href="/methodology#agents" className="py-1 text-xs text-muted-foreground hover:text-foreground">
+            How each analyst works
           </Link>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
@@ -236,15 +233,15 @@ function IdleAgent({ id }: { id: string }) {
   return (
     <article className="rounded-md border border-border/70 bg-surface p-4">
       <div className="flex items-center gap-2">
-        <span className="flex size-7 items-center justify-center rounded-sm border border-border bg-surface-2 font-mono text-[10px] font-bold text-brass">
+        <span className="flex size-7 items-center justify-center rounded-sm border border-border bg-surface-2 font-mono text-xs font-bold text-brass">
           {a.short}
         </span>
         <div>
           <h3 className="font-serif text-sm font-bold">{a.name}</h3>
-          <p className="text-[10px] text-muted-foreground">{a.framework}</p>
+          <p className="text-xs text-muted-foreground">{a.framework}</p>
         </div>
       </div>
-      <p className="mt-3 text-[11px] text-muted-foreground">{a.inputs}</p>
+      <p className="mt-3 text-xs text-muted-foreground">{a.inputs}</p>
     </article>
   );
 }
@@ -256,20 +253,20 @@ function ResultSummary({ result }: { result: AnalysisResponse }) {
     <div className="mt-4 flex flex-1 flex-col gap-4">
       <div className="flex items-end justify-between">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Recommendation</p>
+          <p className="text-xs text-muted-foreground">Recommendation</p>
           <p className={`mt-1 font-serif text-4xl font-extrabold tracking-tight ${voteTextClass(result.recommendation)}`}>
             {result.recommendation === "NONE" ? "No consensus" : result.recommendation}
           </p>
         </div>
         <div className="text-right">
-          <p className="font-mono text-[10px] text-muted-foreground">Weighted confidence</p>
+          <p className="font-mono text-xs text-muted-foreground">Weighted confidence</p>
           <p className="tabular font-mono text-3xl font-bold">{result.confidence.toFixed(1)}%</p>
         </div>
       </div>
 
       <ConsensusBar breakdown={result.breakdown} />
 
-      <p className="font-mono text-[11px] text-muted-foreground">
+      <p className="font-mono text-xs text-muted-foreground">
         {result.responsiveCount} voted
         {abstained > 0 && ` · ${abstained} abstained (missing data)`}
         {failed > 0 && <span className="text-destructive"> · {failed} failed</span>}
@@ -297,7 +294,7 @@ function ResultSummary({ result }: { result: AnalysisResponse }) {
         </Alert>
       )}
 
-      <p className="rounded-sm border border-border bg-surface-2 p-2 text-center text-[11px] text-muted-foreground">
+      <p className="rounded-sm border border-border bg-surface-2 p-2 text-center text-xs text-muted-foreground">
         Research tool only — not financial advice.
       </p>
 
@@ -306,7 +303,7 @@ function ResultSummary({ result }: { result: AnalysisResponse }) {
           <SealPanel analysisId={result.id} payload={result.sealPayload} />
         ) : null}
         <Link href={`/d/${result.id}`} className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">
-          Full decision record <ArrowRight className="size-3" />
+          Full decision record
         </Link>
       </div>
     </div>

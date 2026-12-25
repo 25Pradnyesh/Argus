@@ -93,9 +93,9 @@ export function TradingViewChart({ asset }: TradingViewChartProps) {
       <div className="flex items-center justify-between border-b border-border px-3 py-2">
         <div className="flex items-center gap-2">
           <span className="font-mono text-xs font-semibold tracking-wide">{asset.toUpperCase()}/USDT</span>
-          <span className="font-mono text-[10px] text-muted-foreground">Daily · Binance via TradingView</span>
+          <span className="font-mono text-xs text-muted-foreground">Daily · Binance via TradingView</span>
         </div>
-        <span className="hidden font-mono text-[10px] text-muted-foreground sm:inline">Chart for context — agents use the snapshot data</span>
+        <span className="hidden font-mono text-xs text-muted-foreground sm:inline">Chart for context — agents use the snapshot data</span>
       </div>
       <div ref={containerRef} className="relative flex min-h-[320px] flex-1 items-center justify-center">
         {!scriptLoaded && (

@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-3 py-1.5">
-      <dt className="text-[11px] text-muted-foreground">{label}</dt>
+      <dt className="text-xs text-muted-foreground">{label}</dt>
       <dd className="text-right">{children}</dd>
     </div>
   );
@@ -72,11 +72,11 @@ export default async function DecisionPage({ params }: Props) {
             <h1 className="font-serif text-3xl font-bold tracking-tight">{d.asset}</h1>
             <VoteBadge vote={d.recommendation} />
             {d.sealed ? (
-              <span className="inline-flex items-center gap-1 rounded-sm border border-success/30 bg-success/10 px-2 py-0.5 font-mono text-[10px] text-success">
+              <span className="inline-flex items-center gap-1 rounded-sm border border-success/30 bg-success/10 px-2 py-0.5 font-mono text-xs text-success">
                 <ShieldCheck className="size-3" /> SEALED
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 rounded-sm border border-border bg-muted px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
+              <span className="inline-flex items-center gap-1 rounded-sm border border-border bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground">
                 <Lock className="size-3" /> PRIVATE · NOT SEALED
               </span>
             )}
@@ -87,13 +87,13 @@ export default async function DecisionPage({ params }: Props) {
         </div>
         <div className="flex items-end gap-6">
           <div className="text-right">
-            <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Recommendation</p>
+            <p className="text-xs text-muted-foreground">Recommendation</p>
             <p className={`font-serif text-4xl font-extrabold ${voteTextClass(d.recommendation)}`}>
               {d.recommendation === "NONE" ? "None" : d.recommendation}
             </p>
           </div>
           <div className="text-right">
-            <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Confidence</p>
+            <p className="text-xs text-muted-foreground">Confidence</p>
             <p className="tabular font-mono text-4xl font-bold">{d.confidence.toFixed(1)}%</p>
           </div>
         </div>
@@ -105,7 +105,7 @@ export default async function DecisionPage({ params }: Props) {
             <div className="mb-6">
               <TableScene />
             </div>
-            <h2 className="mb-3 font-mono text-[10px] uppercase tracking-widest text-brass">Analyst votes & reasoning</h2>
+            <h2 className="mb-3 text-xs text-brass">Analyst votes & reasoning</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               {d.agentVotes.map((v) => (
                 <AgentCard
@@ -135,8 +135,8 @@ export default async function DecisionPage({ params }: Props) {
           {d.snapshot && (
             <section className="rounded-md border border-border bg-surface p-5">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-mono text-[10px] uppercase tracking-widest text-brass">Market snapshot</h2>
-                <span className="text-[11px] text-muted-foreground">
+                <h2 className="text-xs text-brass">Market snapshot</h2>
+                <span className="text-xs text-muted-foreground">
                   Captured {formatDateTime(d.snapshot.capturedAt)} · {d.snapshot.sources.join(", ")}
                 </span>
               </div>
@@ -145,7 +145,7 @@ export default async function DecisionPage({ params }: Props) {
                 <summary className="cursor-pointer text-xs text-muted-foreground hover:text-foreground">
                   Raw snapshot JSON (the exact bytes that were hashed)
                 </summary>
-                <pre className="mt-2 max-h-96 overflow-auto rounded-sm border border-border bg-background p-3 font-mono text-[11px] leading-relaxed">
+                <pre className="mt-2 max-h-96 overflow-auto rounded-sm border border-border bg-background p-3 font-mono text-xs leading-relaxed">
                   {d.snapshot.canonical
                     ? JSON.stringify(JSON.parse(d.snapshot.canonical), null, 2)
                     : JSON.stringify(d.snapshot.data, null, 2)}
@@ -157,15 +157,15 @@ export default async function DecisionPage({ params }: Props) {
 
         <aside className="space-y-4 lg:col-span-4">
           <section className="rounded-md border border-border bg-surface p-5">
-            <h2 className="mb-3 font-mono text-[10px] uppercase tracking-widest text-brass">Consensus</h2>
+            <h2 className="mb-3 text-xs text-brass">Consensus</h2>
             <ConsensusBar breakdown={d.breakdown as Record<string, number>} />
-            <p className="mt-3 font-mono text-[11px] text-muted-foreground">
+            <p className="mt-3 font-mono text-xs text-muted-foreground">
               {okVotes.length} voted{abstained ? ` · ${abstained} abstained` : ""}
               {failed ? ` · ${failed} failed` : ""}
               {d.disagreement && d.recommendation !== "NONE" ? " · split committee" : ""}
             </p>
             {quote && (
-              <p className="mt-2 text-[11px] text-muted-foreground" title="(log2(3) − Shannon entropy of the weighted votes) / log2(3) — 100% is unanimous (MATH.md §3)">
+              <p className="mt-2 text-xs text-muted-foreground" title="(log2(3) − Shannon entropy of the weighted votes) / log2(3) — 100% is unanimous (MATH.md §3)">
                 Information value{" "}
                 <span className="tabular font-mono text-foreground">{((quote.informationValue / quote.maxEntropy) * 100).toFixed(0)}%</span>
               </p>
@@ -174,7 +174,7 @@ export default async function DecisionPage({ params }: Props) {
 
           {d.sealed && (
             <section className="rounded-md border border-border bg-surface p-5">
-              <h2 className="mb-2 font-mono text-[10px] uppercase tracking-widest text-brass">Outcome</h2>
+              <h2 className="mb-2 text-xs text-brass">Outcome</h2>
               {d.outcome ? (
                 <dl className="divide-y divide-border">
                   <Field label="Result">
@@ -206,7 +206,7 @@ export default async function DecisionPage({ params }: Props) {
           )}
 
           <section className="rounded-md border border-border bg-surface p-5">
-            <h2 className="mb-2 font-mono text-[10px] uppercase tracking-widest text-brass">On-chain record</h2>
+            <h2 className="mb-2 text-xs text-brass">On-chain record</h2>
             {d.sealed && d.txHash ? (
               <dl className="divide-y divide-border">
                 <Field label="Network">
@@ -248,7 +248,7 @@ export default async function DecisionPage({ params }: Props) {
           </section>
 
           <section className="rounded-md border border-border bg-surface p-5">
-            <h2 className="mb-2 font-mono text-[10px] uppercase tracking-widest text-brass">Integrity</h2>
+            <h2 className="mb-2 text-xs text-brass">Integrity</h2>
             <dl className="divide-y divide-border">
               <Field label="Data snapshot">
                 <HashText value={d.dataSnapshotHash} label="snapshot hash" />
@@ -284,8 +284,8 @@ export default async function DecisionPage({ params }: Props) {
 
           <div className="flex items-center justify-between">
             <CopyLinkButton />
-            <Link href="/methodology#verify" className="text-xs text-muted-foreground hover:text-foreground">
-              How verification works →
+            <Link href="/methodology#verify" className="py-1 text-xs text-muted-foreground hover:text-foreground">
+              How verification works
             </Link>
           </div>
         </aside>

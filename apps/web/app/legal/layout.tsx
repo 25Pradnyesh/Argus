@@ -15,7 +15,7 @@ export default function LegalLayout({ children }: { children: React.ReactNode })
   return (
     <PageContainer className="grid gap-10 lg:grid-cols-[12rem_1fr]">
       <nav className="space-y-1 text-sm" aria-label="Legal">
-        <p className="mb-3 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Legal</p>
+        <p className="mb-3 text-xs text-muted-foreground">Legal</p>
         {DOCS.map(([href, label]) => (
           <Link key={href} href={href} className="block py-1 text-muted-foreground hover:text-foreground">
             {label}

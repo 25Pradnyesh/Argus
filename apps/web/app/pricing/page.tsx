@@ -16,7 +16,7 @@ function Plan({ name, defaultChecked, children }: { name: string; defaultChecked
       <label className="absolute inset-0 cursor-pointer rounded-2xl">
         <input type="radio" name="plan" aria-label={name} defaultChecked={defaultChecked} className="sr-only" />
       </label>
-      <p className="font-mono text-[11px] uppercase tracking-widest opacity-70">{name}</p>
+      <p className="text-xs opacity-70">{name}</p>
       {children}
     </div>
   );
@@ -27,7 +27,6 @@ export default function PricingPage() {
   return (
     <PageContainer className="space-y-10">
       <PageHeader
-        eyebrow="Pricing"
         title="Simple, usage-based credits"
         description="Argus is in public beta on Monad testnet. You pay only for committee runs — everything that makes decisions verifiable is free."
       />
@@ -84,15 +83,18 @@ export default function PricingPage() {
       <section className="max-w-3xl space-y-4 text-sm text-muted-foreground">
         <h2 className="font-serif text-xl font-bold text-foreground">Questions</h2>
         <p>
-          <strong className="text-foreground">Can I buy more credits?</strong> Self-serve purchases open after the testnet beta.
+          <strong className="text-foreground">Can I buy more credits?</strong>{" "}
+          Self-serve purchases open after the testnet beta.
           Until then, reach out via the project&apos;s GitHub if you need more.
         </p>
         <p>
-          <strong className="text-foreground">Do failed runs cost anything?</strong> No. If market data can&apos;t be fetched or no
+          <strong className="text-foreground">Do failed runs cost anything?</strong>{" "}
+          No. If market data can&apos;t be fetched or no
           analyst produces a valid vote, the charge is refunded automatically and shows up in your credit activity.
         </p>
         <p>
-          <strong className="text-foreground">Is this investment advice?</strong> No. Argus is a research tool. See the{" "}
+          <strong className="text-foreground">Is this investment advice?</strong>{" "}
+          No. Argus is a research tool. See the{" "}
           <Link href="/legal/disclaimer" className="text-brass hover:underline">
             risk disclaimer
           </Link>

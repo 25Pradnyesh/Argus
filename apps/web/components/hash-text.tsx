@@ -25,7 +25,7 @@ export function HashText({ value, label, href }: { value: string | null | undefi
             setTimeout(() => setCopied(false), 1500);
           });
         }}
-        className="text-muted-foreground transition-colors hover:text-foreground"
+        className="-m-1.5 p-1.5 text-muted-foreground transition-colors hover:text-foreground"
         aria-label={`Copy ${label ?? "hash"}`}
       >
         {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}

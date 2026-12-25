@@ -42,7 +42,7 @@ export function SiteFooter() {
         </div>
         {COLUMNS.map((col) => (
           <div key={col.title}>
-            <h3 className="mb-3 font-mono text-[11px] uppercase tracking-widest text-brass">{col.title}</h3>
+            <h3 className="mb-3 text-sm font-semibold">{col.title}</h3>
             <ul className="space-y-2">
               {col.links.map((l) => (
                 <li key={l.href}>
@@ -56,7 +56,7 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="border-t border-border">
-        <p className="mx-auto max-w-7xl px-4 py-4 text-[11px] leading-relaxed text-muted-foreground sm:px-6">
+        <p className="mx-auto max-w-7xl px-4 py-4 text-xs leading-relaxed text-muted-foreground sm:px-6">
           Argus is a research and decision-support tool. Nothing on this site is financial, investment, legal or tax
           advice. Crypto-assets are highly volatile; past agent accuracy does not predict future results. ©{" "}
           {new Date().getFullYear()} Argus.

@@ -12,7 +12,7 @@ export function Pagination({ page, totalPages, hrefFor }: { page: number; totalP
       ) : (
         <span className={`${cls} opacity-40`}>← Newer</span>
       )}
-      <span className="font-mono text-[11px] text-muted-foreground">
+      <span className="font-mono text-xs text-muted-foreground">
         Page {page} of {totalPages}
       </span>
       {page < totalPages ? (

@@ -126,7 +126,7 @@ export function VerifyPanel(props: Props) {
           {CHECKS.map(([id, label]) => {
             const s = results[id];
             return (
-              <li key={id} className="flex gap-2 text-[11px]">
+              <li key={id} className="flex gap-2 text-xs">
                 {s.status === "pass" ? (
                   <CheckCircle2 className="mt-px size-3.5 shrink-0 text-success" />
                 ) : s.status === "fail" ? (

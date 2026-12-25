@@ -12,7 +12,7 @@ const FRAME =
 // The frame stays light in both themes, so its links cannot use the theme ring.
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141414]";
 
-const PIN = "flex size-5 shrink-0 items-center justify-center rounded-full bg-[#141414] text-[11px] font-bold text-white";
+const PIN = "flex size-5 shrink-0 items-center justify-center rounded-full bg-[#141414] text-xs font-bold text-white";
 
 // Where each character stands in its render: centre and radius, in percent.
 type Agent = { x: number; y: number; rx: number; ry: number };
@@ -46,7 +46,7 @@ function WorkingScene({ src, agents, alt, sizes, priority, busy }: {
           </div>
         );
       })}
-      <label className="absolute bottom-2 right-2 flex min-h-6 cursor-pointer items-center gap-1.5 rounded-full bg-white/90 px-2.5 text-[11px] font-medium motion-reduce:hidden">
+      <label className="absolute bottom-2 right-2 flex min-h-6 cursor-pointer items-center gap-1.5 rounded-full bg-white/90 px-2.5 text-xs font-medium motion-reduce:hidden">
         <input type="checkbox" className="accent-[#141414]" /> Pause motion
       </label>
     </div>
@@ -85,7 +85,7 @@ export function OfficeScene() {
               <span className={`size-2 rounded-full ${h.dot}`} />
               <span className="leading-tight">
                 <span className="block text-xs font-semibold">{h.title}</span>
-                <span className="block text-[11px] text-[#63625C]">{h.sub}</span>
+                <span className="block text-xs text-[#63625C]">{h.sub}</span>
               </span>
             </Link>
           ))}
@@ -109,7 +109,7 @@ export function TableScene({ busy = false }: { busy?: boolean }) {
   return (
     <div className={FRAME}>
       <WorkingScene src={roundtable} agents={TABLE} busy={busy} alt="Five analysts around the committee table" sizes="(min-width: 768px) 768px, 100vw" />
-      <p role="status" className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium">
+      <p role="status" className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-medium">
         <span className={`size-2 rounded-full ${busy ? "bg-dot-blue motion-safe:animate-pulse" : "bg-dot-green"}`} />
         {busy ? "Deliberating independently…" : "Committee ready"}
       </p>

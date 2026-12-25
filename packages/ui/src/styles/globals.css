@@ -91,16 +91,16 @@
     --muted-foreground: #63625C;
     --accent: #F0EFEB;
     --accent-foreground: #141414;
-    --destructive: #C81E1E;
+    --destructive: #B41818;
     --border: #E7E5E0;
     --input: #E7E5E0;
     --ring: rgba(20, 20, 20, 0.55);
     --brass: #5F5E58;
     --brass-foreground: #F6F5F2;
-    --buy: #147A3B;
-    --sell: #C81E1E;
+    --buy: #106A33;
+    --sell: #B41818;
     --hold: #8F5A06;
-    --success: #147A3B;
+    --success: #106A33;
     --warning: #8F5A06;
     --info: #2563EB;
     --chart-1: var(--buy);
@@ -201,4 +201,13 @@ body {
 .agent-work { animation: agent-work var(--pace, 2.6s) ease-in-out infinite; }
 @keyframes agent-work { 50% { transform: translateY(-0.9%) scale(1.012, 0.994); } }
 @media (prefers-reduced-motion: reduce) {
+}
+
+/* iOS zooms the page when a focused field is under 16px. */
+@media (max-width: 639px) {
+  input:not([type="checkbox"], [type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }

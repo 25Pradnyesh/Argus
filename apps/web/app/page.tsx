@@ -75,7 +75,7 @@ export default async function LandingPage() {
           <OfficeScene />
           {featured && (
             <Link href={`/d/${featured.id}`} className="mt-2 block w-full rounded-xl border border-border bg-surface p-4 hover:border-foreground/30 sm:w-72">
-              <p className="flex justify-between gap-2 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+              <p className="flex justify-between gap-2 text-xs font-semibold text-muted-foreground">
                 Latest sealed decision <span>{timeAgo(featured.sealedAt ?? featured.createdAt)}</span>
               </p>
               <p className="mt-2 flex items-center gap-2">
@@ -84,7 +84,7 @@ export default async function LandingPage() {
                 <span className="tabular font-mono text-sm">{featured.confidence.toFixed(1)}%</span>
               </p>
               <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
-                View votes, reasoning & proof <ArrowRight className="size-3" />
+                View votes, reasoning & proof
               </p>
             </Link>
           )}
@@ -110,7 +110,7 @@ export default async function LandingPage() {
           ["Inputs hashed", "100%"] as const,
         ].map(([label, value]) => (
           <div key={label} className="rounded-xl border border-border bg-surface p-5">
-            <dt className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+            <dt className="text-xs font-semibold text-muted-foreground">
               {label}
             </dt>
             <dd className="mt-2 font-mono text-2xl font-bold sm:text-3xl">
@@ -122,7 +122,6 @@ export default async function LandingPage() {
 
       {/* How it works */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">How it works</p>
         <h2 className="mt-2 max-w-3xl font-serif text-3xl">From raw market data to a decision anyone can re-check</h2>
         <ol className="mt-10 grid gap-4 md:grid-cols-4">
           {STEPS.map((step, i) => (
@@ -139,11 +138,10 @@ export default async function LandingPage() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">The committee</p>
             <h2 className="mt-2 font-serif text-3xl">Five frameworks that rarely agree</h2>
           </div>
           <Link href="/leaderboard" className="inline-flex min-h-6 items-center gap-1 text-sm hover:underline">
-            See their track records <ArrowRight className="size-4" />
+            See their track records
           </Link>
         </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -155,7 +153,7 @@ export default async function LandingPage() {
               intensity={0.08}
               style={{ "--spotlight-card-surface": "var(--surface)", "--spotlight-card-border": "var(--border)", "--spotlight-card-shadow": "none" } as React.CSSProperties}
             >
-              <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-surface-2 px-2.5 py-1 font-mono text-[11px] font-bold">
+              <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-surface-2 px-2.5 py-1 font-mono text-xs font-bold">
                 <span className={`size-2 rounded-full ${a.dot}`} /> {a.short}
               </span>
               <h3 className="mt-4 text-base font-semibold">{a.name}</h3>
@@ -170,7 +168,6 @@ export default async function LandingPage() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="grid items-center gap-8 rounded-2xl border border-border bg-surface p-6 md:p-10 lg:grid-cols-2">
           <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Don&apos;t trust — verify</p>
           <h2 className="mt-2 font-serif text-3xl">Every claim on this site can be checked without us</h2>
           <p className="mt-4 max-w-3xl text-muted-foreground">
             Each decision page has a “Verify independently” button that recomputes every hash in your browser and reads the
@@ -208,7 +205,7 @@ export default async function LandingPage() {
             Source code
           </a>
           <Link href="/methodology#verify" className="mt-6 inline-flex min-h-6 items-center gap-1 text-sm font-medium hover:underline">
-            Read the methodology <ArrowRight className="size-4" />
+            Read the methodology
           </Link>
           </div>
           <VaultScene />
@@ -221,7 +218,7 @@ export default async function LandingPage() {
           <div className="mb-4 flex items-end justify-between">
             <h2 className="font-serif text-3xl">Recently sealed</h2>
             <Link href="/decisions" className="inline-flex min-h-6 items-center gap-1 text-sm hover:underline">
-              View all <ArrowRight className="size-4" />
+              View all
             </Link>
           </div>
           <ul className="grid gap-4 md:grid-cols-3">
@@ -240,7 +237,7 @@ export default async function LandingPage() {
             <p className="mt-1 text-sm opacity-70">Starter credits included. Results in under a minute.</p>
           </div>
           <Link href="/signup" className="inline-flex h-12 items-center gap-2 rounded-full bg-background px-6 text-sm font-semibold text-foreground hover:bg-background/90">
-            Create a free account <ArrowRight className="size-4" />
+            Create a free account
           </Link>
         </div>
       </section>

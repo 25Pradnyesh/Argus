@@ -72,16 +72,16 @@ function SignupPageForm() {
       <div className="flex flex-1 flex-col items-center justify-center px-4 py-16 sm:px-6">
         <div className="w-full max-w-md rounded-sm border border-border bg-surface p-6 sm:p-8">
           <div className="text-left">
-            <h1 className="text-3xl font-serif font-normal tracking-tight text-foreground">Create Account</h1>
-            <p className="mt-2 text-xs text-muted-foreground font-mono">
-              Syndicate Credential Registration
+            <h1 className="text-3xl font-serif font-bold tracking-tight text-foreground">Create account</h1>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Starter credits included. No card required.
             </p>
           </div>
 
           {error && (
             <div
               role="alert"
-              className="mt-6 flex items-start gap-2.5 rounded-sm border border-destructive/30 bg-destructive/10 px-4 py-3 text-xs text-destructive font-mono"
+              className="mt-6 flex items-start gap-2.5 rounded-sm border border-destructive/30 bg-destructive/10 px-4 py-3 text-xs text-destructive"
             >
               <svg className="h-4 w-4 shrink-0 text-destructive mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
@@ -94,9 +94,9 @@ function SignupPageForm() {
             <div>
               <label
                 htmlFor="signup-email"
-                className="block text-xs font-mono uppercase tracking-wider text-muted-foreground mb-1.5"
+                className="block text-xs text-muted-foreground mb-1.5"
               >
-                Email Address
+                Email address
               </label>
               <input
                 id="signup-email"
@@ -106,15 +106,15 @@ function SignupPageForm() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="name@institution.com"
-                className="w-full rounded-sm border border-border bg-background px-3.5 py-2.5 text-xs text-foreground placeholder:text-muted-foreground/80 focus:border-brass focus:outline-none transition-all font-mono"
+                placeholder="name@example.com"
+                className="w-full rounded-sm border border-border bg-background px-3.5 py-2.5 text-xs text-foreground placeholder:text-muted-foreground/80 focus:border-brass focus:outline-none transition-all"
               />
             </div>
 
             <div>
               <label
                 htmlFor="signup-password"
-                className="block text-xs font-mono uppercase tracking-wider text-muted-foreground mb-1.5"
+                className="block text-xs text-muted-foreground mb-1.5"
               >
                 Password
               </label>
@@ -127,14 +127,14 @@ function SignupPageForm() {
                   autoComplete="new-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="At least 8 chars, 1 letter & 1 digit"
-                  className="w-full rounded-sm border border-border bg-background pl-3.5 pr-12 py-2.5 text-xs text-foreground placeholder:text-muted-foreground/80 focus:border-brass focus:outline-none transition-all font-mono"
+                  placeholder="8+ letters and numbers"
+                  className="w-full rounded-sm border border-border bg-background pl-3.5 pr-12 py-2.5 text-xs text-foreground placeholder:text-muted-foreground/80 focus:border-brass focus:outline-none transition-all"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors text-xs font-mono p-1"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors text-xs p-1"
                 >
                   {showPassword ? "Hide" : "Show"}
                 </button>
@@ -142,9 +142,9 @@ function SignupPageForm() {
 
               {/* Password Strength Meter */}
               {password.length > 0 && (
-                <div className="mt-3 space-y-2 rounded-sm border border-border bg-background p-3 font-mono">
+                <div className="mt-3 space-y-2 rounded-sm border border-border bg-background p-3">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-muted-foreground uppercase tracking-wider">Strength</span>
+                    <span className="text-muted-foreground">Strength</span>
                     <span
                       className={
                         strength.score === 0
@@ -182,7 +182,7 @@ function SignupPageForm() {
                   </div>
 
                   {/* Requirement Checklist */}
-                  <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] pt-1 text-muted-foreground font-mono">
+                  <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-xs pt-1 text-muted-foreground">
                     <span className={strength.hasMinLength ? "text-success flex items-center gap-1" : "text-muted-foreground/80 flex items-center gap-1"}>
                       {strength.hasMinLength ? "+" : "○"} Min 8 characters
                     </span>
@@ -203,7 +203,7 @@ function SignupPageForm() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 rounded-sm bg-foreground py-2.5 text-xs font-bold text-background transition-colors hover:bg-foreground/90 disabled:cursor-not-allowed disabled:opacity-50 mt-4"
+              className="w-full flex items-center justify-center gap-2 rounded-sm bg-foreground py-2.5 text-sm font-bold text-background transition-colors hover:bg-foreground/90 disabled:cursor-not-allowed disabled:opacity-50 mt-4"
             >
               {loading && (
                 <svg className="h-4 w-4 animate-spin text-background" viewBox="0 0 24 24" fill="none">
@@ -211,9 +211,9 @@ function SignupPageForm() {
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                 </svg>
               )}
-              {loading ? "Registering Credential…" : "Register Credential"}
+              {loading ? "Creating account…" : "Create account"}
             </button>
-            <p className="text-[11px] leading-relaxed text-muted-foreground">
+            <p className="text-xs leading-relaxed text-muted-foreground">
               By creating an account you agree to the{" "}
               <Link href="/legal/terms" className="underline hover:text-foreground">Terms of service</Link> and{" "}
               <Link href="/legal/privacy" className="underline hover:text-foreground">Privacy policy</Link>, and acknowledge the{" "}
@@ -222,8 +222,8 @@ function SignupPageForm() {
             </p>
           </form>
 
-          <p className="mt-6 text-center text-xs text-muted-foreground font-mono">
-            Already registered?{" "}
+          <p className="mt-6 text-center text-xs text-muted-foreground">
+            Already have an account?{" "}
             <Link
               href="/login"
               className="font-semibold text-foreground hover:underline"

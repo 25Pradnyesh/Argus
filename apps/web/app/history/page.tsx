@@ -48,7 +48,6 @@ export default async function HistoryPage({ searchParams }: Props) {
   return (
     <PageContainer className="space-y-6">
       <PageHeader
-        eyebrow="Account"
         title="My analyses"
         description={`${sealedCount} sealed on-chain. Unsealed runs are private to you; sealing one publishes it to the public ledger.`}
         actions={

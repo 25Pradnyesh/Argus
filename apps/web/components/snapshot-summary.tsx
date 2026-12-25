@@ -5,7 +5,7 @@ type Data = Record<string, any>;
 function Metric({ label, value, tone }: { label: string; value: string; tone?: "up" | "down" }) {
   return (
     <div className="rounded-sm border border-border bg-background/40 px-3 py-2">
-      <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{label}</p>
+      <p className="text-xs text-muted-foreground">{label}</p>
       <p className={`tabular mt-0.5 font-mono text-sm font-semibold ${tone === "up" ? "text-buy" : tone === "down" ? "text-sell" : ""}`}>
         {value}
       </p>
@@ -37,7 +37,7 @@ export function SnapshotSummary({ data, unavailable }: { data: Data; unavailable
         )}
       </div>
       {unavailable && Object.keys(unavailable).length > 0 && (
-        <ul className="space-y-0.5 text-[11px] text-muted-foreground">
+        <ul className="space-y-0.5 text-xs text-muted-foreground">
           {Object.entries(unavailable).map(([k, why]) => (
             <li key={k}>
               <span className="font-mono text-warning">{k}</span> unavailable — {why}

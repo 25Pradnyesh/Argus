@@ -77,11 +77,11 @@ export function AssetSelector({ value, onChange, disabled }: AssetSelectorProps)
         className="flex h-9 w-full items-center justify-between rounded-sm border border-border bg-surface px-3 py-1.5 text-xs text-foreground transition-colors hover:border-brass/50 focus:border-brass/60 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
       >
         <div className="flex items-center gap-2 truncate">
-          <span className="flex h-5 w-5 items-center justify-center rounded-sm bg-surface-2 text-[10px] font-mono font-bold text-brass">
+          <span className="flex h-5 w-5 items-center justify-center rounded-sm bg-surface-2 text-xs font-mono font-bold text-brass">
             {selectedCoin.symbol.slice(0, 3)}
           </span>
           <span className="font-mono font-bold text-foreground">{selectedCoin.symbol}</span>
-          <span className="truncate text-muted-foreground font-sans text-[11px]">({selectedCoin.name})</span>
+          <span className="truncate text-muted-foreground font-sans text-xs">({selectedCoin.name})</span>
         </div>
 
         {/* Chevron icon */}
@@ -154,11 +154,11 @@ export function AssetSelector({ value, onChange, disabled }: AssetSelectorProps)
                   >
                     <div className="flex items-center gap-2 truncate">
                       <span className="font-mono font-bold text-foreground">{coin.symbol}</span>
-                      <span className="truncate text-muted-foreground text-[11px] font-sans">{coin.name}</span>
+                      <span className="truncate text-muted-foreground text-xs font-sans">{coin.name}</span>
                     </div>
 
                     {isSelected && (
-                      <span className="text-[10px] font-mono text-brass font-semibold uppercase">
+                      <span className="text-xs font-mono text-brass font-semibold uppercase">
                         Selected
                       </span>
                     )}

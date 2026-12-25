@@ -41,7 +41,7 @@ export function DecisionRow({ d, showSeal = false }: { d: DecisionRowData; showS
             </span>
           )}
         </span>
-        <span className="flex items-center gap-2 text-right text-[11px] text-muted-foreground" title={formatDateTime(when)}>
+        <span className="flex items-center gap-2 text-right text-xs text-muted-foreground" title={formatDateTime(when)}>
           {showSeal && d.sealed && <ShieldCheck className="size-3.5 text-success" aria-label="Sealed on-chain" />}
           {timeAgo(when)}
         </span>

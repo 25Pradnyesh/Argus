@@ -32,11 +32,10 @@ export default async function LeaderboardPage() {
   return (
     <PageContainer className="space-y-8">
       <PageHeader
-        eyebrow="Track record"
         title="Agent leaderboard"
         description={`Every sealed decision is scored ${OUTCOME_HORIZON_DAYS} days later against the realized price move. Rankings use the reputation index (1 − time-decayed Brier score), which punishes confident mistakes.`}
       />
-      <div className="mx-auto w-full max-w-2xl">
+      <div className="mx-auto w-full max-w-md">
         <TableScene />
       </div>
 
@@ -48,7 +47,7 @@ export default async function LeaderboardPage() {
           ["Committee reputation", lb.committee ? lb.committee.reputation.toFixed(3) : "—"],
         ].map(([label, value]) => (
           <div key={label} className="rounded-md border border-border bg-surface p-4">
-            <dt className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{label}</dt>
+            <dt className="text-xs text-muted-foreground">{label}</dt>
             <dd className="tabular mt-1 font-serif text-2xl font-bold">{value}</dd>
           </div>
         ))}
@@ -66,7 +65,7 @@ export default async function LeaderboardPage() {
 
       <div className="overflow-x-auto rounded-md border border-border">
         <table className="w-full min-w-[720px] text-left text-sm">
-          <thead className="bg-surface-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+          <thead className="bg-surface-2 text-xs text-muted-foreground">
             <tr>
               <th className="px-4 py-3">#</th>
               <th className="px-4 py-3">Analyst</th>
@@ -87,7 +86,7 @@ export default async function LeaderboardPage() {
                   <td className="px-4 py-3 font-mono text-xs text-muted-foreground">{r ? i + 1 : "—"}</td>
                   <td className="px-4 py-3">
                     <p className="font-medium">{a?.name ?? row.agentId}</p>
-                    <p className="text-[11px] text-muted-foreground">
+                    <p className="text-xs text-muted-foreground">
                       {a?.framework}
                       {row.abstentions > 0 && ` · abstained ${row.abstentions}×`}
                     </p>

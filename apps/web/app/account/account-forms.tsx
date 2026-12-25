@@ -47,7 +47,7 @@ export function AccountForms() {
           <label className="block space-y-1">
             <span className="text-xs text-muted-foreground">New password</span>
             <input type="password" autoComplete="new-password" required minLength={8} value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value })} className={input} />
-            <span className="block text-[11px] text-muted-foreground">At least 8 characters with a letter and a number. Other devices will be signed out.</span>
+            <span className="block text-xs text-muted-foreground">At least 8 characters with a letter and a number. Other devices will be signed out.</span>
           </label>
           {pwState.error && (
             <Alert variant="destructive">

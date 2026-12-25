@@ -13,26 +13,37 @@ export function AccountForms() {
   const [pw, setPw] = useState({ current: "", next: "" });
   const [pwState, setPwState] = useState<{ busy: boolean; error?: string; ok?: boolean }>({ busy: false });
   const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState<string | null>(null);
 
   async function changePassword(e: React.FormEvent) {
     e.preventDefault();
     setPwState({ busy: true });
-    const res = await fetch("/api/account/password", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ currentPassword: pw.current, newPassword: pw.next }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) return setPwState({ busy: false, error: data.error ?? "Could not change password" });
-    setPw({ current: "", next: "" });
-    setPwState({ busy: false, ok: true });
+    try {
+      const res = await fetch("/api/account/password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ currentPassword: pw.current, newPassword: pw.next }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) return setPwState({ busy: false, error: data.error ?? "Could not change password" });
+      setPw({ current: "", next: "" });
+      setPwState({ busy: false, ok: true });
+    } catch {
+      setPwState({ busy: false, error: "Could not change password" });
+    }
   }
 
   async function signOutEverywhere() {
     setSigningOut(true);
-    await fetch("/api/account/sessions", { method: "DELETE" }).catch(() => {});
-    router.push("/login");
-    router.refresh();
+    setSignOutError(null);
+    const res = await fetch("/api/account/sessions", { method: "DELETE" }).catch(() => null);
+    if (res?.ok) {
+      router.push("/login");
+      router.refresh();
+    } else {
+      setSignOutError("Could not sign out everywhere. Please try again.");
+      setSigningOut(false);
+    }
   }
 
   return (
@@ -76,6 +87,11 @@ export function AccountForms() {
         >
           {signingOut && <Spinner />} Sign out everywhere
         </button>
+        {signOutError && (
+          <Alert variant="destructive" className="mt-3">
+            <AlertDescription>{signOutError}</AlertDescription>
+          </Alert>
+        )}
       </section>
     </div>
   );

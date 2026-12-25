@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AGENT_ROSTER } from "@/lib/agents";
+import { AgentAvatar } from "@/components/agent-avatar";
 import { PageContainer } from "@/components/page-header";
 
 export const metadata: Metadata = {
@@ -20,7 +21,7 @@ function Section({ id, eyebrow, title, children }: { id: string; eyebrow?: strin
 
 function Code({ children }: { children: string }) {
   return (
-    <pre className="overflow-x-auto rounded-sm border border-border bg-surface p-4 font-mono text-[12px] leading-relaxed">
+    <pre className="whitespace-pre-wrap rounded-sm border border-border bg-surface p-4 font-mono text-xs wrap-anywhere leading-relaxed">
       <code>{children}</code>
     </pre>
   );
@@ -92,7 +93,11 @@ export default function MethodologyPage() {
               <tbody className="divide-y divide-border">
                 {AGENT_ROSTER.map((a) => (
                   <tr key={a.id}>
-                    <td className="px-3 py-2 font-medium">{a.name}</td>
+                    <td className="whitespace-nowrap px-3 py-2 font-medium">
+                      <span className="flex items-center gap-2.5">
+                        <AgentAvatar id={a.id} className="size-8" /> {a.name}
+                      </span>
+                    </td>
                     <td className="px-3 py-2 text-muted-foreground">{a.framework}</td>
                     <td className="px-3 py-2 text-muted-foreground">{a.inputs}</td>
                   </tr>

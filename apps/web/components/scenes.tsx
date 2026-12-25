@@ -57,7 +57,7 @@ function WorkingScene({ src, agents, alt, sizes, priority, busy, zoom }: {
         const mask = `radial-gradient(ellipse ${a.rx}% ${a.ry}% at ${a.x}% ${a.y}%, #000 78%, transparent), linear-gradient(#000 ${a.base - 6}%, transparent ${a.base - 2}%)`;
         const [cycle, drift, lean, strength, phase] = MOTION[i % MOTION.length] ?? MOTION[0];
         const duration = cycle * (busy ? 0.74 : 1);
-        const amplitude = busy ? 1.1 : 1;
+        const amplitude = busy ? 0.68 : 0.62; // about a 3px rise in the home scene
         return (
           <div
             key={i}

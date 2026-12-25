@@ -68,7 +68,7 @@
     --color-buy-fill: var(--buy-fill);
     --color-sell-fill: var(--sell-fill);
     --color-hold-fill: var(--hold-fill);
-    --color-hold-fill-foreground: #141414;
+    --color-hold-fill-foreground: oklch(0.191 0.003 89);
     --color-success: var(--success);
     --color-warning: var(--warning);
     --color-info: var(--info);
@@ -83,28 +83,29 @@
  * never from hex literals in components.
  */
 :root {
-    --background: #F6F5F2;
-    --foreground: #141414;
-    --surface: #FFFFFF;
-    --surface-2: #F0EFEB;
-    --card: #FFFFFF;
-    --card-foreground: #141414;
-    --popover: #FFFFFF;
-    --popover-foreground: #141414;
-    --primary: #141414;
-    --primary-foreground: #F6F5F2;
-    --secondary: #F0EFEB;
-    --secondary-foreground: #141414;
-    --muted: #F0EFEB;
-    --muted-foreground: #63625C;
-    --accent: #F0EFEB;
-    --accent-foreground: #141414;
+    --background: oklch(0.97 0.004 89);
+    --foreground: oklch(0.191 0.003 89);
+    --surface: oklch(0.998 0.001 89);
+    --surface-2: oklch(0.952 0.005 89);
+    --card: var(--surface);
+    --card-foreground: var(--foreground);
+    --popover: var(--surface);
+    --popover-foreground: var(--foreground);
+    --primary: var(--foreground);
+    --primary-foreground: var(--background);
+    --secondary: var(--surface-2);
+    --secondary-foreground: var(--foreground);
+    --muted: var(--surface-2);
+    --muted-foreground: oklch(0.495 0.009 89);
+    --accent: var(--surface-2);
+    --accent-foreground: var(--foreground);
     --destructive: #B41818;
-    --border: #E7E5E0;
-    --input: #E7E5E0;
-    --ring: rgba(20, 20, 20, 0.55);
-    --brass: #5F5E58;
-    --brass-foreground: #F6F5F2;
+    --border: oklch(0.922 0.007 89);
+    --input: var(--border);
+    --ring: color-mix(in oklab, var(--foreground) 55%, transparent);
+    --shadow-color: oklch(0.23 0.012 89);
+    --brass: oklch(0.481 0.01 89);
+    --brass-foreground: var(--background);
     --buy: #007A35;
     --sell: #C8101C;
     --hold: #8F5A06;
@@ -118,7 +119,7 @@
     --chart-2: var(--sell);
     --chart-3: var(--hold);
     --chart-4: var(--brass);
-    --chart-5: #8A887F;
+    --chart-5: oklch(0.626 0.013 89);
     --radius: 1rem;
     --sidebar: var(--background);
     --sidebar-foreground: var(--foreground);
@@ -131,28 +132,16 @@
 }
 
 .dark {
-    --background: #111110;
-    --foreground: #F4F3EF;
-    --surface: #1B1B19;
-    --surface-2: #252522;
-    --card: #1B1B19;
-    --card-foreground: #F4F3EF;
-    --popover: #1B1B19;
-    --popover-foreground: #F4F3EF;
-    --primary: #F4F3EF;
-    --primary-foreground: #111110;
-    --secondary: #252522;
-    --secondary-foreground: #F4F3EF;
-    --muted: #252522;
-    --muted-foreground: #A8A69E;
-    --accent: #252522;
-    --accent-foreground: #F4F3EF;
+    --background: oklch(0.177 0.002 89);
+    --foreground: oklch(0.964 0.005 89);
+    --surface: oklch(0.221 0.004 89);
+    --surface-2: oklch(0.263 0.005 89);
+    --popover: oklch(0.301 0.007 89);
+    --muted-foreground: oklch(0.724 0.012 89);
     --destructive: #F87171;
-    --border: #2F2F2B;
-    --input: #2F2F2B;
-    --ring: rgba(244, 243, 239, 0.55);
-    --brass: #B9B7AE;
-    --brass-foreground: #111110;
+    --border: oklch(0.395 0.01 89);
+    --shadow-color: oklch(0.13 0.008 89);
+    --brass: oklch(0.778 0.013 89);
     --buy: #4ADE80;
     --sell: #F87171;
     --hold: #FFC400;
@@ -162,7 +151,7 @@
     --success: #4ADE80;
     --warning: #FBBF24;
     --info: #60A5FA;
-    --chart-5: #A8A69E;
+    --chart-5: var(--muted-foreground);
 }
 
 @layer base {
@@ -171,6 +160,7 @@
   }
   html {
     color-scheme: light;
+    hanging-punctuation: first last;
     scroll-padding-top: 5rem; /* sticky header */
   }
   html.dark {
@@ -179,6 +169,22 @@
   body {
     @apply bg-background text-foreground antialiased;
   }
+  button:not(.press) {
+    white-space: nowrap;
+  }
+  :is(input, select, textarea):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  mark {
+    background: color-mix(in oklab, var(--hold-fill) 22%, transparent);
+    color: inherit;
+    padding-inline: 0.2em;
+    margin-inline: -0.2em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    border-radius: 0.2em;
+  }
   ::selection {
     background: color-mix(in oklab, var(--brass) 25%, transparent);
   }
@@ -186,6 +192,7 @@
 
 /* Buttons and button-like links: colour on hover, a small give on press. */
 @utility press {
+  white-space: nowrap;
   transition: scale 150ms var(--ease-out), color 150ms ease, background-color 150ms ease, border-color 150ms ease,
     opacity 150ms ease;
   &:active:not(:disabled) {
@@ -194,8 +201,14 @@
 }
 
 @layer utilities {
+  .font-mono {
+    font-variant-numeric: slashed-zero;
+  }
   .tabular {
     font-variant-numeric: tabular-nums;
+  }
+  .font-mono:is(.tabular, .tabular-nums) {
+    font-variant-numeric: slashed-zero tabular-nums;
   }
 }
 
@@ -213,12 +226,26 @@ body {
 }
 
 .border.bg-surface {
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.03), 0 14px 34px -26px rgb(0 0 0 / 0.3);
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--shadow-color) 3%, transparent),
+    0 14px 34px -26px color-mix(in oklab, var(--shadow-color) 30%, transparent);
+}
+
+.header-fade::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0 0 -1.25rem;
+  z-index: -1;
+  background: linear-gradient(to bottom, var(--background) 65%,
+    color-mix(in oklab, var(--background) 90%, transparent) 72%,
+    color-mix(in oklab, var(--background) 65%, transparent) 79%,
+    color-mix(in oklab, var(--background) 35%, transparent) 86%,
+    color-mix(in oklab, var(--background) 10%, transparent) 93%, transparent);
 }
 
 /* Headline entrance. CSS, so the text still appears before (or without) JavaScript. */
-.rise-in { animation: rise-in 0.5s var(--ease-out) both; }
-@keyframes rise-in { from { opacity: 0; filter: blur(6px); transform: translateY(14px); } }
+.rise-in { animation: rise-in 200ms var(--ease-out) both; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .rise-in { animation: none; } }
 
 /* Characters in the 3D scenes: a small working motion. */

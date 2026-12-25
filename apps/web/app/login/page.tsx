@@ -1,5 +1,7 @@
 "use client";
 
+import { AnimatedMark } from "@/components/animated-mark";
+
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -69,6 +71,7 @@ function LoginPageForm() {
       <div className="flex flex-1 flex-col items-center justify-center px-4 py-16 sm:px-6">
         <div className="w-full max-w-md rounded-sm border border-border bg-surface p-6 sm:p-8">
           <div className="text-left">
+            <AnimatedMark className="-ml-1 mb-4 size-16" />
             <h1 className="text-3xl font-serif font-bold tracking-tight text-foreground">Welcome back.</h1>
             <p className="mt-2 text-xs text-muted-foreground">
               Log in to run analyses and see your history.

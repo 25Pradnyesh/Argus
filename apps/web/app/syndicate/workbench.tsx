@@ -8,6 +8,7 @@ import { Play } from "lucide-react";
 import type { MarketDataSnapshot } from "@argus/shared-types";
 import { Alert, AlertDescription, AlertTitle } from "@workspace/ui/components/alert";
 import { Spinner } from "@workspace/ui/components/spinner";
+import { AnimatedMark } from "@/components/animated-mark";
 import { AssetSelector } from "@/components/asset-selector";
 import { TradingViewChart } from "@/components/trading-view-chart";
 import { PageHeader } from "@/components/page-header";
@@ -154,7 +155,7 @@ export function Workbench({ costCents, balanceCents }: { costCents: number; bala
 
           {state.status === "running" && (
             <div className="my-auto space-y-3 py-8 text-center">
-              <Spinner className="mx-auto size-6" />
+              <AnimatedMark loop className="mx-auto size-16" />
               <p className="font-serif text-sm font-semibold">
                 {snapshot ? "Analysts are deliberating…" : "Capturing market snapshot…"}
               </p>

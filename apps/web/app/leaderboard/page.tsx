@@ -45,9 +45,9 @@ export default async function LeaderboardPage() {
           ["Committee hit rate", lb.committee ? pct(lb.committee.hitRate) : "—"],
           ["Committee reputation", lb.committee ? lb.committee.reputation.toFixed(3) : "—"],
         ].map(([label, value]) => (
-          <div key={label} className="flex flex-col justify-end rounded-md border border-border bg-surface p-5">
-            <dt className="text-xs text-muted-foreground">{label}</dt>
-            <dd className="tabular mt-1 font-serif text-2xl font-bold">{value}</dd>
+          <div key={label} className="flex flex-col justify-center rounded-md border border-border bg-surface px-5 py-4">
+            <dt className="text-sm text-muted-foreground">{label}</dt>
+            <dd className="tabular mt-1 font-serif text-3xl font-bold sm:text-4xl">{value}</dd>
           </div>
         ))}
       </dl>

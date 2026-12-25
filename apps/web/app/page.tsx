@@ -116,7 +116,7 @@ export default async function LandingPage() {
       </div>
 
       {/* How it works */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
         <h2 className="max-w-3xl font-serif text-3xl">From raw market data to a decision anyone can re-check</h2>
         <ol className="mt-6 grid md:grid-cols-4">
           {STEPS.map((step, i) => (
@@ -137,7 +137,7 @@ export default async function LandingPage() {
       </section>
 
       {/* Committee */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <h2 className="font-serif text-3xl">Five frameworks that rarely agree</h2>
           <Link href="/leaderboard" className="inline-flex min-h-6 items-center text-sm font-medium underline underline-offset-4">
@@ -166,7 +166,7 @@ export default async function LandingPage() {
       </section>
 
       {/* Trust */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
         <div className="grid items-center gap-8 rounded-2xl border border-border bg-surface p-5 md:p-7 lg:grid-cols-2">
           <div>
           <h2 className="font-serif text-3xl">Every claim on this site can be checked without us</h2>
@@ -215,7 +215,7 @@ export default async function LandingPage() {
 
       {/* Recent */}
       {recent.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+        <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
           <div className="mb-4 flex items-end justify-between">
             <h2 className="font-serif text-3xl">Recently sealed</h2>
             <Link href="/decisions" className="inline-flex min-h-6 items-center text-sm font-medium underline underline-offset-4">
@@ -231,7 +231,7 @@ export default async function LandingPage() {
       )}
 
       {/* CTA */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
         <div className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-foreground p-6 text-background sm:px-8 md:flex-row md:items-center">
           <div>
             <h2 className="font-serif text-2xl">Convene your first committee</h2>

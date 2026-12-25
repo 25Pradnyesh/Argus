@@ -25,7 +25,7 @@ const COLUMNS = [
 
 export default async function DecisionsPage({ searchParams }: Props) {
   const sp = await searchParams;
-  const requestedPage = Number(sp.page);
+  const requestedPage = /^\d+$/.test(sp.page ?? "") ? Number(sp.page) : 1;
   const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
   const asset = sp.asset?.toUpperCase().replace(/[^A-Z0-9]/g, "") || undefined;
   const view = sp.view === "table" ? "table" : "wall";

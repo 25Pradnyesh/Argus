@@ -35,7 +35,7 @@ export function TradingViewChart({ asset }: TradingViewChartProps) {
     let widget: Widget | undefined;
     let script: HTMLScriptElement | undefined;
 
-    function createWidget() {
+    const createWidget = () => {
       const Widget = tradingView.TradingView?.widget;
       if (typeof Widget !== "function") {
         setStatus("unavailable");
@@ -59,10 +59,10 @@ export function TradingViewChart({ asset }: TradingViewChartProps) {
         });
         setStatus("ready");
       } catch {
-        container?.replaceChildren();
+        container.replaceChildren();
         setStatus("unavailable");
       }
-    }
+    };
 
     if (tradingView.TradingView) {
       createWidget();

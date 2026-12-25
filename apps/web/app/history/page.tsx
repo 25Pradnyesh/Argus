@@ -18,7 +18,7 @@ export default async function HistoryPage({ searchParams }: Props) {
   if (!user) redirect("/login?next=/history");
 
   const sp = await searchParams;
-  const requestedPage = Number(sp.page);
+  const requestedPage = /^\d+$/.test(sp.page ?? "") ? Number(sp.page) : 1;
   const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
   const filter = sp.filter === "sealed" || sp.filter === "unsealed" ? sp.filter : "all";
   const where = { userId: user.id, ...(filter === "all" ? {} : { sealed: filter === "sealed" }) };

@@ -63,10 +63,8 @@ export function SealPanel({ analysisId, payload }: { analysisId: string; payload
     );
   }
 
-  const label =
-    submittedHash
-      ? "Retry verification"
-      : mode === "wallet"
+  const label = submittedHash ? "Retry verification"
+    : mode === "wallet"
       ? !address
         ? "Connect wallet to seal"
         : isWrongNetwork

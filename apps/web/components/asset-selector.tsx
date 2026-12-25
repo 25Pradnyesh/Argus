@@ -98,11 +98,6 @@ export function AssetSelector({ value, onChange, disabled }: AssetSelectorProps)
         if (coin) handleSelect(coin);
         break;
       }
-      case "Escape":
-        e.stopPropagation();
-        triggerRef.current?.focus();
-        close();
-        break;
       default:
         return;
     }
@@ -115,6 +110,14 @@ export function AssetSelector({ value, onChange, disabled }: AssetSelectorProps)
       className="relative inline-block w-full sm:w-64"
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) close();
+      }}
+      onKeyDown={(e) => {
+        if (isOpen && e.key === "Escape" && !e.nativeEvent.isComposing) {
+          e.preventDefault();
+          e.stopPropagation();
+          triggerRef.current?.focus();
+          close();
+        }
       }}
     >
       {/* Trigger Button */}
@@ -148,78 +151,78 @@ export function AssetSelector({ value, onChange, disabled }: AssetSelectorProps)
       </button>
 
       {/* Popover Dropdown */}
-        <div hidden={!isOpen} className="absolute right-0 top-full z-50 mt-1 w-full min-w-[260px] rounded-sm border border-border bg-background p-2 shadow-2xl">
-          {/* Search Box */}
-          <div className="relative mb-2">
-            <svg
-              aria-hidden="true"
-              className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-              />
-            </svg>
-            <input
-              ref={searchInputRef}
-              type="text"
-              role="combobox"
-              aria-label="Search assets"
-              aria-expanded={isOpen}
-              aria-controls={listboxId}
-              aria-autocomplete="list"
-              aria-activedescendant={activeId}
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                setActiveIndex(0);
-              }}
-              placeholder="Type ticker or name (e.g. DOGE, LINK)…"
-              className="w-full rounded-sm border border-border bg-surface py-1.5 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-brass focus:outline-none focus-visible:ring-2 focus-visible:ring-brass"
-              onKeyDown={handleSearchKeyDown}
+      <div hidden={!isOpen} className="absolute right-0 top-full z-50 mt-1 w-full min-w-[260px] rounded-sm border border-border bg-background p-2 shadow-2xl">
+        {/* Search Box */}
+        <div className="relative mb-2">
+          <svg
+            aria-hidden="true"
+            className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
             />
-          </div>
-
-          {/* List of Coins */}
-          <div id={listboxId} role="listbox" aria-label="Supported assets" className="max-h-60 overflow-y-auto pr-1">
-            {isOpen && filteredCoins.map((coin) => {
-                const isSelected = selectedCoin.id === coin.id;
-                const isActive = activeCoin === coin;
-                return (
-                  <div
-                    key={coin.id}
-                    id={`${listboxId}-${coin.id}`}
-                    role="option"
-                    aria-selected={activeCoin ? isActive : isSelected}
-                    onMouseDown={(e) => e.preventDefault()}
-                    onClick={() => handleSelect(coin)}
-                    className={`flex w-full cursor-pointer items-center justify-between rounded-sm px-2.5 py-1.5 text-left text-xs transition-colors ${
-                      isSelected
-                        ? "bg-surface-2 font-semibold text-foreground"
-                        : "text-foreground/80 hover:bg-muted hover:text-foreground"
-                    } ${isActive ? "bg-surface-2 ring-2 ring-inset ring-brass" : ""}`}
-                  >
-                    <div className="flex items-center gap-2 truncate">
-                      <span className="font-mono font-bold text-foreground">{coin.symbol}</span>
-                      <span className="truncate text-muted-foreground text-xs font-sans">{coin.name}</span>
-                    </div>
-
-                    {isSelected && <Check aria-hidden="true" className="size-3.5 shrink-0 text-brass" />}
-                  </div>
-                );
-              })}
-          </div>
-          {filteredCoins.length === 0 && (
-            <div role="status" className="py-4 text-center text-xs font-mono text-muted-foreground/80">
-              No supported assets match &quot;{search}&quot;
-            </div>
-          )}
+          </svg>
+          <input
+            ref={searchInputRef}
+            type="text"
+            role="combobox"
+            aria-label="Search assets"
+            aria-expanded={isOpen}
+            aria-controls={listboxId}
+            aria-autocomplete="list"
+            aria-activedescendant={activeId}
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setActiveIndex(0);
+            }}
+            placeholder="Type ticker or name (e.g. DOGE, LINK)…"
+            className="w-full rounded-sm border border-border bg-surface py-1.5 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-brass focus:outline-none focus-visible:ring-2 focus-visible:ring-brass"
+            onKeyDown={handleSearchKeyDown}
+          />
         </div>
+
+        {/* List of Coins */}
+        <div id={listboxId} role="listbox" aria-label="Supported assets" className="max-h-60 overflow-y-auto pr-1">
+          {isOpen && filteredCoins.map((coin) => {
+            const isSelected = selectedCoin.id === coin.id;
+            const isActive = activeCoin === coin;
+            return (
+              <div
+                key={coin.id}
+                id={`${listboxId}-${coin.id}`}
+                role="option"
+                aria-selected={activeCoin ? isActive : isSelected}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => handleSelect(coin)}
+                className={`flex w-full cursor-pointer items-center justify-between rounded-sm px-2.5 py-1.5 text-left text-xs transition-colors ${
+                  isSelected
+                    ? "bg-surface-2 font-semibold text-foreground"
+                    : "text-foreground/80 hover:bg-muted hover:text-foreground"
+                } ${isActive ? "ring-2 ring-inset ring-brass" : ""}`}
+              >
+                <div className="flex items-center gap-2 truncate">
+                  <span className="font-mono font-bold text-foreground">{coin.symbol}</span>
+                  <span className="truncate text-muted-foreground text-xs font-sans">{coin.name}</span>
+                </div>
+
+                {isSelected && <Check aria-hidden="true" className="size-3.5 shrink-0 text-brass" />}
+              </div>
+            );
+          })}
+        </div>
+        {filteredCoins.length === 0 && (
+          <div role="status" className="py-4 text-center text-xs font-mono text-muted-foreground/80">
+            No supported assets match &quot;{search}&quot;
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 
 function Section({ id, eyebrow, title, children }: { id: string; eyebrow?: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-24 border-t border-border py-10 first:border-0 first:pt-0">
+    <section id={id} className="scroll-mt-24 border-t border-border py-6 first:border-0 first:pt-0">
       {eyebrow && <p className="text-xs text-brass">{eyebrow}</p>}
       <h2 className="mt-1 font-serif text-2xl font-bold">{title}</h2>
-      <div className="mt-4 space-y-4 text-sm leading-relaxed text-foreground/85">{children}</div>
+      <div className="mt-3 space-y-3 text-sm leading-relaxed text-foreground/85">{children}</div>
     </section>
   );
 }
@@ -39,7 +39,7 @@ const TOC = [
 
 export default function MethodologyPage() {
   return (
-    <PageContainer className="grid gap-10 lg:grid-cols-[14rem_1fr]">
+    <PageContainer className="grid gap-8 lg:grid-cols-[14rem_1fr]">
       <aside className="hidden lg:block">
         <nav className="sticky top-24 space-y-1 text-sm" aria-label="On this page">
           <p className="mb-3 text-xs text-muted-foreground">On this page</p>
@@ -52,9 +52,9 @@ export default function MethodologyPage() {
       </aside>
 
       <article className="min-w-0 max-w-3xl">
-        <header className="mb-10">
+        <header className="mb-6">
           <h1 className="mt-1 font-serif text-4xl font-bold tracking-tight">How Argus reaches — and proves — a decision</h1>
-          <p className="mt-4 text-muted-foreground">
+          <p className="mt-3 text-muted-foreground">
             Everything below is implemented in the open-source code. Where this page and the code disagree, the code wins and
             this page is a bug.
           </p>

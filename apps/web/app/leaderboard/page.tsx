@@ -31,7 +31,7 @@ export default async function LeaderboardPage() {
   const rows = [...lb.agents, ...AGENT_ROSTER.filter((a) => !known.has(a.id)).map((a) => ({ agentId: a.id, record: null, abstentions: 0, recent: [] }))];
 
   return (
-    <PageContainer className="space-y-8">
+    <PageContainer className="space-y-5">
       <PageHeader
         title="Agent leaderboard"
         description={`Every sealed decision is scored ${OUTCOME_HORIZON_DAYS} days later against the realized price move. Rankings use the reputation index (1 − time-decayed Brier score), which punishes confident mistakes.`}
@@ -54,7 +54,7 @@ export default async function LeaderboardPage() {
       </div>
 
       {lb.scoredDecisions === 0 && (
-        <div className="rounded-md border border-dashed border-border p-8 text-center">
+        <div className="rounded-md border border-dashed border-border p-6 text-center">
           <p className="font-serif text-lg font-semibold">No outcomes scored yet</p>
           <p className="mx-auto mt-1 max-w-lg text-sm text-muted-foreground">
             Decisions are scored automatically {OUTCOME_HORIZON_DAYS} days after they are sealed. Track records will appear here

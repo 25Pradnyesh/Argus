@@ -93,7 +93,7 @@ export function Workbench({ costCents, balanceCents }: { costCents: number; bala
   const reported = Object.keys(outcomes).length;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <PageHeader
         title="Workbench"
         description="Pick an asset and convene the committee. Each analyst sees the same hashed market snapshot and votes independently."
@@ -114,12 +114,12 @@ export function Workbench({ costCents, balanceCents }: { costCents: number; bala
         }
       />
 
-      <div className="grid items-stretch gap-6 lg:grid-cols-12">
-        <div className="h-[360px] sm:h-[440px] lg:col-span-7 lg:h-auto lg:min-h-[480px]">
+      <div className="grid items-stretch gap-4 lg:grid-cols-12">
+        <div className="h-[340px] sm:h-[400px] lg:col-span-7 lg:h-auto lg:min-h-[420px]">
           <TradingViewChart asset={asset} />
         </div>
 
-        <section className="flex flex-col rounded-md border border-border bg-surface p-5 lg:col-span-5" aria-live="polite">
+        <section className="flex flex-col rounded-md border border-border bg-surface p-4 lg:col-span-5" aria-live="polite">
           <div className="flex items-center justify-between border-b border-border pb-3">
             <div>
               <h2 className="font-serif text-lg font-bold">
@@ -207,7 +207,7 @@ export function Workbench({ costCents, balanceCents }: { costCents: number; bala
       )}
 
       <section>
-        <div className="mb-4 flex items-end justify-between border-b border-border pb-3">
+        <div className="mb-3 flex items-end justify-between border-b border-border pb-3">
           <div>
             <h2 className="font-serif text-lg font-bold">Analyst dossiers</h2>
           </div>

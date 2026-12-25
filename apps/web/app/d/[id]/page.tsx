@@ -58,7 +58,7 @@ export default async function DecisionPage({ params }: Props) {
   const quote = quoteSignal(d.breakdown as Record<string, number>, d.snapshot?.data);
 
   return (
-    <PageContainer className="space-y-6">
+    <PageContainer className="space-y-4">
       <nav className="text-xs text-muted-foreground" aria-label="Breadcrumb">
         <Link href="/decisions" className="hover:text-foreground">
           Decisions
@@ -66,7 +66,7 @@ export default async function DecisionPage({ params }: Props) {
         / <span className="text-foreground">{d.asset}</span>
       </nav>
 
-      <header className="flex flex-col gap-4 border-b border-border pb-6 md:flex-row md:items-end md:justify-between">
+      <header className="flex flex-col gap-4 border-b border-border pb-4 md:flex-row md:items-end md:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="font-serif text-3xl font-bold tracking-tight">{d.asset}</h1>
@@ -98,11 +98,11 @@ export default async function DecisionPage({ params }: Props) {
         </div>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-6 lg:col-span-8">
+      <div className="grid gap-4 lg:grid-cols-12">
+        <div className="space-y-4 lg:col-span-8">
           <section>
             <h2 className="mb-3 text-base font-semibold">Analyst votes & reasoning</h2>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-2">
               {d.agentVotes.map((v) => (
                 <AgentCard
                   key={v.agentId}
@@ -135,7 +135,7 @@ export default async function DecisionPage({ params }: Props) {
           </section>
 
           {d.snapshot && (
-            <section className="rounded-md border border-border bg-surface p-5">
+            <section className="rounded-md border border-border bg-surface p-4">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-base font-semibold">Market snapshot</h2>
                 <span className="text-xs text-muted-foreground">
@@ -157,8 +157,8 @@ export default async function DecisionPage({ params }: Props) {
           )}
         </div>
 
-        <aside className="space-y-4 lg:sticky lg:top-18 lg:col-span-4 lg:self-start">
-          <section className="rounded-md border border-border bg-surface p-5">
+        <aside className="space-y-3 lg:sticky lg:top-18 lg:col-span-4 lg:self-start">
+          <section className="rounded-md border border-border bg-surface p-4">
             <h2 className="mb-3 text-base font-semibold">Consensus</h2>
             <ConsensusBar breakdown={d.breakdown as Record<string, number>} />
             <p className="mt-3 font-mono text-xs text-muted-foreground">
@@ -175,7 +175,7 @@ export default async function DecisionPage({ params }: Props) {
           </section>
 
           {d.sealed && (
-            <section className="rounded-md border border-border bg-surface p-5">
+            <section className="rounded-md border border-border bg-surface p-4">
               <h2 className="mb-2 text-base font-semibold">Outcome</h2>
               {d.outcome ? (
                 <dl className="divide-y divide-border">
@@ -207,7 +207,7 @@ export default async function DecisionPage({ params }: Props) {
             </section>
           )}
 
-          <section className="rounded-md border border-border bg-surface p-5">
+          <section className="rounded-md border border-border bg-surface p-4">
             <h2 className="mb-2 text-base font-semibold">On-chain record</h2>
             {d.sealed && d.txHash ? (
               <dl className="divide-y divide-border">
@@ -249,7 +249,7 @@ export default async function DecisionPage({ params }: Props) {
             )}
           </section>
 
-          <section className="rounded-md border border-border bg-surface p-5">
+          <section className="rounded-md border border-border bg-surface p-4">
             <h2 className="mb-2 text-base font-semibold">Integrity</h2>
             <dl className="divide-y divide-border">
               <Field label="Data snapshot">

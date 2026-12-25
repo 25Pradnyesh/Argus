@@ -28,7 +28,7 @@ export function AgentCard({ data }: { data: AgentCardData }) {
   return (
     <SpotlightCard
       role="article"
-      className={`flex flex-col rounded-md p-5 ${data.status === "abstained" || data.status === "failed" ? "opacity-90" : ""}`}
+      className={`flex flex-col rounded-md p-4 ${data.status === "abstained" || data.status === "failed" ? "opacity-90" : ""}`}
       spotlightColor="var(--foreground)"
       intensity={0.08}
       style={{ "--spotlight-card-surface": "var(--surface)", "--spotlight-card-border": "var(--border)", "--spotlight-card-shadow": "none" } as React.CSSProperties}
@@ -57,7 +57,7 @@ export function AgentCard({ data }: { data: AgentCardData }) {
       )}
 
       {data.status === "ok" && (
-        <div className="mt-4 flex flex-1 flex-col gap-3 transition-opacity duration-200 ease-out starting:opacity-0">
+        <div className="mt-3 flex flex-1 flex-col gap-2.5 transition-opacity duration-200 ease-out starting:opacity-0">
           <div className="space-y-1">
             <div className="flex justify-between text-xs text-muted-foreground">
               <span>Confidence</span>

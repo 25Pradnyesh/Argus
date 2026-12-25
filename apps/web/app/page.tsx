@@ -49,16 +49,16 @@ export default async function LandingPage() {
   return (
     <div>
       {/* Hero */}
-      <section className="mx-auto grid max-w-7xl gap-8 px-4 pt-10 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
+      <section className="mx-auto grid max-w-7xl gap-6 px-4 pt-6 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
         <div>
           <h1 className="rise-in font-serif text-4xl leading-[1.05] sm:text-5xl xl:text-6xl">
             An AI investment committee you can audit.
           </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               Five independent analysts debate every crypto asset. Their votes, reasoning and the exact data they saw are hashed and
               sealed on-chain — and every analyst’s track record is scored in public.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/signup" className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 sm:w-auto text-sm font-semibold text-background press hover:bg-foreground/90">
                 Start analyzing <ArrowRight className="size-4" />
               </Link>
@@ -81,7 +81,7 @@ export default async function LandingPage() {
       )}
 
       {/* The record so far */}
-      <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 pb-4 pt-5 sm:px-6">
         <div className="grid divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:divide-x lg:divide-y-0">
           {featured ? (
             <Link href={`/d/${featured.id}`} className="block p-5 transition-colors hover:bg-surface-2 focus-visible:-outline-offset-2">
@@ -116,11 +116,11 @@ export default async function LandingPage() {
       </div>
 
       {/* How it works */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <h2 className="max-w-3xl font-serif text-3xl">From raw market data to a decision anyone can re-check</h2>
-        <ol className="mt-10 grid md:grid-cols-4">
+        <ol className="mt-6 grid md:grid-cols-4">
           {STEPS.map((step, i) => (
-            <li key={step.title} className="relative flex gap-4 pb-8 last:pb-0 md:block md:pb-0 md:pr-8">
+            <li key={step.title} className="relative flex gap-4 pb-6 last:pb-0 md:block md:pb-0 md:pr-8">
               {i < STEPS.length - 1 && (
                 <span aria-hidden="true" className="absolute bottom-0 left-4 top-8 w-px bg-foreground/20 md:bottom-auto md:left-8 md:right-0 md:top-4 md:h-px md:w-auto" />
               )}
@@ -128,7 +128,7 @@ export default async function LandingPage() {
                 {i + 1}
               </span>
               <div>
-                <h3 className="pt-1 text-lg font-semibold md:mt-5 md:pt-0">{step.title}</h3>
+                <h3 className="pt-1 text-lg font-semibold md:mt-3 md:pt-0">{step.title}</h3>
                 <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">{step.body}</p>
               </div>
             </li>
@@ -137,14 +137,14 @@ export default async function LandingPage() {
       </section>
 
       {/* Committee */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <h2 className="font-serif text-3xl">Five frameworks that rarely agree</h2>
           <Link href="/leaderboard" className="inline-flex min-h-6 items-center text-sm font-medium underline underline-offset-4">
             See their track records
           </Link>
         </div>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {AGENT_ROSTER.map((a) => (
             <li key={a.id}>
               <SpotlightCard
@@ -166,8 +166,8 @@ export default async function LandingPage() {
       </section>
 
       {/* Trust */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <div className="grid items-center gap-8 rounded-2xl border border-border bg-surface p-6 md:p-10 lg:grid-cols-2">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+        <div className="grid items-center gap-8 rounded-2xl border border-border bg-surface p-5 md:p-7 lg:grid-cols-2">
           <div>
           <h2 className="font-serif text-3xl">Every claim on this site can be checked without us</h2>
           <p className="mt-4 max-w-3xl text-muted-foreground">
@@ -215,7 +215,7 @@ export default async function LandingPage() {
 
       {/* Recent */}
       {recent.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+        <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
           <div className="mb-4 flex items-end justify-between">
             <h2 className="font-serif text-3xl">Recently sealed</h2>
             <Link href="/decisions" className="inline-flex min-h-6 items-center text-sm font-medium underline underline-offset-4">
@@ -231,8 +231,8 @@ export default async function LandingPage() {
       )}
 
       {/* CTA */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-foreground p-8 text-background md:flex-row md:items-center">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-foreground p-6 text-background sm:px-8 md:flex-row md:items-center">
           <div>
             <h2 className="font-serif text-2xl">Convene your first committee</h2>
             <p className="mt-1 text-sm opacity-70">Starter credits included. Results in under a minute.</p>

@@ -16,7 +16,7 @@ function Plan({ name, defaultChecked, children }: { name: string; defaultChecked
       <label className="absolute inset-0 cursor-pointer rounded-2xl">
         <input type="radio" name="plan" aria-label={name} defaultChecked={defaultChecked} className="sr-only" />
       </label>
-      <p className="text-xs opacity-70">{name}</p>
+      <p className="text-sm font-medium opacity-80">{name}</p>
       {children}
     </div>
   );
@@ -47,7 +47,7 @@ export default function PricingPage() {
               "Automatic refund if no analyst responds",
             ].map((f) => (
               <li key={f} className="flex gap-2">
-                <Check className="mt-0.5 size-4 shrink-0 text-success" /> {f}
+                <Check className="mt-0.5 size-4 shrink-0 text-success group-has-[:checked]:text-background" /> {f}
               </li>
             ))}
           </ul>
@@ -58,7 +58,7 @@ export default function PricingPage() {
           <p className="mt-2 text-sm opacity-70">
             Granted on sign-up{runs !== null ? ` — enough for ${runs} committee runs` : ""}. No card required.
           </p>
-          <Link href="/signup" className="relative mt-6 inline-flex h-10 items-center rounded-full bg-foreground px-5 text-sm font-semibold text-background group-has-[:checked]:bg-background group-has-[:checked]:text-foreground">
+          <Link href="/signup" className="relative mt-6 inline-flex h-10 items-center rounded-full press bg-foreground px-5 text-sm font-semibold text-background group-has-[:checked]:bg-background group-has-[:checked]:text-foreground">
             Create an account
           </Link>
         </Plan>
@@ -73,7 +73,7 @@ export default function PricingPage() {
               "Public JSON API for sealed decisions",
             ].map((f) => (
               <li key={f} className="flex gap-2">
-                <Check className="mt-0.5 size-4 shrink-0 text-success" /> {f}
+                <Check className="mt-0.5 size-4 shrink-0 text-success group-has-[:checked]:text-background" /> {f}
               </li>
             ))}
           </ul>

@@ -7,7 +7,7 @@ import roundtable from "@/public/scenes/roundtable.webp";
 // The 3D renders from the shared Gemini design. Their paper is off-white, so the
 // frame stays light in both themes and matches the render's background.
 const FRAME =
-  "relative overflow-hidden rounded-3xl bg-[#F4F3EF] text-[#141414] has-[:checked]:[&_.agent-motion]:[animation-play-state:paused]";
+  "relative overflow-hidden rounded-xl bg-[#F4F3EF] text-[#141414] [color-scheme:light] dark:brightness-[0.86] has-[:checked]:[&_.agent-motion]:[animation-play-state:paused]";
 
 // The frame stays light in both themes, so its links cannot use the theme ring.
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141414]";
@@ -92,9 +92,9 @@ export function OfficeScene() {
         </nav>
       </div>
       {/* Too small for floating labels: the same stations as a list under the picture. */}
-      <nav aria-label="Office stations" className="flex flex-wrap gap-2 p-3 xl:hidden">
+      <nav aria-label="Office stations" className="grid grid-cols-2 gap-2 p-3 sm:flex sm:flex-wrap xl:hidden">
         {HOTSPOTS.map((h, i) => (
-          <Link key={h.title} href={h.href} title={h.sub} className={`${FOCUS} flex min-h-11 items-center gap-2 rounded-full bg-white px-3.5 text-xs font-semibold hover:bg-white/60`}>
+          <Link key={h.title} href={h.href} title={h.sub} className={`${FOCUS} flex min-h-11 items-center gap-2 rounded-full bg-white px-3 text-xs font-semibold press last:odd:col-span-2 hover:bg-white/60`}>
             <span className={PIN}>{i + 1}</span>
             {h.title}
           </Link>

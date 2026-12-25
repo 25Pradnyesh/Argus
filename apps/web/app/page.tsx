@@ -153,7 +153,7 @@ export default async function LandingPage() {
                 intensity={0.08}
                 style={{ "--spotlight-card-surface": "var(--surface)", "--spotlight-card-border": "var(--border)", "--spotlight-card-shadow": "none" } as React.CSSProperties}
               >
-                <Image src={`/agents/${a.id}.webp`} alt="" width={240} height={240} sizes="(min-width: 640px) 240px, 112px" className="aspect-square w-28 shrink-0 object-cover sm:aspect-4/3 sm:w-full" />
+                <Image src={`/agents/${a.id}.webp`} alt="" width={240} height={240} sizes="(min-width: 640px) 240px, 112px" className="aspect-square w-28 shrink-0 object-cover dark:brightness-[0.86] sm:aspect-4/3 sm:w-full" />
                 <div className="p-4 sm:p-5">
                   <h3 className="text-base font-semibold">{a.name}</h3>
                   <p className="mt-1 text-sm">{a.bias}.</p>

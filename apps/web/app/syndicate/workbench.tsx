@@ -9,6 +9,7 @@ import type { MarketDataSnapshot } from "@argus/shared-types";
 import { Alert, AlertDescription, AlertTitle } from "@workspace/ui/components/alert";
 import { Spinner } from "@workspace/ui/components/spinner";
 import { AnimatedMark } from "@/components/animated-mark";
+import { AgentAvatar } from "@/components/agent-avatar";
 import { AssetSelector } from "@/components/asset-selector";
 import { TradingViewChart } from "@/components/trading-view-chart";
 import { PageHeader } from "@/components/page-header";
@@ -103,7 +104,7 @@ export function Workbench({ costCents, balanceCents }: { costCents: number; bala
               type="button"
               disabled={running}
               onClick={run}
-              className="inline-flex h-9 items-center gap-2 rounded-sm bg-foreground px-5 text-xs font-bold text-background transition-colors hover:bg-foreground/90 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex h-9 items-center gap-2 rounded-sm bg-foreground px-5 text-sm font-semibold text-background press hover:bg-foreground/90 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {running ? <Spinner className="text-background" /> : <Play className="size-3.5" />}
               {running ? "Deliberating…" : "Run analysis"}
@@ -121,7 +122,9 @@ export function Workbench({ costCents, balanceCents }: { costCents: number; bala
         <section className="flex flex-col rounded-md border border-border bg-surface p-5 lg:col-span-5" aria-live="polite">
           <div className="flex items-center justify-between border-b border-border pb-3">
             <div>
-              <h2 className="font-serif text-lg font-bold">Committee decision</h2>
+              <h2 className="font-serif text-lg font-bold">
+                Committee decision{state.status === "done" ? ` on ${state.result.asset}` : ""}
+              </h2>
             </div>
             {state.status === "running" && (
               <span className="font-mono text-xs text-muted-foreground">
@@ -145,25 +148,22 @@ export function Workbench({ costCents, balanceCents }: { costCents: number; bala
           )}
 
           {state.status === "idle" && balanceCents >= costCents && (
-            <div className="my-auto py-10 text-center">
-              <p className="font-serif text-base font-semibold">Ready when you are</p>
-              <p className="mx-auto mt-1 max-w-xs text-xs text-muted-foreground">
+            <div className="my-auto py-4 text-center">
+              <TableScene />
+              <p className="mx-auto mt-4 max-w-xs text-sm text-muted-foreground">
                 Run an analysis on {asset}{" "}to see each analyst&apos;s vote stream in, then seal the result on-chain.
               </p>
             </div>
           )}
 
           {state.status === "running" && (
-            <div className="my-auto space-y-3 py-8 text-center">
-              <AnimatedMark loop className="mx-auto size-16" />
-              <p className="font-serif text-sm font-semibold">
+            <div className="my-auto space-y-3 py-4 text-center">
+              <TableScene busy />
+              <p className="flex items-center justify-center gap-2.5 pt-1 text-sm font-semibold">
+                <AnimatedMark loop className="size-8" />
                 {snapshot ? "Analysts are deliberating…" : "Capturing market snapshot…"}
               </p>
-              <div className="mx-auto max-w-3xl">
-        <TableScene busy={state.status === "running"} />
-      </div>
-
-      {snapshot && (
+              {snapshot && (
                 <p className="text-xs text-muted-foreground">
                   Snapshot <HashText value={snapshot.hash} label="snapshot hash" />
                 </p>
@@ -197,7 +197,7 @@ export function Workbench({ costCents, balanceCents }: { costCents: number; bala
       {snapshot && (
         <section className="rounded-md border border-border bg-surface p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-xs text-brass">What the committee saw</h2>
+            <h2 className="text-base font-semibold">What the committee saw</h2>
             <span className="text-xs text-muted-foreground">
               Sources: {snapshot.sources.join(", ")} · hash <HashText value={snapshot.hash} label="snapshot hash" />
             </span>
@@ -233,10 +233,8 @@ function IdleAgent({ id }: { id: string }) {
   const a = AGENT_ROSTER.find((x) => x.id === id)!;
   return (
     <article className="rounded-md border border-border/70 bg-surface p-4">
-      <div className="flex items-center gap-2">
-        <span className="flex size-7 items-center justify-center rounded-sm border border-border bg-surface-2 font-mono text-xs font-bold text-brass">
-          {a.short}
-        </span>
+      <div className="flex items-center gap-2.5">
+        <AgentAvatar id={a.id} />
         <div>
           <h3 className="font-serif text-sm font-bold">{a.name}</h3>
           <p className="text-xs text-muted-foreground">{a.framework}</p>

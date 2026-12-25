@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AGENT_ROSTER } from "@/lib/agents";
 import { AgentAvatar } from "@/components/agent-avatar";
 import { PageContainer } from "@/components/page-header";
+import { MethodologyToc } from "./toc";
 
 export const metadata: Metadata = {
   title: "Methodology",
@@ -11,10 +12,12 @@ export const metadata: Metadata = {
 
 function Section({ id, eyebrow, title, children }: { id: string; eyebrow?: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-24 border-t border-border py-6 first:border-0 first:pt-0">
-      {eyebrow && <p className="text-xs text-brass">{eyebrow}</p>}
-      <h2 className="mt-1 font-serif text-2xl font-bold">{title}</h2>
-      <div className="mt-3 space-y-3 text-sm leading-relaxed text-foreground/85">{children}</div>
+    <section id={id} className="scroll-mt-[88px] border-t border-border py-9 last:pb-0">
+      {eyebrow && <p className="text-xs font-medium text-muted-foreground tabular-nums">{eyebrow}</p>}
+      <h2 className={`font-sans text-[22px] leading-[1.25] font-semibold tracking-[-0.02em] ${eyebrow ? "mt-1.5" : "mt-0"}`}>
+        {title}
+      </h2>
+      <div className="mt-4 space-y-4 text-sm leading-[1.65] wrap-anywhere text-foreground/85">{children}</div>
     </section>
   );
 }
@@ -27,37 +30,25 @@ function Code({ children }: { children: string }) {
   );
 }
 
-const TOC = [
-  ["snapshot", "Market snapshot"],
-  ["agents", "The analysts"],
-  ["consensus", "Consensus"],
-  ["integrity", "Hashes & sealing"],
-  ["verify", "Verify a decision"],
-  ["scoring", "Outcome scoring"],
-  ["limits", "Limitations"],
-];
+const tableCell = "px-[13px] py-[9px]";
 
 export default function MethodologyPage() {
   return (
-    <PageContainer className="grid gap-8 lg:grid-cols-[14rem_1fr]">
-      <aside className="hidden lg:block">
-        <nav className="sticky top-24 space-y-1 text-sm" aria-label="On this page">
-          <p className="mb-3 text-xs text-muted-foreground">On this page</p>
-          {TOC.map(([id, label]) => (
-            <a key={id} href={`#${id}`} className="block py-1 text-muted-foreground hover:text-foreground">
-              {label}
-            </a>
-          ))}
-        </nav>
+    <PageContainer className="grid items-start gap-x-14 pb-20! lg:grid-cols-[248px_minmax(0,1fr)] [html:has(&)]:scroll-auto [html:has(&)]:scroll-pt-0">
+      <aside className="sticky top-[88px] mt-2 hidden lg:block">
+        <MethodologyToc />
       </aside>
 
-      <article className="min-w-0 max-w-3xl">
-        <header className="mb-6">
-          <h1 className="mt-1 font-serif text-4xl font-bold tracking-tight">How Argus reaches — and proves — a decision</h1>
-          <p className="mt-3 text-muted-foreground">
+      <article className="@container min-w-0 max-w-[820px]">
+        <header className="pb-9">
+          <h1 className="mt-0 font-sans text-[28px] leading-[1.12] font-semibold tracking-[-0.03em] max-lg:text-balance lg:text-[clamp(30px,4.65cqi,36px)] lg:whitespace-nowrap">How Argus reaches —&nbsp;and&nbsp;proves&nbsp;— a decision</h1>
+          <p className="mt-4 max-w-[58ch] text-[15px] leading-[1.6] text-muted-foreground">
             Everything below is implemented in the open-source code. Where this page and the code disagree, the code wins and
             this page is a bug.
           </p>
+          <div className="mt-6 lg:hidden">
+            <MethodologyToc />
+          </div>
         </header>
 
         <Section id="snapshot" eyebrow="Step 1" title="Market snapshot">
@@ -81,25 +72,36 @@ export default function MethodologyPage() {
             once with the validation error if it doesn&apos;t. Invalid output is never patched into a vote — it is recorded as a
             failure, along with the raw provider response.
           </p>
-          <div className="overflow-x-auto rounded-md border border-border">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-surface-2 text-xs text-muted-foreground">
-                <tr>
-                  <th className="px-3 py-2">Analyst</th>
-                  <th className="px-3 py-2">Framework</th>
-                  <th className="px-3 py-2">Inputs</th>
+          <div
+            role="region"
+            aria-label="Analyst frameworks and inputs"
+            tabIndex={0}
+            className="overflow-x-auto rounded-xl border border-border bg-surface focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            <table role="table" className="w-full text-left text-[13.2px] leading-[1.45] wrap-normal max-sm:block sm:min-w-[600px]">
+              <thead role="rowgroup" className="bg-surface-2 text-muted-foreground max-sm:sr-only">
+                <tr role="row">
+                  <th role="columnheader" scope="col" className={`${tableCell} font-medium`}>Analyst</th>
+                  <th role="columnheader" scope="col" className={`${tableCell} font-medium`}>Framework</th>
+                  <th role="columnheader" scope="col" className={`${tableCell} font-medium`}>Inputs</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border">
+              <tbody role="rowgroup" className="divide-y divide-border max-sm:block">
                 {AGENT_ROSTER.map((a) => (
-                  <tr key={a.id}>
-                    <td className="whitespace-nowrap px-3 py-2 font-medium">
-                      <span className="flex items-center gap-2.5">
-                        <AgentAvatar id={a.id} className="size-8" /> {a.name}
+                  <tr key={a.id} role="row" className="max-sm:block">
+                    <td role="cell" className={`${tableCell} font-medium max-sm:block sm:whitespace-nowrap`}>
+                      <span className="flex items-center gap-[11px]">
+                        <AgentAvatar id={a.id} className="size-[35px]" /> {a.name}
                       </span>
                     </td>
-                    <td className="px-3 py-2 text-muted-foreground">{a.framework}</td>
-                    <td className="px-3 py-2 text-muted-foreground">{a.inputs}</td>
+                    <td role="cell" className={`${tableCell} text-muted-foreground max-sm:block`}>
+                      <span aria-hidden="true" className="mb-0.5 block text-xs font-medium text-foreground sm:hidden">Framework</span>
+                      {a.framework}
+                    </td>
+                    <td role="cell" className={`${tableCell} text-muted-foreground max-sm:block`}>
+                      <span aria-hidden="true" className="mb-0.5 block text-xs font-medium text-foreground sm:hidden">Inputs</span>
+                      {a.inputs}
+                    </td>
                   </tr>
                 ))}
               </tbody>

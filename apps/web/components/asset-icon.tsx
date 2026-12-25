@@ -21,7 +21,7 @@ export function AssetIcon({ symbol, size, className }: { symbol: string; size: n
   return (
     <span
       aria-hidden="true"
-      className={cn("inline-grid shrink-0 place-items-center rounded-[25%] border border-border bg-muted font-semibold text-muted-foreground", className)}
+      className={cn("inline-grid shrink-0 place-items-center rounded-[25%] border border-border bg-muted font-ticker font-semibold tracking-[-0.01em] text-muted-foreground", className)}
       style={{ width: size, height: size, fontSize: size * 0.375 }}
     >
       {ticker.slice(0, 2).toUpperCase()}

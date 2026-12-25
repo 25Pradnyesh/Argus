@@ -130,7 +130,7 @@ export function AssetSelector({ value, onChange, disabled }: AssetSelectorProps)
       >
         <div className="flex items-center gap-2 truncate">
           <AssetIcon symbol={selectedCoin.symbol} size={24} />
-          <span className="shrink-0 font-mono font-bold text-foreground">{selectedCoin.symbol}</span>
+          <span className="shrink-0 font-ticker font-semibold tracking-[-0.01em] text-foreground">{selectedCoin.symbol}</span>
           <span className="truncate text-muted-foreground font-sans text-xs">({selectedCoin.name})</span>
         </div>
 
@@ -181,7 +181,7 @@ export function AssetSelector({ value, onChange, disabled }: AssetSelectorProps)
               setActiveIndex(0);
             }}
             placeholder="Type ticker or name (e.g. DOGE, LINK)…"
-            className="w-full rounded-sm border border-border bg-surface py-1.5 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-brass focus:outline-none focus-visible:ring-2 focus-visible:ring-brass"
+            className="w-full rounded-sm border border-border bg-surface py-1.5 pl-8 pr-3 text-xs text-foreground placeholder:font-ticker placeholder:font-semibold placeholder:tracking-[-0.01em] placeholder:text-muted-foreground focus:border-brass focus:outline-none focus-visible:ring-2 focus-visible:ring-brass"
             onKeyDown={handleSearchKeyDown}
           />
         </div>
@@ -207,7 +207,7 @@ export function AssetSelector({ value, onChange, disabled }: AssetSelectorProps)
               >
                 <div className="flex items-center gap-2 truncate">
                   <AssetIcon symbol={coin.symbol} size={24} />
-                  <span className="shrink-0 font-mono font-bold text-foreground">{coin.symbol}</span>
+                  <span className="shrink-0 font-ticker font-semibold tracking-[-0.01em] text-foreground">{coin.symbol}</span>
                   <span className="truncate text-muted-foreground text-xs font-sans">{coin.name}</span>
                 </div>
 

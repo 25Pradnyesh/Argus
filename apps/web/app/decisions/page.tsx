@@ -56,7 +56,7 @@ export default async function DecisionsPage({ searchParams }: Props) {
               name="asset"
               defaultValue={asset}
               placeholder="Asset, e.g. BTC"
-              className="h-9 w-36 rounded-sm sm:w-44 border border-border bg-surface px-3 font-mono text-xs uppercase placeholder:normal-case placeholder:text-muted-foreground focus:border-brass focus:outline-none"
+              className="h-9 w-36 rounded-sm sm:w-44 border border-border bg-surface px-3 font-ticker text-xs font-semibold tracking-[-0.01em] uppercase placeholder:normal-case placeholder:text-muted-foreground focus:border-brass focus:outline-none"
               aria-label="Filter by asset"
             />
             <button className="h-9 rounded-sm border border-border px-3 text-xs hover:bg-surface-2">Filter</button>
@@ -71,7 +71,9 @@ export default async function DecisionsPage({ searchParams }: Props) {
 
       {data.items.length === 0 ? (
         <div className="rounded-md border border-dashed border-border p-12 text-center">
-          <p className="font-serif text-lg font-semibold">{asset ? `No sealed ${asset} decisions yet` : "No sealed decisions yet"}</p>
+          <p className="font-serif text-lg font-semibold">
+            No sealed{asset && <> <span className="font-ticker tracking-[-0.01em]">{asset}</span></>} decisions yet
+          </p>
           <p className="mt-1 text-sm text-muted-foreground">Sealed committee decisions will appear here the moment they land on-chain.</p>
           <Link href="/syndicate" className="mt-5 inline-flex h-9 items-center rounded-sm bg-foreground px-4 text-xs font-semibold text-background">
             Run the first one
@@ -81,7 +83,7 @@ export default async function DecisionsPage({ searchParams }: Props) {
         <>
           <p className="font-mono text-xs text-muted-foreground">
             {data.total.toLocaleString()} sealed decision{data.total === 1 ? "" : "s"}
-            {asset ? ` for ${asset}` : ""}
+            {asset && <> for <span className="font-ticker font-semibold tracking-[-0.01em]">{asset}</span></>}
           </p>
           {view === "table" ? (
             <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">

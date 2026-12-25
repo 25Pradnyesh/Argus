@@ -56,6 +56,7 @@
     --color-dot-red: #DC2626;
     --color-dot-orange: #EA580C;
     --font-mono: var(--font-mono);
+    --font-ticker: var(--font-sora);
     /* Argus brand + semantic tokens */
     --color-brass: var(--brass);
     --color-brass-foreground: var(--brass-foreground);
@@ -211,9 +212,14 @@ body {
 @media (prefers-reduced-motion: reduce) { .rise-in { animation: none; } }
 
 /* Characters in the 3D scenes: a small working motion. */
-.agent-work { animation: agent-work var(--pace, 2.6s) ease-in-out infinite; }
+.agent-work { animation: agent-work var(--agent-duration) cubic-bezier(0.45, 0, 0.55, 1) infinite; }
 .agent-scene:has(:checked) .agent-work { animation-play-state: paused; }
-@keyframes agent-work { 50% { transform: translateY(-0.9%) scale(1.012, 0.994); } }
+@keyframes agent-work {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  24% { transform: translate(calc(var(--agent-drift) * 0.35), calc(-0.38% * var(--agent-breath))) rotate(calc(var(--agent-lean) * 0.3)) scale(calc(1 + 0.008 * var(--agent-breath))); }
+  47% { transform: translate(var(--agent-drift), calc(-0.54% * var(--agent-breath))) rotate(var(--agent-lean)) scale(calc(1 + 0.012 * var(--agent-breath))); }
+  73% { transform: translate(calc(var(--agent-drift) * 0.5), calc(-0.14% * var(--agent-breath))) rotate(calc(var(--agent-lean) * 0.55)) scale(calc(1 + 0.004 * var(--agent-breath))); }
+}
 @media (prefers-reduced-motion: reduce) { .agent-work { animation: none; } }
 
 /* Pricing questions slide open where the browser can animate to auto height. */

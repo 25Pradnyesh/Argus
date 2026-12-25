@@ -29,7 +29,7 @@ export function DecisionRow({ d, showSeal = false }: { d: DecisionRowData; showS
         <span className="flex min-w-0 items-center gap-2.5">
           <AssetIcon symbol={d.asset} size={32} />
           <span className="min-w-0">
-            <span className="block truncate font-mono text-sm font-semibold">{d.asset}</span>
+            <span className="block truncate font-ticker text-sm font-semibold tracking-[-0.01em]">{d.asset}</span>
             {name && <span className="block truncate text-xs text-muted-foreground" title={name}>{name}</span>}
           </span>
         </span>

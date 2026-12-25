@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Sora } from "next/font/google";
 import "@workspace/ui/globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { WalletProvider } from "@/hooks/use-wallet";
@@ -9,6 +9,7 @@ import { siteUrl } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const sora = Sora({ subsets: ["latin"], weight: "600", variable: "--font-sora" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
@@ -40,7 +41,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${jetbrainsMono.variable} ${sora.variable}`}
     >
       <body className="flex min-h-screen flex-col font-sans">
         <ThemeProvider defaultTheme="light">

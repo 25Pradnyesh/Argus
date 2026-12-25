@@ -16,7 +16,7 @@ export function DecisionCard({ d }: { d: DecisionRowData }) {
         <div className="flex items-start gap-3">
           <AssetIcon symbol={d.asset} size={48} />
           <div className="min-w-0 flex-1 self-center">
-            <p className="truncate font-mono text-base font-bold">{d.asset}</p>
+          <p className="truncate font-ticker text-base font-semibold tracking-[-0.01em]">{d.asset}</p>
             {name && <p className="truncate text-sm text-muted-foreground" title={name}>{name}</p>}
           </div>
           <span className="text-right text-xs text-muted-foreground" title={formatDateTime(when)}>{timeAgo(when)}</span>

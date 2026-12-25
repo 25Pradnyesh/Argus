@@ -92,7 +92,7 @@ export default async function LandingPage() {
               <div className="mt-3 flex items-center gap-3">
                 <AssetIcon symbol={featured.asset} size={48} />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-mono text-xl font-bold">{featured.asset}</p>
+                  <p className="truncate font-ticker text-xl font-semibold tracking-[-0.01em]">{featured.asset}</p>
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <VoteBadge vote={featured.recommendation} />
                     <span className="tabular font-mono text-xs text-muted-foreground">{featured.confidence.toFixed(1)}%</span>
@@ -159,7 +159,7 @@ export default async function LandingPage() {
                 intensity={0.08}
                 style={{ "--spotlight-card-surface": "var(--surface)", "--spotlight-card-border": "var(--border)", "--spotlight-card-shadow": "none" } as React.CSSProperties}
               >
-                <Image src={`/agents/${a.id}.webp`} alt="" width={720} height={720} quality={90} sizes="(min-width: 1024px) 240px, (min-width: 640px) 50vw, 112px" className="aspect-square w-28 shrink-0 object-cover dark:brightness-[0.86] sm:aspect-4/3 sm:w-full" />
+                <Image src={`/agents/${a.id}.webp`} alt="" width={1024} height={1024} quality={90} sizes="(min-width: 1280px) 234px, (min-width: 1024px) calc((100vw - 112px) / 5), (min-width: 640px) calc((100vw - 64px) / 2), 112px" className="aspect-square w-28 shrink-0 object-cover dark:brightness-[0.86] sm:aspect-4/3 sm:w-full" />
                 <div className="p-4 sm:p-5">
                   <h3 className="text-base font-semibold">{a.name}</h3>
                   <p className="mt-1 text-sm">{a.bias}.</p>

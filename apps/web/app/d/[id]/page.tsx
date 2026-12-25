@@ -64,7 +64,7 @@ export default async function DecisionPage({ params }: Props) {
         <Link href="/decisions" className="hover:text-foreground">
           Decisions
         </Link>{" "}
-        / <span className="text-foreground">{d.asset}</span>
+        / <span className="font-ticker font-semibold tracking-[-0.01em] text-foreground">{d.asset}</span>
       </nav>
 
       <header className="flex flex-col gap-4 border-b border-border pb-4 md:flex-row md:items-end md:justify-between">
@@ -72,7 +72,7 @@ export default async function DecisionPage({ params }: Props) {
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="flex min-w-0 items-center gap-3 font-serif text-3xl font-bold tracking-tight">
             <AssetIcon symbol={d.asset} size={40} />
-              <span className="break-all">{d.asset}</span>
+              <span className="break-all font-ticker font-semibold tracking-[-0.01em]">{d.asset}</span>
             </h1>
             {d.sealed ? (
               <span className="inline-flex items-center gap-1 rounded-sm border border-success/30 bg-success/10 px-2 py-0.5 font-mono text-xs text-success">
@@ -127,7 +127,7 @@ export default async function DecisionPage({ params }: Props) {
               {/* An odd committee leaves one empty cell: the round table fills it. */}
               {d.agentVotes.length % 2 === 1 && (
                 <div className="hidden self-center sm:block">
-                  <TableScene showStatus={false} />
+                  <TableScene showStatus={false} sizes="(min-width: 1280px) 402px, (min-width: 1024px) calc((100vw - 32px) / 3 - 14px), calc((100vw - 60px) / 2)" />
                 </div>
               )}
               {d.agentVotes.length === 0 && (

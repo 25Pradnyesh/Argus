@@ -125,7 +125,9 @@ export function Workbench({ costCents, balanceCents }: { costCents: number; bala
             <div>
               <h2 className="flex items-center gap-2 font-serif text-lg font-bold">
                 {state.status === "done" && <AssetIcon symbol={state.result.asset} size={28} />}
-                <span>Committee decision{state.status === "done" ? ` on ${state.result.asset}` : ""}</span>
+                <span>
+                  Committee decision{state.status === "done" && <> on <span className="font-ticker font-semibold tracking-[-0.01em]">{state.result.asset}</span></>}
+                </span>
               </h2>
             </div>
             {state.status === "running" && (
@@ -153,7 +155,7 @@ export function Workbench({ costCents, balanceCents }: { costCents: number; bala
             <div className="my-auto py-4 text-center">
               <TableScene />
               <p className="mx-auto mt-4 max-w-xs text-sm text-muted-foreground">
-                Run an analysis on {asset}{" "}to see each analyst&apos;s vote stream in, then seal the result on-chain.
+                Run an analysis on <span className="font-ticker font-semibold tracking-[-0.01em]">{asset}</span>{" "}to see each analyst&apos;s vote stream in, then seal the result on-chain.
               </p>
             </div>
           )}

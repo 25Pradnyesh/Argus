@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Risk disclaimer" };
+export const metadata: Metadata = {
+  title: "Risk disclaimer",
+  description: "Read about the limits of Argus analysis and the risks of relying on AI opinions or past crypto market performance.",
+};
 
 export default function DisclaimerPage() {
   return (

@@ -17,14 +17,11 @@ export const metadata: Metadata = {
     default: "Argus — An auditable AI investment committee",
     template: "%s · Argus",
   },
-  description:
-    "Five AI analysts assess each crypto asset independently. Their votes, reasoning and source data are hashed and sealed on-chain, and every analyst's track record is public.",
   applicationName: "Argus",
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     siteName: "Argus",
-    title: "Argus — An auditable AI investment committee",
-    description: "Five AI analysts. One weighted consensus. Every decision sealed on-chain and scored in public.",
   },
   twitter: { card: "summary_large_image" },
 };
@@ -43,7 +40,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       suppressHydrationWarning
       className={`${inter.variable} ${jetbrainsMono.variable} ${sora.variable}`}
     >
-      <body className="flex min-h-screen flex-col font-sans">
+      <body className="flex min-h-svh flex-col font-sans">
         <ThemeProvider defaultTheme="light">
           <WalletProvider>
           <a

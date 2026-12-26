@@ -4,6 +4,7 @@ import { checkRateLimit, recordFailedAttempt } from "@/lib/auth/rate-limit";
 import { db } from "@/lib/db";
 import { getChainAdapter, explorerTxUrl } from "@/lib/chain";
 import { buildSealPayload, isSealable } from "@/lib/analysis/seal-payload";
+import { expirePublicData } from "@/lib/public-data";
 
 export const maxDuration = 90;
 
@@ -94,6 +95,7 @@ export async function POST(req: Request) {
       if (updated.count === 0) {
         return NextResponse.json({ error: "Analysis was sealed concurrently" }, { status: 409 });
       }
+      expirePublicData();
       return NextResponse.json({ txHash: clientTxHash.toLowerCase(), explorerUrl: explorerTxUrl(clientTxHash), signer: verified.sender });
     }
 
@@ -125,6 +127,7 @@ export async function POST(req: Request) {
       where: { id },
       data: { sealed: true, txHash: txHash.toLowerCase(), sealedAt: new Date(), sealedBy: "backend" },
     });
+    expirePublicData();
     return NextResponse.json({ txHash, explorerUrl: explorerTxUrl(txHash) });
   } catch (err: unknown) {
     console.error("API /api/record execution error:", err);

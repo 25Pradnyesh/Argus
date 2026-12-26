@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
 import { scorePendingOutcomes } from "@/lib/outcomes";
+import { expirePublicData } from "@/lib/public-data";
 
 export const maxDuration = 300;
 
@@ -18,6 +19,7 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const result = await scorePendingOutcomes();
+  if (result.scored.length) expirePublicData();
   if (result.failed.length) console.warn("score-outcomes failures:", result.failed);
   return NextResponse.json({ scored: result.scored.length, failed: result.failed, remaining: result.remaining });
 }

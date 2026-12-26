@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { TableScene } from "@/components/scenes";
 import Link from "next/link";
-import { getLeaderboard } from "@/lib/leaderboard";
+import { cachedLeaderboard } from "@/lib/public-data";
 import { OUTCOME_HORIZON_DAYS } from "@/lib/outcomes";
 import { agentById } from "@/lib/agents";
 import { AgentAvatar } from "@/components/agent-avatar";
@@ -30,7 +30,7 @@ function Streak({ recent }: { recent: boolean[] }) {
 }
 
 export default async function LeaderboardPage() {
-  const lb = await getLeaderboard();
+  const lb = await cachedLeaderboard();
 
   return (
     <PageContainer className="space-y-5">

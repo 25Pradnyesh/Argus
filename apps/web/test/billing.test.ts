@@ -123,6 +123,17 @@ describe("credits & ledger", () => {
     assert.equal(t!.reference, adminId);
   });
 
+  test("top-up rejects invalid JSON and string amounts without granting credits", async () => {
+    const adminBalance = await balance(adminId);
+    const invalidJson = await topupHandler(withCookie("http://x", adminSession, { method: "POST", body: "{" }));
+    assert.equal(invalidJson.status, 400);
+    assert.equal(await balance(adminId), adminBalance);
+
+    const stringAmount = await topupHandler(withCookie("http://x", adminSession, { method: "POST", body: JSON.stringify({ amountUsd: "5", targetUserId: userId }) }));
+    assert.equal(stringAmount.status, 400);
+    assert.equal(await balance(userId), 2500);
+  });
+
   test("grant rejects non-positive amounts", async () => {
     await assert.rejects(() => grantCredits(userId, 0, "admin_grant"));
   });

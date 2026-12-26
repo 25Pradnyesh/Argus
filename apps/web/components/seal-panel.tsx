@@ -2,21 +2,23 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ExternalLink, ShieldCheck } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import type { DecisionPayload } from "@argus/shared-types";
 import { explorerTxUrl } from "@argus/chain-adapters/browser";
 import { Spinner } from "@workspace/ui/components/spinner";
 import { useWallet } from "@/hooks/use-wallet";
-import { sealAnalysis } from "@/lib/api";
+import { ApiError, sealAnalysis } from "@/lib/api";
 import { shortAddress, shortHash } from "@/lib/format";
+import { AssetIcon } from "./asset-icon";
 
 type Mode = "wallet" | "relayer";
 
 export function SealPanel({ analysisId, payload }: { analysisId: string; payload: DecisionPayload }) {
-  const { address, isWrongNetwork, connect, switchNetwork, adapter } = useWallet();
+  const { address, isConnecting, error: walletError, isWrongNetwork, connect, switchNetwork, adapter } = useWallet();
   const [mode, setMode] = useState<Mode>(address ? "wallet" : "relayer");
   const [busy, setBusy] = useState<string | null>(null);
   const [txHash, setTxHash] = useState<string | null>(null);
+  const [submittedHash, setSubmittedHash] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
 
@@ -24,10 +26,14 @@ export function SealPanel({ analysisId, payload }: { analysisId: string; payload
     setError(null);
     try {
       if (mode === "wallet") {
-        if (!address) return void (await connect());
-        if (isWrongNetwork) return void (await switchNetwork());
-        setBusy("Confirm in your wallet…");
-        const { txHash: hash } = await adapter.recordDecision(payload);
+        let hash = submittedHash;
+        if (!hash) {
+          if (!address) return void (await connect());
+          if (isWrongNetwork) return void (await switchNetwork());
+          setBusy("Confirm in your wallet…");
+          ({ txHash: hash } = await adapter.recordDecision(payload));
+          setSubmittedHash(hash);
+        }
         setBusy("Verifying on-chain…");
         await sealAnalysis(analysisId, hash);
         setTxHash(hash);
@@ -39,6 +45,8 @@ export function SealPanel({ analysisId, payload }: { analysisId: string; payload
         router.refresh();
       }
     } catch (err) {
+      // A reverted transaction can never verify, so let the user sign a new one.
+      if (err instanceof ApiError && err.status === 422 && /reverted/i.test(err.message)) setSubmittedHash(null);
       setError(err instanceof Error ? err.message : "Sealing failed");
     } finally {
       setBusy(null);
@@ -47,9 +55,9 @@ export function SealPanel({ analysisId, payload }: { analysisId: string; payload
 
   if (txHash) {
     return (
-      <div className="flex items-center justify-between gap-2 rounded-sm border border-success/30 bg-success/10 px-3 py-2 text-xs text-success">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-sm border border-success/30 bg-success/10 px-3 py-2 text-xs text-success">
         <span className="inline-flex items-center gap-1.5 font-medium">
-          <ShieldCheck className="size-4" /> Sealed on Monad testnet
+          <AssetIcon symbol="MON" size={20} /> Sealed on Monad testnet
         </span>
         <a href={explorerTxUrl(txHash)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-mono underline">
           {shortHash(txHash)} <ExternalLink className="size-3" />
@@ -58,8 +66,8 @@ export function SealPanel({ analysisId, payload }: { analysisId: string; payload
     );
   }
 
-  const label =
-    mode === "wallet"
+  const label = submittedHash ? "Retry verification"
+    : mode === "wallet"
       ? !address
         ? "Connect wallet to seal"
         : isWrongNetwork
@@ -69,7 +77,10 @@ export function SealPanel({ analysisId, payload }: { analysisId: string; payload
 
   return (
     <div className="space-y-2.5">
-      <fieldset className="grid grid-cols-2 gap-2" aria-label="Signer">
+      <p className="flex items-center gap-2 text-xs text-muted-foreground">
+        <AssetIcon symbol="MON" size={20} /> Monad testnet
+      </p>
+      <fieldset className="grid grid-cols-2 gap-2" aria-label="Signer" disabled={busy !== null || submittedHash !== null}>
         {(
           [
             ["wallet", "Your wallet", address ? shortAddress(address) : "You pay gas · you are the signer"],
@@ -78,20 +89,20 @@ export function SealPanel({ analysisId, payload }: { analysisId: string; payload
         ).map(([value, title, sub]) => (
           <label
             key={value}
-            className={`cursor-pointer rounded-sm border px-3 py-2 text-xs transition-colors ${
+            className={`cursor-pointer rounded-sm border px-3 py-2 text-xs transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring ${
               mode === value ? "border-brass bg-surface-2" : "border-border hover:border-brass/40"
             }`}
           >
             <input type="radio" name="signer" value={value} checked={mode === value} onChange={() => setMode(value)} className="sr-only" />
             <span className="block font-medium">{title}</span>
-            <span className="block font-mono text-[10px] text-muted-foreground">{sub}</span>
+            <span className="block font-mono text-xs text-muted-foreground">{sub}</span>
           </label>
         ))}
       </fieldset>
       <button
         type="button"
         onClick={seal}
-        disabled={busy !== null}
+        disabled={busy !== null || (mode === "wallet" && !submittedHash && isConnecting)}
         className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-sm bg-foreground text-xs font-bold text-background transition-colors hover:bg-foreground/90 disabled:opacity-60"
       >
         {busy ? (
@@ -102,7 +113,8 @@ export function SealPanel({ analysisId, payload }: { analysisId: string; payload
           label
         )}
       </button>
-      {error && <p className="text-[11px] text-destructive">{error}</p>}
+      {error && <p role="alert" className="text-xs text-destructive">{error}</p>}
+      {mode === "wallet" && walletError && <p role="alert" className="text-xs text-destructive">{walletError}</p>}
     </div>
   );
 }

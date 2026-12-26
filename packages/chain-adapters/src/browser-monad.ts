@@ -194,7 +194,10 @@ export class BrowserMonadChainAdapter implements ChainAdapter {
     }
   }
 
-  /** Wait until the wallet's RPC reports the tx mined; throw if it reverted. */
+  /**
+   * Wait until the wallet's RPC reports the tx mined; throw if it reverted. On timeout, return:
+   * the tx is already sent, and losing its hash would make the user sign and pay again.
+   */
   private async waitForReceipt(provider: any, txHash: string): Promise<void> {
     const deadline = Date.now() + RECEIPT_TIMEOUT_MS;
     while (Date.now() < deadline) {
@@ -205,7 +208,6 @@ export class BrowserMonadChainAdapter implements ChainAdapter {
       }
       await new Promise((r) => setTimeout(r, 1500));
     }
-    throw new Error(`Transaction not confirmed within ${RECEIPT_TIMEOUT_MS / 1000}s: ${explorerTxUrl(txHash)}`);
   }
 
   async verifyDecision(): Promise<never> {

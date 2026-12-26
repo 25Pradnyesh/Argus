@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
     "@argus/shared-types",
   ],
   poweredByHeader: false,
+  experimental: { staleTimes: { static: 30 } },
+  images: { qualities: [75, 90] },
   async headers() {
     return [
       {

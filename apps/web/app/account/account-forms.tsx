@@ -6,33 +6,44 @@ import { Alert, AlertDescription } from "@workspace/ui/components/alert";
 import { Spinner } from "@workspace/ui/components/spinner";
 
 const input =
-  "h-9 w-full rounded-sm border border-border bg-background px-3 text-sm focus:border-brass focus:outline-none";
+  "h-9 w-full rounded-sm border border-border bg-background px-3 text-sm focus:border-brass";
 
 export function AccountForms() {
   const router = useRouter();
   const [pw, setPw] = useState({ current: "", next: "" });
   const [pwState, setPwState] = useState<{ busy: boolean; error?: string; ok?: boolean }>({ busy: false });
   const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState<string | null>(null);
 
   async function changePassword(e: React.FormEvent) {
     e.preventDefault();
     setPwState({ busy: true });
-    const res = await fetch("/api/account/password", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ currentPassword: pw.current, newPassword: pw.next }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) return setPwState({ busy: false, error: data.error ?? "Could not change password" });
-    setPw({ current: "", next: "" });
-    setPwState({ busy: false, ok: true });
+    try {
+      const res = await fetch("/api/account/password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ currentPassword: pw.current, newPassword: pw.next }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) return setPwState({ busy: false, error: data.error ?? "Could not change password" });
+      setPw({ current: "", next: "" });
+      setPwState({ busy: false, ok: true });
+    } catch {
+      setPwState({ busy: false, error: "Could not change password" });
+    }
   }
 
   async function signOutEverywhere() {
     setSigningOut(true);
-    await fetch("/api/account/sessions", { method: "DELETE" }).catch(() => {});
-    router.push("/login");
-    router.refresh();
+    setSignOutError(null);
+    const res = await fetch("/api/account/sessions", { method: "DELETE" }).catch(() => null);
+    if (res?.ok) {
+      router.push("/login");
+      router.refresh();
+    } else {
+      setSignOutError("Could not sign out everywhere. Please try again.");
+      setSigningOut(false);
+    }
   }
 
   return (
@@ -47,7 +58,7 @@ export function AccountForms() {
           <label className="block space-y-1">
             <span className="text-xs text-muted-foreground">New password</span>
             <input type="password" autoComplete="new-password" required minLength={8} value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value })} className={input} />
-            <span className="block text-[11px] text-muted-foreground">At least 8 characters with a letter and a number. Other devices will be signed out.</span>
+            <span className="block text-xs text-muted-foreground">At least 8 characters with a letter and a number. Other devices will be signed out.</span>
           </label>
           {pwState.error && (
             <Alert variant="destructive">
@@ -76,6 +87,11 @@ export function AccountForms() {
         >
           {signingOut && <Spinner />} Sign out everywhere
         </button>
+        {signOutError && (
+          <Alert variant="destructive" className="mt-3">
+            <AlertDescription>{signOutError}</AlertDescription>
+          </Alert>
+        )}
       </section>
     </div>
   );

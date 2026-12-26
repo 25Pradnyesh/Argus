@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Terms of service" };
+export const metadata: Metadata = {
+  title: "Terms of service",
+  description: "Read the terms for using Argus accounts, credits and committee analysis on Monad testnet.",
+};
 
 export default function TermsPage() {
   return (

@@ -30,8 +30,8 @@ export default async function AccountPage() {
   const runsLeft = ANALYSIS_COST_CENTS > 0 ? Math.floor(user.creditsCents / ANALYSIS_COST_CENTS) : null;
 
   return (
-    <PageContainer className="space-y-8">
-      <PageHeader eyebrow="Account" title="Account & credits" description={`Signed in as ${user.email} · member since ${formatDateTime(user.createdAt).split(",")[0]}`} />
+    <PageContainer className="space-y-5">
+      <PageHeader title="Account & credits" description={`Signed in as ${user.email} · member since ${formatDateTime(user.createdAt).split(",")[0]}`} />
 
       <dl className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {[
@@ -41,34 +41,34 @@ export default async function AccountPage() {
           ["Sealed on-chain", sealed.toLocaleString()],
         ].map(([label, value]) => (
           <div key={label} className="rounded-md border border-border bg-surface p-4">
-            <dt className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{label}</dt>
+            <dt className="text-xs text-muted-foreground">{label}</dt>
             <dd className="tabular mt-1 font-serif text-2xl font-bold">{value}</dd>
           </div>
         ))}
       </dl>
 
-      <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <section>
           <div className="mb-3 flex items-end justify-between">
             <h2 className="font-serif text-lg font-bold">Credit activity</h2>
-            <Link href="/pricing" className="text-xs text-muted-foreground hover:text-foreground">
-              How credits work →
+            <Link href="/pricing" className="py-1 text-xs text-muted-foreground hover:text-foreground">
+              How credits work
             </Link>
           </div>
-          <div className="overflow-x-auto rounded-md border border-border">
-            <table className="w-full min-w-[480px] text-left text-sm">
-              <thead className="bg-surface-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+          <div className="overflow-hidden rounded-md border border-border">
+            <table className="w-full text-left text-sm max-sm:[&_:is(td,th)]:px-3">
+              <thead className="bg-surface-2 text-xs text-muted-foreground">
                 <tr>
                   <th className="px-4 py-2">Date</th>
                   <th className="px-4 py-2">Description</th>
                   <th className="px-4 py-2 text-right">Amount</th>
-                  <th className="px-4 py-2 text-right">Balance</th>
+                  <th className="px-4 py-2 text-right max-sm:hidden">Balance</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border bg-surface">
                 {txns.map((t) => (
                   <tr key={t.id}>
-                    <td className="whitespace-nowrap px-4 py-2 text-xs text-muted-foreground">{formatDateTime(t.createdAt)}</td>
+                    <td className="px-4 sm:whitespace-nowrap py-2 text-xs text-muted-foreground">{formatDateTime(t.createdAt)}</td>
                     <td className="px-4 py-2 text-xs">
                       {t.reference && !t.reference.startsWith("pending:") && (t.kind === "analysis" || t.kind === "refund") ? (
                         <Link href={`/d/${t.reference}`} className="hover:text-brass">
@@ -77,13 +77,14 @@ export default async function AccountPage() {
                       ) : (
                         (KIND_LABEL[t.kind] ?? t.kind)
                       )}
-                      {t.note && <span className="block text-[11px] text-muted-foreground">{t.note}</span>}
+                      {t.note && t.note !== (KIND_LABEL[t.kind] ?? t.kind) && <span className="block text-xs text-muted-foreground">{t.note}</span>}
                     </td>
                     <td className={`tabular px-4 py-2 text-right font-mono text-xs ${t.amountCents < 0 ? "" : "text-success"}`}>
                       {t.amountCents < 0 ? "−" : "+"}
                       {formatCents(Math.abs(t.amountCents))}
+                      <span className="block text-muted-foreground sm:hidden">Balance {formatCents(t.balanceAfterCents)}</span>
                     </td>
-                    <td className="tabular px-4 py-2 text-right font-mono text-xs">{formatCents(t.balanceAfterCents)}</td>
+                    <td className="tabular px-4 py-2 text-right font-mono text-xs max-sm:hidden">{formatCents(t.balanceAfterCents)}</td>
                   </tr>
                 ))}
                 {txns.length === 0 && (

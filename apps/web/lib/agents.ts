@@ -8,11 +8,13 @@ export interface AgentDisplayInfo {
   framework: string;
   inputs: string;
   bias: string;
+  dot: string;
 }
 
 export const AGENT_ROSTER: AgentDisplayInfo[] = [
   {
     id: "value-hunter",
+    dot: "bg-dot-yellow",
     name: "Value Hunter",
     short: "VAL",
     framework: "Margin of safety · relative valuation",
@@ -21,6 +23,7 @@ export const AGENT_ROSTER: AgentDisplayInfo[] = [
   },
   {
     id: "momentum-trader",
+    dot: "bg-dot-blue",
     name: "Momentum Trader",
     short: "MOM",
     framework: "RSI · MACD · EMA trend · volume confirmation",
@@ -29,6 +32,7 @@ export const AGENT_ROSTER: AgentDisplayInfo[] = [
   },
   {
     id: "macro-analyst",
+    dot: "bg-dot-green",
     name: "Macro Analyst",
     short: "MAC",
     framework: "Risk appetite · long-cycle regime",
@@ -37,6 +41,7 @@ export const AGENT_ROSTER: AgentDisplayInfo[] = [
   },
   {
     id: "onchain-sleuth",
+    dot: "bg-dot-purple",
     name: "On-chain Sleuth",
     short: "ONC",
     framework: "MVRV · SOPR · exchange netflows",
@@ -45,6 +50,7 @@ export const AGENT_ROSTER: AgentDisplayInfo[] = [
   },
   {
     id: "risk-guardian",
+    dot: "bg-dot-red",
     name: "Risk Guardian",
     short: "RSK",
     framework: "Volatility-adjusted conviction · drawdown control",

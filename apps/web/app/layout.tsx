@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Newsreader, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Sora } from "next/font/google";
 import "@workspace/ui/globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { WalletProvider } from "@/hooks/use-wallet";
@@ -8,8 +8,8 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { siteUrl } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
-const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-serif" });
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const sora = Sora({ subsets: ["latin"], weight: "600", variable: "--font-sora" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
@@ -17,22 +17,19 @@ export const metadata: Metadata = {
     default: "Argus — An auditable AI investment committee",
     template: "%s · Argus",
   },
-  description:
-    "Five independent AI analysts debate every asset. Their votes, reasoning and source data are hashed and sealed on-chain, and every agent's track record is public.",
   applicationName: "Argus",
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     siteName: "Argus",
-    title: "Argus — An auditable AI investment committee",
-    description: "Five AI analysts. One weighted consensus. Every decision sealed on-chain and scored in public.",
   },
   twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0A0B0D" },
-    { media: "(prefers-color-scheme: light)", color: "#F7F6F2" },
+    { media: "(prefers-color-scheme: dark)", color: "#111110" },
+    { media: "(prefers-color-scheme: light)", color: "#F6F5F2" },
   ],
 };
 
@@ -41,10 +38,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${jetbrainsMono.variable} ${sora.variable}`}
     >
-      <body className="flex min-h-screen flex-col font-sans">
-        <ThemeProvider defaultTheme="dark">
+      <body className="flex min-h-svh flex-col font-sans">
+        <ThemeProvider defaultTheme="light">
           <WalletProvider>
           <a
             href="#main"

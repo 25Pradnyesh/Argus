@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Privacy policy" };
+export const metadata: Metadata = {
+  title: "Privacy policy",
+  description: "See what information Argus collects, how it is used and which decision data is stored on-chain.",
+};
 
 export default function PrivacyPage() {
   return (
